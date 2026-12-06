@@ -1,0 +1,32 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+# build
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+# entorno (solo .env.example se compromete)
+.env
+.env.*
+!.env.example
+# sistema
+.DS_Store
+# pruebas
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+# supabase / vercel
+supabase/.branches
+supabase/.temp
+.vercel
+# logs
+npm-debug.log*
+pnpm-debug.log*
+*.log
+# agente
+.claude/settings.local.json

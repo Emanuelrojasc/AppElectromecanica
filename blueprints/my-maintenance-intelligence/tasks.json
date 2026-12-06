@@ -1,0 +1,1661 @@
+[
+  {
+    "id": "E1-T1",
+    "title": "Health endpoint y smoke del build",
+    "epic": "01-base",
+    "dependencies": [],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/health.test.ts` runs THE SYSTEM SHALL assert that `GET` from `src/app/api/health/route.ts` returns status 200 with body `{\"ok\":true,\"service\":\"mmi\"}`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0.",
+      "WHEN `pnpm smoke /api/health=200 /=307` runs after the build THE SYSTEM SHALL start the built app on port 3100 and exit 0 because `/api/health` answers 200 and `/` answers 307.",
+      "WHEN `node scripts/smoke.mjs /no-existe=200` runs THE SYSTEM SHALL exit 1 because that path answers 404, proving the smoke check fails for a status mismatch and not for a usage error."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/health.test.ts",
+      "pnpm build",
+      "pnpm smoke /api/health=200 /=307",
+      "rc=0; node scripts/smoke.mjs /no-existe=200 || rc=$?; test \"$rc\" -eq 1"
+    ],
+    "checkpoint": "step-01-health-smoke",
+    "files": ["src/app/api/health/route.ts", "src/app/page.tsx", "tests/unit/health.test.ts"],
+    "status": "in_progress"
+  },
+  {
+    "id": "E1-T2",
+    "title": "i18n es/en sin prefijo",
+    "epic": "01-base",
+    "dependencies": ["E1-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/messages-parity.test.ts` runs THE SYSTEM SHALL assert that `catalog.es` and `catalog.en` in `messages/catalog.json` have the same set of keys and no empty string values.",
+      "WHEN `resolveLocale` receives `undefined`, `\"fr\"` or `\"es\"` THE SYSTEM SHALL return `\"es\"`, and for `\"en\"` it SHALL return `\"en\"`.",
+      "WHEN `pnpm build` runs with the next-intl plugin in `next.config.ts` THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/messages-parity.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-02-i18n",
+    "files": ["src/i18n/request.ts", "src/i18n/locale.ts", "messages/catalog.json", "next.config.ts", "tests/unit/messages-parity.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T3",
+    "title": "Layout raíz: Manrope, tema, i18n",
+    "epic": "01-base",
+    "dependencies": ["E1-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/theme-toggle.test.tsx` runs THE SYSTEM SHALL assert that clicking the button labelled \"Cambiar a modo oscuro\" calls `setTheme(\"dark\")`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0 with `src/app/layout.tsx` loading `./fonts/Manrope.ttf` through `next/font/local` with `display: \"swap\"`.",
+      "WHEN `pnpm smoke /api/health=200 /=307` runs after the build THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/theme-toggle.test.tsx",
+      "pnpm build",
+      "grep -q 'Manrope.ttf' src/app/layout.tsx",
+      "grep -q 'display: \"swap\"' src/app/layout.tsx",
+      "pnpm smoke /api/health=200 /=307"
+    ],
+    "checkpoint": "step-03-root-layout",
+    "files": ["src/app/layout.tsx", "src/components/providers/theme-provider.tsx", "src/components/shell/theme-toggle.tsx", "tests/unit/theme-toggle.test.tsx"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T4",
+    "title": "Tokens de diseño y contraste",
+    "epic": "01-base",
+    "dependencies": ["E1-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/tokens-contrast.test.ts` runs THE SYSTEM SHALL assert a contrast ratio of at least 4.5 for every text pair and at least 3 for every component pair listed in the test, in light and dark mode.",
+      "WHEN the same test reads `src/app/globals.css` THE SYSTEM SHALL find every hex value of `tokens.light` in it.",
+      "WHEN `contrastRatio(\"#FFFFFF\", \"#1F9E7E\")` is computed THE SYSTEM SHALL return a value below 4.5, which is why the CTA token is `#157A60`.",
+      "WHEN `src/app/globals.css` is read THE SYSTEM SHALL contain the line `@source not \"../../blueprints\";`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/tokens-contrast.test.ts",
+      "grep -qxF '@source not \"../../blueprints\";' src/app/globals.css",
+      "pnpm build"
+    ],
+    "checkpoint": "step-04-design-tokens",
+    "files": ["src/app/globals.css", "src/lib/design/tokens.ts", "tests/unit/tokens-contrast.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T5",
+    "title": "Marca y pantalla de login (visual)",
+    "epic": "01-base",
+    "dependencies": ["E1-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/wordmark.test.tsx` runs THE SYSTEM SHALL find the texts \"MY MAINTENANCE\" and \"INTELLIGENCE\" in the rendered wordmark.",
+      "WHEN `/login` is opened at 375 px and at 1440 px wide THE SYSTEM SHALL render exactly one `h1` with \"Ingresar.\", the logo image with alt \"My Maintenance Intelligence\", and no horizontal scroll.",
+      "WHEN the login form is inspected THE SYSTEM SHALL expose inputs labelled \"Correo electrónico\" and \"Contraseña\" and a button \"Ingresar\" at least 44 px tall."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/wordmark.test.tsx",
+      "pnpm test:e2e tests/e2e/login-visual.spec.ts"
+    ],
+    "checkpoint": "step-05-brand-login",
+    "files": ["src/components/brand/wordmark.tsx", "src/components/brand/logo.tsx", "src/app/(auth)/login/page.tsx", "tests/unit/wordmark.test.tsx", "tests/e2e/login-visual.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T6",
+    "title": "App shell: sidebar y bottom-nav",
+    "epic": "01-base",
+    "dependencies": ["E1-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `/dashboard` is opened at 1440 px THE SYSTEM SHALL show the navigation landmark \"Principal\" and hide \"Navegación inferior\".",
+      "WHEN `/dashboard` is opened at 375 px THE SYSTEM SHALL show \"Navegación inferior\" with every link at least 44 px tall and hide \"Principal\".",
+      "WHEN either width is rendered THE SYSTEM SHALL have `document.documentElement.scrollWidth` not greater than `clientWidth`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test:e2e tests/e2e/shell.spec.ts"
+    ],
+    "checkpoint": "step-06-app-shell",
+    "files": ["src/app/(app)/layout.tsx", "src/components/shell/sidebar.tsx", "src/components/shell/bottom-nav.tsx", "src/app/(app)/dashboard/page.tsx", "tests/e2e/shell.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T7",
+    "title": "PWA: manifest y service worker",
+    "epic": "01-base",
+    "dependencies": ["E1-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `GET /manifest.webmanifest` is requested THE SYSTEM SHALL respond 200 with JSON whose `name` is \"My Maintenance Intelligence\" and `display` is \"standalone\".",
+      "WHEN `GET /sw.js` is requested THE SYSTEM SHALL respond 200 with a JavaScript content type.",
+      "WHEN `/login` has loaded in the production build THE SYSTEM SHALL have a registered service worker."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test:e2e tests/e2e/pwa.spec.ts"
+    ],
+    "checkpoint": "step-07-pwa",
+    "files": ["src/app/manifest.ts", "public/sw.js", "src/components/pwa/sw-register.tsx", "src/app/layout.tsx", "tests/e2e/pwa.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E1-T8",
+    "title": "CI y registro de decisiones",
+    "epic": "01-base",
+    "dependencies": ["E1-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/ci-config.test.ts` runs THE SYSTEM SHALL assert that `.github/workflows/ci.yml` contains the commands `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm db:test` and `pnpm test:e2e` and the setting `node-version-file: .nvmrc`.",
+      "WHEN the same test reads `docs/DECISIONS.md` THE SYSTEM SHALL find the header `| # | Decisión |`.",
+      "WHEN `pnpm test` runs the whole unit suite THE SYSTEM SHALL exit 0 with 0 failed."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/ci-config.test.ts",
+      "pnpm test"
+    ],
+    "checkpoint": "step-08-ci",
+    "files": [".github/workflows/ci.yml", "tests/unit/ci-config.test.ts", "docs/DECISIONS.md"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T1",
+    "title": "Fundación de datos y auditoría",
+    "epic": "02-data-security",
+    "dependencies": ["E1-T8"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm db:reset` runs THE SYSTEM SHALL apply the `foundation` migration and `supabase/seed.sql` and exit 0.",
+      "WHEN a row is inserted into `auth.users` THE SYSTEM SHALL create exactly one `profiles` row with the same `id`, as asserted in `supabase/tests/database/01_foundation.test.sql`.",
+      "WHEN a member of org A selects from `organizations` THE SYSTEM SHALL return only org A, and a user without memberships SHALL get 0 rows.",
+      "WHEN a non-platform-admin inserts into `organizations` THE SYSTEM SHALL raise SQLSTATE `42501`, and WHEN a user sets their own `is_platform_admin` it SHALL raise `MM011`.",
+      "WHEN an `organizations` row is inserted THE SYSTEM SHALL write one `audit_logs` row with `table_name = 'organizations'` and `action = 'INSERT'`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0 with every pgTAP assertion passing."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-09-db-foundation",
+    "files": ["supabase/migrations/*_foundation.sql", "supabase/seed.sql", "supabase/tests/database/01_foundation.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T2",
+    "title": "Permisos, roles y has_permission",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a row is inserted into `organizations` THE SYSTEM SHALL create the 6 system roles `admin`, `leader`, `control`, `technician`, `client_manager` and `client_responsible` with the permission sets of §4.2.",
+      "WHEN `has_permission` is called as the seeded admin of org A THE SYSTEM SHALL return true for `costs.view` in org A and false in org B, and as the seeded technician it SHALL return false for `costs.view` and true for `orders.execute`.",
+      "WHEN the seeded technician inserts into `roles` or `user_roles` THE SYSTEM SHALL raise SQLSTATE `42501`.",
+      "WHEN a system role is deactivated THE SYSTEM SHALL raise `MM010`, and WHEN a `client` permission is attached to an internal role it SHALL raise `MM006`.",
+      "WHEN the seeded leader updates `organizations.tax_rate` THE SYSTEM SHALL raise `MM011`, and updating `preventive_lookahead_days` SHALL succeed.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-10-permissions-roles",
+    "files": ["supabase/migrations/*_permissions_roles.sql", "supabase/seed.sql", "supabase/tests/database/02_permissions.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T3",
+    "title": "Clientes Supabase, env y Result",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/env-result.test.ts` runs THE SYSTEM SHALL assert that `publicSupabaseEnv()` throws an `EnvError` naming `NEXT_PUBLIC_SUPABASE_URL` when that variable is absent, and that `readSupabasePublicEnv()` returns `undefined` in the same situation.",
+      "WHEN `EMAIL_TRANSPORT=resend` and `RESEND_API_KEY` is absent THE SYSTEM SHALL make `emailEnv()` throw an `EnvError` naming `RESEND_API_KEY`, while with `EMAIL_TRANSPORT=log` it SHALL parse without it.",
+      "WHEN `toResultError` receives SQLSTATE `MM001`, `42501`, `23505` or an unknown code THE SYSTEM SHALL return `INVALID_TRANSITION` with 409, `FORBIDDEN` with 403, `CONFLICT` with 409 and `INTERNAL` with 500 respectively.",
+      "WHEN `src/` is searched for `process.env` THE SYSTEM SHALL find it only in `src/lib/env.ts`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/env-result.test.ts",
+      "rc=0; files=$(grep -rl \"process\\.env\" src) || rc=$?; test \"$rc\" -eq 0 && test \"$files\" = \"src/lib/env.ts\"",
+      "pnpm build"
+    ],
+    "checkpoint": "step-11-supabase-lib",
+    "files": ["src/lib/env.ts", "src/lib/supabase/server.ts", "src/lib/supabase/client.ts", "src/lib/result.ts", "tests/unit/env-result.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T4",
+    "title": "Login, logout y contexto de sesión",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded admin `admin@demo.mmi.test` submits valid credentials on `/login` THE SYSTEM SHALL redirect to `/dashboard`.",
+      "WHEN a wrong password is submitted THE SYSTEM SHALL stay on `/login` and show \"Correo o contraseña incorrectos.\" without revealing whether the email exists.",
+      "WHEN the email field holds a value that is not an email address THE SYSTEM SHALL show a field error and stay on `/login`.",
+      "WHEN `POST /auth/signout` is sent from the signed-in page THE SYSTEM SHALL respond 303 to `/login` and leave no cookie whose name starts with `sb-` in the browser context."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/auth-login.spec.ts"
+    ],
+    "checkpoint": "step-12-login",
+    "files": ["src/app/(auth)/login/page.tsx", "src/app/(auth)/login/actions.ts", "src/app/auth/signout/route.ts", "src/lib/auth/session.ts", "tests/e2e/auth-login.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T5",
+    "title": "Proxy y guards de rutas",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN an anonymous request hits `/dashboard` THE SYSTEM SHALL respond 307 with a `location` header containing `/login?next=%2Fdashboard`.",
+      "WHEN the seeded technician logs in and opens `/dashboard` THE SYSTEM SHALL respond 200 and render the navigation landmark \"Principal\" or \"Navegación inferior\".",
+      "WHEN `decideAccess` receives a client user for an internal area, an internal user lacking the required permission, or no user THE SYSTEM SHALL return `{ redirect: \"/portal\" }`, `\"not_found\"` and `{ redirect: \"/login\" }` respectively.",
+      "WHEN the Supabase public variables are absent THE SYSTEM SHALL make `proxy` answer a request for `/dashboard` with 307 to `/login?next=%2Fdashboard` instead of throwing.",
+      "WHEN `/api/health` is requested anonymously THE SYSTEM SHALL respond 200."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/guards.test.ts",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/route-guard.spec.ts",
+      "pnpm test:e2e tests/e2e/shell.spec.ts"
+    ],
+    "checkpoint": "step-13-route-guard",
+    "files": ["src/proxy.ts", "src/app/(app)/layout.tsx", "src/lib/auth/guards.ts", "tests/unit/guards.test.ts", "tests/e2e/route-guard.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T6",
+    "title": "Recuperación de contraseña",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `/forgot-password` is submitted with a registered email and with an unregistered email THE SYSTEM SHALL show the same message \"Si el correo existe, le enviamos un enlace.\" in both cases.",
+      "WHEN `/auth/confirm` receives an invalid `token_hash` THE SYSTEM SHALL redirect to `/forgot-password?error=link_invalid` and show \"El enlace no es válido o venció. Solicite uno nuevo.\"",
+      "WHEN `/reset-password` is opened without a session THE SYSTEM SHALL show the invalid-link message and a link to `/forgot-password`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/auth-recovery.spec.ts"
+    ],
+    "checkpoint": "step-14-password-recovery",
+    "files": ["src/app/(auth)/forgot-password/page.tsx", "src/app/(auth)/actions.ts", "src/app/(auth)/reset-password/page.tsx", "src/app/auth/confirm/route.ts", "tests/e2e/auth-recovery.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T7",
+    "title": "Invitaciones: esquema y plantilla",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the invited user calls `accept_invitation` with a valid token THE SYSTEM SHALL return the organization id and create an active membership and the invited `user_roles` rows.",
+      "WHEN `accept_invitation` receives a used, expired or other-email token THE SYSTEM SHALL raise SQLSTATE `MM007`.",
+      "WHEN the seeded technician or the admin of org B selects from `invitations` THE SYSTEM SHALL return 0 rows of org A, while the admin of org A SHALL see them.",
+      "WHEN `supabase/templates/invite.html` is read THE SYSTEM SHALL contain `token_hash={{ .TokenHash }}&type=invite`, and `supabase/config.jsonc` SHALL contain `\"subject\": \"Invitación a My Maintenance Intelligence\"` and `\"sign_in_sign_ups\": 1000`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "grep -qF 'token_hash={{ .TokenHash }}&type=invite' supabase/templates/invite.html",
+      "grep -qF '\"subject\": \"Invitación a My Maintenance Intelligence\"' supabase/config.jsonc",
+      "grep -qF '\"sign_in_sign_ups\": 1000' supabase/config.jsonc",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-15-invitations-schema",
+    "files": ["supabase/migrations/*_invitations.sql", "supabase/tests/database/03_invitations.test.sql", "src/lib/supabase/database.types.ts", "supabase/templates/invite.html", "supabase/config.jsonc"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T8",
+    "title": "Flujo de invitación y usuarios",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded admin submits the invite form on `/settings/users` with a new email and the Técnico role THE SYSTEM SHALL show \"Invitación enviada.\" and store one `invitations` row whose `token_hash` is a 64-character hex string.",
+      "WHEN a signed-in invited user opens `/accept-invite?token=<token>` and accepts THE SYSTEM SHALL create the membership and redirect to `/dashboard`.",
+      "WHEN the same token is accepted a second time THE SYSTEM SHALL show \"Esta invitación ya no es válida. Pida una nueva a su administrador.\"",
+      "WHEN the seeded technician opens `/settings/users` THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/invite.spec.ts"
+    ],
+    "checkpoint": "step-16-invite-flow",
+    "files": ["src/lib/supabase/admin.ts", "src/server/users/invite.ts", "src/app/(auth)/accept-invite/page.tsx", "src/app/(app)/settings/users/page.tsx", "tests/e2e/invite.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E2-T9",
+    "title": "Gestión de roles y permisos",
+    "epic": "02-data-security",
+    "dependencies": ["E2-T8"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded admin creates the role \"Supervisor e2e\" with `clients.view` and reloads `/settings/roles` THE SYSTEM SHALL show that permission checked for that role.",
+      "WHEN the permission form of a client-scope role is rendered THE SYSTEM SHALL not offer any internal permission such as `costs.view`.",
+      "WHEN the seeded technician opens `/settings/roles` THE SYSTEM SHALL render the not-found page.",
+      "WHEN `docs/ROLE_MATRIX.md` is read THE SYSTEM SHALL contain the six system keys `admin`, `leader`, `control`, `technician`, `client_manager` and `client_responsible`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "missing=0; for k in admin leader control technician client_manager client_responsible; do grep -q \"$k\" docs/ROLE_MATRIX.md || missing=1; done; test \"$missing\" -eq 0",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/roles.spec.ts"
+    ],
+    "checkpoint": "step-17-roles-ui",
+    "files": ["src/app/(app)/settings/roles/page.tsx", "src/server/roles/actions.ts", "src/components/settings/role-permissions-form.tsx", "tests/e2e/roles.spec.ts", "docs/ROLE_MATRIX.md"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T1",
+    "title": "Storage privado",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E2-T9"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm db:reset` runs THE SYSTEM SHALL create the buckets `order-photos`, `signatures`, `expense-receipts`, `reports`, `quotes`, `org-assets` and `imports`, none of them public.",
+      "WHEN the admin of org A uploads to `org-assets/<orgA>/…` THE SYSTEM SHALL accept it, and WHEN the admin of org B writes to the same prefix THE SYSTEM SHALL raise SQLSTATE `42501`.",
+      "WHEN `orderPhotoPath` receives an order id containing `/` or `..` THE SYSTEM SHALL throw \"invalid path segment\".",
+      "WHEN `pnpm test tests/unit/storage-paths.test.ts` runs THE SYSTEM SHALL assert that every builder returns a path whose first segment is the organization id."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm test tests/unit/storage-paths.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-18-storage",
+    "files": ["supabase/migrations/*_storage.sql", "supabase/tests/database/04_storage.test.sql", "src/lib/storage/paths.ts", "tests/unit/storage-paths.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T2",
+    "title": "Alta de organizaciones y configuración",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the platform admin creates the organization \"Empresa E2E\" with slug `empresa-e2e` THE SYSTEM SHALL list it on `/platform/organizations` and the organization SHALL have its 6 system roles.",
+      "WHEN the seeded admin of org A opens `/platform/organizations` THE SYSTEM SHALL render the not-found page.",
+      "WHEN the seeded leader opens `/settings/organization` THE SYSTEM SHALL show only the preventive look-ahead field, and saving 45 SHALL persist after reload.",
+      "WHEN the seeded admin sets the GPS policy to required THE SYSTEM SHALL persist it after reload."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/platform-orgs.spec.ts"
+    ],
+    "checkpoint": "step-19-platform-orgs",
+    "files": ["src/app/(app)/platform/organizations/page.tsx", "src/app/(app)/settings/organization/page.tsx", "src/server/platform/actions.ts", "src/lib/validation/organizations.ts", "tests/e2e/platform-orgs.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T3",
+    "title": "Clientes, sedes, contactos: esquema",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded admin of org A selects from `clients` THE SYSTEM SHALL return only the clients of org A.",
+      "WHEN `cliente.jefe@demo.mmi.test` selects from `clients` and `client_sites` THE SYSTEM SHALL return only \"Hospital Central\" and its site, and the seeded technician SHALL get 0 clients.",
+      "WHEN the admin of org B inserts a client into org A THE SYSTEM SHALL raise SQLSTATE `42501`.",
+      "WHEN a site of org A references a client of org B THE SYSTEM SHALL raise `23503`, and a second active primary contact for one client SHALL raise `23505`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-20-clients-schema",
+    "files": ["supabase/migrations/*_clients.sql", "supabase/seed.sql", "supabase/tests/database/05_clients.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T4",
+    "title": "Clientes: lista, detalle, edición",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `clientSchema` parses a física id with 9 digits, a jurídica id with 10 digits and a DIMEX id with 12 digits THE SYSTEM SHALL accept them.",
+      "WHEN `clientSchema` parses a física id with 8 digits or a jurídica id containing letters THE SYSTEM SHALL reject it with an error on `idNumber`.",
+      "WHEN `clientSchema` parses an empty `tradeName` or an invalid `billingEmail` THE SYSTEM SHALL reject it with an error on that field.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/clients-validation.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-21-clients-ui",
+    "files": ["src/app/(app)/clients/page.tsx", "src/app/(app)/clients/[id]/page.tsx", "src/server/clients/actions.ts", "src/lib/validation/clients.ts", "tests/unit/clients-validation.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T5",
+    "title": "Sedes y contactos en la UI",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader creates a client, a site and a primary contact from the UI THE SYSTEM SHALL show the site and the contact on the client detail page.",
+      "WHEN a second primary contact is submitted for the same client THE SYSTEM SHALL show \"Ese cliente ya tiene un contacto principal.\"",
+      "WHEN \"Recibe informes\" is checked without an email THE SYSTEM SHALL show \"Indique un correo para enviar informes.\" and not submit.",
+      "WHEN `cliente.jefe@demo.mmi.test` opens `/clients` THE SYSTEM SHALL redirect to `/portal`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/clients.spec.ts"
+    ],
+    "checkpoint": "step-22-sites-contacts",
+    "files": ["src/components/clients/site-form.tsx", "src/components/clients/contact-form.tsx", "src/server/clients/sites-actions.ts", "src/lib/validation/sites.ts", "tests/e2e/clients.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T6",
+    "title": "Equipos: esquema",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a new organization is inserted THE SYSTEM SHALL create the 5 equipment types `transformer`, `ups`, `generator`, `air_conditioner` and `chiller` for it.",
+      "WHEN `cliente.jefe@demo.mmi.test` selects from `equipment` THE SYSTEM SHALL return only equipment of site 1, and the seeded technician SHALL get 0 rows.",
+      "WHEN equipment of org A references a site of org B THE SYSTEM SHALL raise `23503`, and a duplicate `internal_code` in one organization SHALL raise `23505`.",
+      "WHEN the seeded technician calls `import_rows` THE SYSTEM SHALL raise `MM012`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-23-equipment-schema",
+    "files": ["supabase/migrations/*_equipment.sql", "supabase/seed.sql", "supabase/tests/database/06_equipment.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T7",
+    "title": "Equipos: UI y datos de placa",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader creates the equipment \"TR-E2E-01\" THE SYSTEM SHALL list it on `/equipment` when filtered by its client.",
+      "WHEN a nameplate value is saved on the equipment page THE SYSTEM SHALL show it after reload.",
+      "WHEN an equipment with an existing internal code is submitted THE SYSTEM SHALL show \"Ya existe un equipo con ese código interno.\"",
+      "WHEN the seeded technician opens `/equipment` THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/equipment.spec.ts"
+    ],
+    "checkpoint": "step-24-equipment-ui",
+    "files": ["src/app/(app)/equipment/page.tsx", "src/app/(app)/equipment/[id]/page.tsx", "src/server/equipment/actions.ts", "src/lib/validation/equipment.ts", "tests/e2e/equipment.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T8",
+    "title": "Importación: lectura y validación",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `tests/fixtures/import/clients.csv` is parsed and validated THE SYSTEM SHALL report an error on row 4, column `id_number`, and an error on row 5 for the duplicated identification, and no error on rows 2 and 3.",
+      "WHEN a file named `datos.pdf` is parsed THE SYSTEM SHALL return `UNSUPPORTED_FILE`.",
+      "WHEN the headers differ from `importColumns.clients` THE SYSTEM SHALL return one error with `row` 0 and no row errors.",
+      "WHEN the buffer returned by `templateXlsx(\"clients\")` is parsed THE SYSTEM SHALL return headers equal to `importColumns.clients`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/import.test.ts"
+    ],
+    "checkpoint": "step-25-import-parse",
+    "files": ["src/lib/import/parse.ts", "src/lib/import/validate.ts", "src/lib/import/templates.ts", "tests/unit/import.test.ts", "tests/fixtures/import/clients.csv"],
+    "status": "pending"
+  },
+  {
+    "id": "E3-T9",
+    "title": "Importación: ejecución transaccional",
+    "epic": "03-clients-equipment",
+    "dependencies": ["E3-T8"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a batch containing an unresolved site reference is imported THE SYSTEM SHALL raise `23503` and insert 0 rows, as asserted in `supabase/tests/database/07_import.test.sql`.",
+      "WHEN `tests/fixtures/import/clients.csv` is uploaded with \"Validar\" THE SYSTEM SHALL list row 4 in the error table and write nothing.",
+      "WHEN a valid 2-row CSV is uploaded with \"Importar\" THE SYSTEM SHALL show \"Se importaron 2 filas.\"",
+      "WHEN the seeded technician posts to `/api/v1/imports/clients` THE SYSTEM SHALL respond 403.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm test:e2e tests/e2e/imports.spec.ts"
+    ],
+    "checkpoint": "step-26-import-run",
+    "files": ["supabase/tests/database/07_import.test.sql", "src/app/api/v1/imports/[entity]/route.ts", "src/app/(app)/imports/page.tsx", "tests/e2e/imports.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T1",
+    "title": "Catálogo: tipos y puntos de control",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E3-T9"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `controlPointSchema` parses a number point with `minValue` 10 and `maxValue` 5 THE SYSTEM SHALL reject it with an error on `maxValue`.",
+      "WHEN `controlPointSchema` parses an option point without options THE SYSTEM SHALL reject it with an error on `options`.",
+      "WHEN `equipmentTypeSchema` parses the code `Transformador 2` THE SYSTEM SHALL reject it, and the code `tablero_electrico` SHALL be accepted.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/catalog-validation.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-27-catalog-ui",
+    "files": ["src/app/(app)/catalog/equipment-types/page.tsx", "src/app/(app)/catalog/control-points/page.tsx", "src/server/catalog/actions.ts", "src/lib/validation/catalog.ts", "tests/unit/catalog-validation.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T2",
+    "title": "Plantillas de checklist: esquema",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E4-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a step of an active template is updated THE SYSTEM SHALL raise SQLSTATE `MM010`.",
+      "WHEN `publish_template` is called on an active template THE SYSTEM SHALL return a new draft with `version` 2 and a copy of its steps, leaving the active version unchanged.",
+      "WHEN that draft is published THE SYSTEM SHALL make it active and set the previous version to `retired`.",
+      "WHEN the seeded technician inserts a template THE SYSTEM SHALL raise `42501`, and the admin of org B SHALL see 0 templates of org A.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-28-templates-schema",
+    "files": ["supabase/migrations/*_templates.sql", "supabase/seed.sql", "supabase/tests/database/08_templates.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T3",
+    "title": "Plantillas de checklist: UI",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E4-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader opens the active template THE SYSTEM SHALL render the step editor disabled.",
+      "WHEN the leader creates a draft, adds a step and publishes it THE SYSTEM SHALL list version 2 as the active version on `/catalog/templates`.",
+      "WHEN the seeded technician opens `/catalog/templates` THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/templates.spec.ts"
+    ],
+    "checkpoint": "step-29-templates-ui",
+    "files": ["src/app/(app)/catalog/templates/page.tsx", "src/app/(app)/catalog/templates/[id]/page.tsx", "src/server/templates/actions.ts", "src/components/templates/step-editor.tsx", "tests/e2e/templates.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T4",
+    "title": "Procedimientos de seguridad: esquema",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E4-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `usable_safety_version` is called for org A with `allow_example_procedures = true` THE SYSTEM SHALL return the approved example version, and for org B it SHALL return null.",
+      "WHEN the seeded leader calls `approve_safety_version` THE SYSTEM SHALL raise `MM012`.",
+      "WHEN the seeded admin approves a new draft version THE SYSTEM SHALL set it to `approved` and set the previously approved version of that template to `retired`.",
+      "WHEN a step of an approved version is updated THE SYSTEM SHALL raise `MM010`.",
+      "WHEN `docs/SAFETY_GOVERNANCE.md` is read THE SYSTEM SHALL contain the headings `## Roles`, `## Versionado`, `## Procedimientos de ejemplo`, `## Pasos críticos`, `## Detener trabajo` and `## Responsabilidad`."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "missing=0; for h in '## Roles' '## Versionado' '## Procedimientos de ejemplo' '## Pasos críticos' '## Detener trabajo' '## Responsabilidad'; do grep -qxF \"$h\" docs/SAFETY_GOVERNANCE.md || missing=1; done; test \"$missing\" -eq 0",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-30-safety-schema",
+    "files": ["supabase/migrations/*_safety.sql", "supabase/seed.sql", "supabase/tests/database/09_safety.test.sql", "src/lib/supabase/database.types.ts", "docs/SAFETY_GOVERNANCE.md"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T5",
+    "title": "Procedimientos de seguridad: UI",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E4-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded example procedure is rendered THE SYSTEM SHALL show the banner text \"EJEMPLO – NO APROBADO\".",
+      "WHEN the seeded leader opens a draft version THE SYSTEM SHALL not render the \"Aprobar versión\" button.",
+      "WHEN the seeded admin approves that version THE SYSTEM SHALL show the status \"Aprobada\" and the approver's name."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/safety.spec.ts"
+    ],
+    "checkpoint": "step-31-safety-ui",
+    "files": ["src/app/(app)/catalog/safety/page.tsx", "src/app/(app)/catalog/safety/[id]/page.tsx", "src/server/safety/actions.ts", "src/components/safety/example-banner.tsx", "tests/e2e/safety.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E4-T6",
+    "title": "Componentes: esquema y plantillas",
+    "epic": "04-catalogs-templates",
+    "dependencies": ["E4-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `replace_component` is called by the seeded admin THE SYSTEM SHALL insert one `component_replacements` row, increment `cycle` and set `life_reference_date` to the replacement date.",
+      "WHEN `cliente.jefe@demo.mmi.test` selects the components of equipment 1 THE SYSTEM SHALL return them, and `cliente2.jefe@demo.mmi.test` SHALL get 0 rows.",
+      "WHEN the seeded technician calls `replace_component` THE SYSTEM SHALL raise `MM012`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0 and `pnpm build` SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm build"
+    ],
+    "checkpoint": "step-32-components-schema",
+    "files": ["supabase/migrations/*_components.sql", "supabase/tests/database/10_components.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/catalog/components/page.tsx", "src/server/components/actions.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T1",
+    "title": "Órdenes: esquema y consecutivo",
+    "epic": "05-work-orders",
+    "dependencies": ["E4-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `private.next_number` is called twice for the same organization and kind THE SYSTEM SHALL return consecutive numbers matching `OT-<year>-<6 digits>`.",
+      "WHEN the assigned technician selects `work_orders` and `equipment` THE SYSTEM SHALL return only the assigned order and its equipment, and an unassigned technician SHALL get 0 rows of both.",
+      "WHEN equipment from another site is attached to an order THE SYSTEM SHALL raise `MM006`, and a second active lead SHALL raise `23505`.",
+      "WHEN a technician inserts directly into `work_orders` THE SYSTEM SHALL raise `42501`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-33-orders-schema",
+    "files": ["supabase/migrations/*_work_orders.sql", "supabase/tests/database/11_work_orders.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T2",
+    "title": "Creación de orden con snapshot",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader calls `create_work_order` for two equipment with the active template THE SYSTEM SHALL create a `scheduled` order with one checklist snapshot per equipment and the safety steps of the usable version.",
+      "WHEN the template is changed after the order exists THE SYSTEM SHALL leave the order's checklist snapshot unchanged, and updating a snapshot row SHALL raise `MM010`.",
+      "WHEN the admin of org B creates an order and no usable safety procedure exists THE SYSTEM SHALL raise `MM004`.",
+      "WHEN a user without `orders.create` creates a preventive order THE SYSTEM SHALL raise `MM012`, and equipment from two sites SHALL raise `MM006`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-34-order-snapshot",
+    "files": ["supabase/migrations/*_order_snapshot.sql", "supabase/tests/database/12_order_snapshot.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T3",
+    "title": "Máquina de estados",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the assigned technician starts an order with unanswered critical safety steps THE SYSTEM SHALL raise `MM002`, and after answering them the transition to `in_progress` SHALL succeed and set `started_at`.",
+      "WHEN an order is completed with required checklist steps lacking a result THE SYSTEM SHALL raise `MM002`, and the transition `scheduled → accepted` SHALL raise `MM001`.",
+      "WHEN a result below `cp_min` is recorded THE SYSTEM SHALL store `is_out_of_range = true`.",
+      "WHEN `pnpm test tests/unit/state-machine.test.ts` runs THE SYSTEM SHALL assert that `orderTransitions` equals the rows inserted into `private.order_transitions` by the `state_machine` migration.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/state-machine.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-35-state-machine",
+    "files": ["supabase/migrations/*_state_machine.sql", "supabase/tests/database/13_state_machine.test.sql", "src/lib/supabase/database.types.ts", "src/lib/orders/state-machine.ts", "tests/unit/state-machine.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T4",
+    "title": "Órdenes: lista y creación multi-equipo",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader creates a preventive order for two equipment with one lead technician THE SYSTEM SHALL redirect to the order page showing a number matching `OT-AAAA-NNNNNN`.",
+      "WHEN the form is submitted without any equipment selected THE SYSTEM SHALL show \"Seleccione al menos un equipo.\" and create no order.",
+      "WHEN the admin of org B creates an order without a usable safety procedure THE SYSTEM SHALL show \"No hay un procedimiento de seguridad aprobado y utilizable para este tipo de equipo.\"",
+      "WHEN the seeded technician opens `/orders` THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/orders-create.spec.ts"
+    ],
+    "checkpoint": "step-36-orders-create",
+    "files": ["src/app/(app)/orders/page.tsx", "src/app/(app)/orders/new/page.tsx", "src/server/orders/actions.ts", "src/lib/validation/orders.ts", "tests/e2e/orders-create.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T5",
+    "title": "Detalle, transiciones, historial y calendario",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the seeded leader tries to start an order with pending critical safety steps THE SYSTEM SHALL show \"Complete los pasos críticos de seguridad.\" and keep the status \"Programada\".",
+      "WHEN the order is cancelled without a reason THE SYSTEM SHALL show \"Indique el motivo de la cancelación.\", and with a reason it SHALL show the status \"Cancelada\" and the timeline entry \"Programada → Cancelada\".",
+      "WHEN the history page of equipment `TR-001` is opened THE SYSTEM SHALL list the order number.",
+      "WHEN `/calendar` is opened for the order's month THE SYSTEM SHALL show the order number."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/order-transitions.spec.ts"
+    ],
+    "checkpoint": "step-37-order-detail",
+    "files": ["src/app/(app)/orders/[id]/page.tsx", "src/components/orders/transition-actions.tsx", "src/app/(app)/equipment/[id]/history/page.tsx", "src/app/(app)/calendar/page.tsx", "tests/e2e/order-transitions.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T6",
+    "title": "Preventivos sugeridos y cron",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `compute_preventive_suggestions` runs with `TR-001` due THE SYSTEM SHALL create one open suggestion for it and one `preventive_due` notification for each leader, and a second run the same day SHALL return 0.",
+      "WHEN an authenticated user calls `compute_preventive_suggestions` THE SYSTEM SHALL raise `42501`.",
+      "WHEN `GET /api/cron/daily` has no `Authorization` header or a wrong secret THE SYSTEM SHALL respond 401 without calling `rpc`.",
+      "WHEN it has the correct bearer secret THE SYSTEM SHALL call `rpc(\"compute_preventive_suggestions\")` with today's Costa Rica date and respond 200 with `data.suggestions` equal to the RPC result.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/cron-route.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-38-preventive-cron",
+    "files": ["supabase/migrations/*_preventive_notifications.sql", "supabase/tests/database/14_preventive.test.sql", "src/lib/supabase/database.types.ts", "src/app/api/cron/daily/route.ts", "tests/unit/cron-route.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T7",
+    "title": "Sugerencias y avisos in-app",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the daily cron has run with a due equipment created by the spec THE SYSTEM SHALL list that equipment's `internal_code` on `/preventive` for the seeded leader.",
+      "WHEN the leader dismisses that suggestion THE SYSTEM SHALL remove it from the list after reload.",
+      "WHEN the leader has unread notifications THE SYSTEM SHALL show the bell labelled \"Notificaciones\" with a visible count, and \"Marcar todo como leído\" SHALL clear the count."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/preventive.spec.ts"
+    ],
+    "checkpoint": "step-39-preventive-ui",
+    "files": ["src/app/(app)/preventive/page.tsx", "src/server/preventive/actions.ts", "src/components/notifications/bell.tsx", "src/app/(app)/layout.tsx", "tests/e2e/preventive.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T8",
+    "title": "Reportes de falla y correo",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a client user with `fault_reports.create` inserts a fault report for their own site THE SYSTEM SHALL create one pending email notification of type `fault_report` for each leader of the organization.",
+      "WHEN a client user reports a site of another client THE SYSTEM SHALL raise `42501`, and a description shorter than 10 characters SHALL raise `23514`.",
+      "WHEN a corrective order is created with a `fault_report_id` THE SYSTEM SHALL set that report to `converted` with `converted_work_order_id` equal to the new order id.",
+      "WHEN `sendEmail` runs with `EMAIL_TRANSPORT=log` THE SYSTEM SHALL not instantiate Resend and SHALL return `{ ok: true, id: \"log\" }`.",
+      "WHEN `deliverPendingNotifications` sends one notification successfully and one fails THE SYSTEM SHALL mark them `sent` and `failed` and increment `delivery_attempts` on both.",
+      "WHEN `pnpm db:test` and `pnpm test tests/unit/email-send.test.ts` run THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/email-send.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-40-fault-reports",
+    "files": ["supabase/migrations/*_fault_reports.sql", "supabase/tests/database/15_fault_reports.test.sql", "src/lib/supabase/database.types.ts", "src/lib/email/send.ts", "tests/unit/email-send.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E5-T9",
+    "title": "Portal del cliente y fallas",
+    "epic": "05-work-orders",
+    "dependencies": ["E5-T8"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `cliente.jefe@demo.mmi.test` logs in THE SYSTEM SHALL land on `/portal` and list equipment `TR-001` of their client.",
+      "WHEN a fault description shorter than 10 characters is submitted THE SYSTEM SHALL show \"Describa la falla con al menos 10 caracteres.\"",
+      "WHEN a valid fault report is submitted THE SYSTEM SHALL show \"Reporte enviado.\" and the leader's `fault_report` notification SHALL end with `delivery_status = 'sent'`.",
+      "WHEN a client user opens `/dashboard` THE SYSTEM SHALL redirect to `/portal`, and WHEN an internal user opens `/portal` it SHALL redirect to `/dashboard`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/portal-fault.spec.ts"
+    ],
+    "checkpoint": "step-41-portal-faults",
+    "files": ["src/app/(portal)/layout.tsx", "src/app/(portal)/portal/page.tsx", "src/app/(portal)/portal/faults/new/page.tsx", "src/server/faults/actions.ts", "tests/e2e/portal-fault.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T1",
+    "title": "Wizard del técnico y borrador local",
+    "epic": "06-technician-app",
+    "dependencies": ["E5-T9"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `saveDraft` is called twice for one order with different fields THE SYSTEM SHALL make `loadDraft` return both fields merged.",
+      "WHEN `clearDraft` is called THE SYSTEM SHALL make `loadDraft` return `undefined` for that order and keep other orders' drafts.",
+      "WHEN two photos are enqueued and one is removed THE SYSTEM SHALL make `listQueuedPhotos` return only the other one.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/draft.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-42-tech-wizard",
+    "files": ["src/app/(app)/tech/page.tsx", "src/app/(app)/tech/orders/[id]/page.tsx", "src/components/tech/tech-wizard.tsx", "src/lib/tech/draft.ts", "tests/unit/draft.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T2",
+    "title": "Seguridad previa y detener trabajo",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T1"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the assigned technician opens an order with unanswered critical safety steps THE SYSTEM SHALL render \"Iniciar trabajo\" disabled with the text \"Complete los pasos críticos de seguridad.\"",
+      "WHEN a step that requires evidence is answered without evidence THE SYSTEM SHALL show \"Adjunte la evidencia de este paso.\" and store no result.",
+      "WHEN every safety step is answered and \"Iniciar trabajo\" is pressed THE SYSTEM SHALL show the status \"En progreso\".",
+      "WHEN \"Detener trabajo\" is confirmed with a reason THE SYSTEM SHALL show the status \"Detenida\", and \"Reanudar trabajo\" SHALL return it to \"En progreso\".",
+      "WHEN a technician not assigned to the order opens its page THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/tech-safety.spec.ts"
+    ],
+    "checkpoint": "step-43-tech-safety",
+    "files": ["src/components/tech/safety-checklist.tsx", "src/components/tech/stop-work-dialog.tsx", "src/server/tech/safety-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-safety.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T3",
+    "title": "Checklist y mediciones",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T2"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `evaluateRange(\"500\", 1000, null)` and `evaluateRange(\"95,5\", null, 90)` are evaluated THE SYSTEM SHALL return `\"low\"` and `\"high\"`, and `evaluateRange(\"abc\", 0, 1)` SHALL return `\"invalid\"`.",
+      "WHEN `evaluateRange(\"\", 0, 1)` and `evaluateRange(\"1500\", 1000, null)` are evaluated THE SYSTEM SHALL return `\"empty\"` and `\"ok\"`.",
+      "WHEN `rangeMessage(\"low\", 1000, null, \"MΩ\", \"es\")` is called THE SYSTEM SHALL return \"Fuera de rango: mínimo 1000 MΩ.\"",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/range.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-44-tech-checklist",
+    "files": ["src/components/tech/checklist-step.tsx", "src/lib/tech/range.ts", "src/server/tech/results-actions.ts", "tests/unit/range.test.ts", "src/components/tech/tech-wizard.tsx"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T4",
+    "title": "Fotos: esquema, política GPS y compresión",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the organization's GPS policy is required and a photo with `gps_status = 'denied'` is inserted THE SYSTEM SHALL raise `MM005`, and with the optional policy it SHALL be accepted.",
+      "WHEN an order with a `requires_photo` step and no photo for it is completed THE SYSTEM SHALL raise `MM002`.",
+      "WHEN a technician not assigned to the order inserts a photo THE SYSTEM SHALL raise `42501`.",
+      "WHEN `fitWithin(4000, 3000)` is called THE SYSTEM SHALL return width 1600 and height 1200, and `compressImage` without `createImageBitmap` SHALL reject with `IMAGE_UNSUPPORTED`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/compress.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-45-photos-schema",
+    "files": ["supabase/migrations/*_photos.sql", "supabase/tests/database/16_photos.test.sql", "src/lib/supabase/database.types.ts", "src/lib/images/compress.ts", "tests/unit/compress.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T5",
+    "title": "Captura de fotos con GPS",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T4"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the assigned technician uploads a photo with geolocation granted at 20 m accuracy THE SYSTEM SHALL show it in the gallery with the label \"GPS ok\".",
+      "WHEN the browser reports an accuracy of 150 m THE SYSTEM SHALL label the new photo \"GPS impreciso\".",
+      "WHEN the GPS policy is required and geolocation is not granted THE SYSTEM SHALL show \"Esta organización exige ubicación GPS en las fotos. Active la ubicación e intente de nuevo.\" and store no photo row.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm build",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/tech-photos.spec.ts"
+    ],
+    "checkpoint": "step-46-photo-capture",
+    "files": ["src/lib/geo/position.ts", "src/components/tech/photo-capture.tsx", "src/server/tech/photo-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-photos.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T6",
+    "title": "Actividades, observaciones y cierre",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T5"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the technician enters 500 for the insulation resistance step THE SYSTEM SHALL show \"Fuera de rango: mínimo 1000 MΩ.\", and after leaving the field and reloading it SHALL still show 500 with the \"Fuera de rango\" mark.",
+      "WHEN required checklist results or required photos are missing THE SYSTEM SHALL render \"Finalizar trabajo\" disabled with \"Faltan pasos obligatorios.\"",
+      "WHEN all required items exist and \"Finalizar trabajo\" is pressed THE SYSTEM SHALL show the status \"Finalizada\" and the link \"Ir a recepción\".",
+      "WHEN an activity is added and the page reloaded THE SYSTEM SHALL list \"Limpieza de bornes\" among the order's activities."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/tech-close.spec.ts"
+    ],
+    "checkpoint": "step-47-tech-close",
+    "files": ["src/components/tech/activities-step.tsx", "src/components/tech/close-step.tsx", "src/server/tech/close-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-close.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T7",
+    "title": "Recepciones: esquema y firma",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN a client user with `work.accept` records an accepted reception for an order in `pending_acceptance` THE SYSTEM SHALL set the order to `accepted` and store one remote reception.",
+      "WHEN a client user without `work.accept`, or of another client, records a reception THE SYSTEM SHALL raise `MM012`, and an order not in `pending_acceptance` SHALL raise `MM002`.",
+      "WHEN the lead technician records an on-site reception with a signer name and signature THE SYSTEM SHALL set the order to `accepted` with `channel = 'onsite'`, and a non-lead technician SHALL get `MM012`.",
+      "WHEN the signature pad is empty THE SYSTEM SHALL render \"Confirmar firma\" disabled, and after drawing, pressing it SHALL call `onConfirm` with a `data:image/png` URL.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/signature-pad.test.tsx",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-48-receptions-schema",
+    "files": ["supabase/migrations/*_receptions.sql", "supabase/tests/database/17_receptions.test.sql", "src/lib/supabase/database.types.ts", "src/components/signature/signature-pad.tsx", "tests/unit/signature-pad.test.tsx"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T8",
+    "title": "Informe PDF de mantenimiento",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `MaintenanceReport` is rendered with the sample data in `es` and in `en` THE SYSTEM SHALL produce buffers that start with `%PDF-` and are larger than 1000 bytes.",
+      "WHEN `keepSignedPhotos` receives two photo paths and signing fails for one of them THE SYSTEM SHALL return only the signed URL of the other, and `MaintenanceReport` rendered with no photos SHALL still produce a buffer that starts with `%PDF-`.",
+      "WHEN `pnpm build` runs with `src/app/api/v1/orders/[id]/report/route.ts` THE SYSTEM SHALL exit 0.",
+      "WHEN `src/lib/pdf/report-data.ts` is read THE SYSTEM SHALL not contain the column names `unit_cost`, `hourly_cost` or `labor_cost`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/report-pdf.test.tsx",
+      "rc=0; grep -nE 'unit_cost|hourly_cost|labor_cost' src/lib/pdf/report-data.ts || rc=$?; test \"$rc\" -eq 1",
+      "pnpm build"
+    ],
+    "checkpoint": "step-49-report-pdf",
+    "files": ["src/lib/pdf/fonts.ts", "src/lib/pdf/maintenance-report.tsx", "src/lib/pdf/report-data.ts", "src/app/api/v1/orders/[id]/report/route.ts", "tests/unit/report-pdf.test.tsx"],
+    "status": "pending"
+  },
+  {
+    "id": "E6-T9",
+    "title": "Recepción del cliente y correos",
+    "epic": "06-technician-app",
+    "dependencies": ["E6-T8"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the lead technician presses \"Solicitar recepción\" on a completed order THE SYSTEM SHALL show the status \"Pendiente de recepción\" and store a draft report.",
+      "WHEN the lead technician then requests `GET /api/v1/orders/<id>/report` THE SYSTEM SHALL answer 302 to a signed URL whose body starts with `%PDF-`, and `POST /api/v1/orders/<id>/report` SHALL answer 200 with `data.version` of at least 1.",
+      "WHEN `cliente.resp@demo.mmi.test` submits \"Aceptado con observaciones\" without a comment THE SYSTEM SHALL show \"Escriba sus observaciones.\"",
+      "WHEN the client responsible submits a decision with a comment and a drawn signature THE SYSTEM SHALL show \"Recepción registrada.\" and store a `final` report for the order.",
+      "WHEN `cliente.jefe@demo.mmi.test`, who lacks `work.accept`, opens the reception page THE SYSTEM SHALL render the not-found page.",
+      "WHEN the lead technician records an on-site reception signed by \"Ana Rojas\" THE SYSTEM SHALL show the status \"Recibida\"."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/reception.spec.ts"
+    ],
+    "checkpoint": "step-50-reception-flow",
+    "files": ["src/app/(portal)/portal/receptions/[id]/page.tsx", "src/app/(app)/tech/orders/[id]/sign/page.tsx", "src/server/receptions/actions.ts", "src/lib/email/templates/notice.tsx", "tests/e2e/reception.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T1",
+    "title": "Repuestos con costo separado",
+    "epic": "07-commercial",
+    "dependencies": ["E6-T9"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the seeded leader selects from `part_costs` THE SYSTEM SHALL return 0 rows, while the seeded admin SHALL see the cost.",
+      "WHEN the assigned technician adds a part to an in-progress order THE SYSTEM SHALL copy the current sale price into `unit_price_at_time` and the current cost into `work_order_part_costs`.",
+      "WHEN the part's price and cost change afterwards THE SYSTEM SHALL keep the values stored on the order unchanged.",
+      "WHEN the technician selects from `work_order_part_costs` THE SYSTEM SHALL return 0 rows, and an unassigned technician inserting into that order SHALL raise `42501`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0 and `pnpm build` SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm build"
+    ],
+    "checkpoint": "step-51-parts",
+    "files": ["supabase/migrations/*_parts.sql", "supabase/tests/database/18_parts.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/parts/page.tsx", "src/server/parts/actions.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T2",
+    "title": "Repuestos usados en el wizard",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T1"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the assigned technician adds 2 units of \"Fusible 10A\" THE SYSTEM SHALL list \"Fusible 10A × 2\" in the parts step after reload.",
+      "WHEN the parts step is rendered THE SYSTEM SHALL not show the part's cost 1200 or sale price 2500.",
+      "WHEN a used part is removed THE SYSTEM SHALL drop it from the list after reload."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/tech-parts.spec.ts"
+    ],
+    "checkpoint": "step-52-tech-parts",
+    "files": ["src/components/tech/parts-step.tsx", "src/server/tech/parts-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-parts.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T3",
+    "title": "Cotizaciones: esquema y aprobación",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T2"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN quote items 2 × 1000 taxable and 1 × 500 exempt are stored with a 13 % tax rate THE SYSTEM SHALL set `subtotal`, `tax` and `total` equal to the values computed in the test from the §4.12 formula, and `computeQuoteTotals` SHALL return the same three values.",
+      "WHEN `cliente.jefe@demo.mmi.test` approves a sent quote linked to an order awaiting approval THE SYSTEM SHALL set the quote to `approved` and the order to `approved` with its `quote_id`.",
+      "WHEN a client user without `quotes.approve` decides a quote THE SYSTEM SHALL raise `MM012`, and an expired quote SHALL raise `MM009`.",
+      "WHEN `authorize_work` records energized work without a qualified authorizer THE SYSTEM SHALL raise `23514`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/tax.test.ts",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-53-quotes-schema",
+    "files": ["supabase/migrations/*_quotes.sql", "supabase/tests/database/19_quotes.test.sql", "src/lib/supabase/database.types.ts", "src/lib/money/tax.ts", "tests/unit/tax.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T4",
+    "title": "Cotizaciones: UI y autorización directa",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T3"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the seeded leader adds the items 2 × 1000 taxable and 1 × 500 exempt THE SYSTEM SHALL display the subtotal, tax and total returned by `computeQuoteTotals` for those items.",
+      "WHEN \"Enviar al cliente\" is pressed THE SYSTEM SHALL show the status \"Enviada\" and create a `quote_pending` notification for each client user with `quotes.approve`.",
+      "WHEN a direct authorization marked as energized work has no qualified authorizer THE SYSTEM SHALL show \"Indique el autorizador calificado.\"",
+      "WHEN a complete direct authorization is registered THE SYSTEM SHALL show the order status \"Aprobada\"."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/quotes.spec.ts"
+    ],
+    "checkpoint": "step-54-quotes-ui",
+    "files": ["src/app/(app)/quotes/page.tsx", "src/app/(app)/quotes/new/page.tsx", "src/app/(app)/quotes/[id]/page.tsx", "src/server/quotes/actions.ts", "tests/e2e/quotes.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T5",
+    "title": "PDF de cotización y aprobación en el portal",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T4"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `cliente.jefe@demo.mmi.test` requests the quote PDF THE SYSTEM SHALL redirect to a signed URL whose body starts with `%PDF-`.",
+      "WHEN the quote is rejected without a comment THE SYSTEM SHALL show \"Indique el motivo del rechazo.\"",
+      "WHEN `cliente.jefe@demo.mmi.test` approves the quote THE SYSTEM SHALL show \"Aprobada\" and set the linked order to `approved`.",
+      "WHEN `cliente2.jefe@demo.mmi.test` opens the quote THE SYSTEM SHALL render the not-found page, and `cliente.resp@demo.mmi.test` SHALL not see the approve and reject buttons."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/quote-approval.spec.ts"
+    ],
+    "checkpoint": "step-55-quote-approval",
+    "files": ["src/lib/pdf/quote.tsx", "src/app/api/v1/quotes/[id]/pdf/route.ts", "src/app/(portal)/portal/quotes/[id]/page.tsx", "src/server/quotes/portal-actions.ts", "tests/e2e/quote-approval.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T6",
+    "title": "Mano de obra, costos y facturación",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T5"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN labor hours are recorded THE SYSTEM SHALL snapshot the technician's current hourly cost, and a later rate change SHALL not alter the stored snapshot.",
+      "WHEN the seeded admin reads `order_cost_summary` THE SYSTEM SHALL return `labor_cost` equal to hours times the snapshotted rate.",
+      "WHEN the seeded leader, control user, technician or a client user reads `order_cost_summary`, `user_cost_rates` or `billing_records` THE SYSTEM SHALL return 0 rows.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0 and `pnpm build` SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm build"
+    ],
+    "checkpoint": "step-56-labor-costs",
+    "files": ["supabase/migrations/*_labor_costs.sql", "supabase/tests/database/20_costs.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/orders/[id]/costs/page.tsx", "src/server/costs/actions.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E7-T7",
+    "title": "Vencimiento de cotizaciones y reintento de correos",
+    "epic": "07-commercial",
+    "dependencies": ["E7-T6"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `expire_quotes` runs THE SYSTEM SHALL set to `expired` only the sent quotes whose `valid_until` is before the given date, and a second run SHALL return 0.",
+      "WHEN an authenticated user calls `expire_quotes` THE SYSTEM SHALL raise `42501`.",
+      "WHEN `GET /api/cron/daily` runs with the correct secret THE SYSTEM SHALL call `compute_preventive_suggestions` and `expire_quotes` and return `suggestions`, `expiredQuotes` and `emailsSent` from their results.",
+      "WHEN `pnpm db:test`, `pnpm test tests/unit/cron-route.test.ts` and `pnpm build` run THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm test tests/unit/cron-route.test.ts",
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm build"
+    ],
+    "checkpoint": "step-57-quote-expiry",
+    "files": ["supabase/migrations/*_quote_expiry.sql", "supabase/tests/database/21_quote_expiry.test.sql", "src/app/api/cron/daily/route.ts", "tests/unit/cron-route.test.ts", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T1",
+    "title": "Viáticos: esquema",
+    "epic": "08-extensions",
+    "dependencies": ["E7-T7"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the assigned technician records an expense on their order THE SYSTEM SHALL accept it, and on an unassigned order it SHALL raise `42501`.",
+      "WHEN the same `client_request_id` is submitted twice by one user THE SYSTEM SHALL raise `23505`.",
+      "WHEN the order's lead with `expenses.approve` approves the expense THE SYSTEM SHALL set it to `approved`, and a user reviewing their own expense SHALL get `MM003`.",
+      "WHEN a rejected expense is edited by its author THE SYSTEM SHALL set its status to `corrected`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-58-expenses-schema",
+    "files": ["supabase/migrations/*_expenses.sql", "supabase/tests/database/22_expenses.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T2",
+    "title": "Viáticos del técnico",
+    "epic": "08-extensions",
+    "dependencies": ["E8-T1"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `expenseSchema` parses an amount of 0 or with 3 decimals THE SYSTEM SHALL reject it with an error on `amount`.",
+      "WHEN `expenseSchema` parses a `spentOn` date in the future THE SYSTEM SHALL reject it with an error on `spentOn`.",
+      "WHEN `reviewSchema` parses a rejection without a reason THE SYSTEM SHALL reject it with an error on `reason`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/expenses-validation.test.ts",
+      "pnpm build"
+    ],
+    "checkpoint": "step-59-expenses-tech",
+    "files": ["src/app/(app)/tech/expenses/page.tsx", "src/components/expenses/expense-form.tsx", "src/server/expenses/actions.ts", "src/lib/validation/expenses.ts", "tests/unit/expenses-validation.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T3",
+    "title": "Revisión y exportación de viáticos; facturación",
+    "epic": "08-extensions",
+    "dependencies": ["E8-T2"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the order's lead rejects an expense without a reason THE SYSTEM SHALL show \"Indique el motivo del rechazo.\", and with a reason the author SHALL see \"Rechazado\" and the reason.",
+      "WHEN the author corrects the rejected expense and the lead approves it THE SYSTEM SHALL show \"Aprobado\" to the author.",
+      "WHEN the seeded admin downloads the CSV export THE SYSTEM SHALL return a first line equal to `numero_orden,categoria,fecha,proveedor,monto,moneda,estado,reembolsable,facturable,tecnico`.",
+      "WHEN the seeded technician requests the export THE SYSTEM SHALL respond 403.",
+      "WHEN the seeded admin opens `/billing` THE SYSTEM SHALL show \"Registro no fiscal: la factura electrónica se emite fuera de MMI.\""
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/expenses.spec.ts"
+    ],
+    "checkpoint": "step-60-expenses-review",
+    "files": ["src/app/(app)/expenses/review/page.tsx", "src/server/expenses/review-actions.ts", "src/app/api/v1/exports/expenses/route.ts", "src/app/(app)/billing/page.tsx", "tests/e2e/expenses.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T4",
+    "title": "Vida útil de componentes",
+    "epic": "08-extensions",
+    "dependencies": ["E8-T3"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `lifespanStatus` computes exactly 70 % and exactly 90 % consumed with the default thresholds THE SYSTEM SHALL return `yellow` and `red` respectively, and below 70 % it SHALL return `green`.",
+      "WHEN `lifespanStatus` receives no reference date or no expected life THE SYSTEM SHALL return `unknown`.",
+      "WHEN a component installed 9 years and 6 months ago with a 10-year life is added THE SYSTEM SHALL show \"Rojo – reemplazo recomendado\".",
+      "WHEN its replacement is registered today THE SYSTEM SHALL show \"Verde – en vida útil\" and list the replacement in the history."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/lifespan.test.ts",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/components.spec.ts"
+    ],
+    "checkpoint": "step-61-lifespan",
+    "files": ["src/lib/lifespan/compute.ts", "tests/unit/lifespan.test.ts", "src/app/(app)/equipment/[id]/components/page.tsx", "src/server/components/replace-actions.ts", "tests/e2e/components.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T5",
+    "title": "Calificaciones y reclamos: esquema",
+    "epic": "08-extensions",
+    "dependencies": ["E8-T4"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN a client user rates an accepted order of their client THE SYSTEM SHALL store the rating, and a second rating by the same user SHALL raise `23505`.",
+      "WHEN a rating targets an order that is not accepted THE SYSTEM SHALL raise `MM002`, and updating a rating SHALL raise `MM010`.",
+      "WHEN a client user files a complaint THE SYSTEM SHALL assign a folio matching `RC-<year>-<6 digits>` and a `due_at` equal to creation time plus the organization's target hours.",
+      "WHEN the seeded technician selects ratings or complaints THE SYSTEM SHALL return 0 rows.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-62-quality-schema",
+    "files": ["supabase/migrations/*_quality.sql", "supabase/tests/database/23_quality.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E8-T6",
+    "title": "Calificaciones y reclamos: UI",
+    "epic": "08-extensions",
+    "dependencies": ["E8-T5"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `cliente.jefe@demo.mmi.test` rates an accepted order with 4 THE SYSTEM SHALL show \"Gracias por su calificación.\"",
+      "WHEN the client files a complaint THE SYSTEM SHALL show \"Reclamo registrado con el folio\" followed by a folio starting with `RC-`.",
+      "WHEN the seeded admin assigns the complaint and sets it to \"En revisión\" THE SYSTEM SHALL show that change in the complaint timeline.",
+      "WHEN the seeded technician opens `/complaints` THE SYSTEM SHALL render the not-found page."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/quality.spec.ts"
+    ],
+    "checkpoint": "step-63-quality-ui",
+    "files": ["src/app/(portal)/portal/orders/[id]/rate/page.tsx", "src/app/(app)/complaints/page.tsx", "src/app/(app)/complaints/[id]/page.tsx", "src/server/quality/actions.ts", "tests/e2e/quality.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T1",
+    "title": "Vistas de analítica",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E8-T6"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN the seeded admin selects from each `analytics_*` view THE SYSTEM SHALL return only rows whose `organizacion` is \"Demo Mantenimiento\".",
+      "WHEN a user without `analytics.export` selects from the views THE SYSTEM SHALL return 0 rows.",
+      "WHEN a user with `analytics.export` but without `costs.view` selects from `analytics_costos` THE SYSTEM SHALL return 0 rows.",
+      "WHEN `information_schema.columns` is queried for analytics views other than `analytics_costos` THE SYSTEM SHALL find no column whose name contains `costo` or `margen`.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint"
+    ],
+    "checkpoint": "step-64-analytics-views",
+    "files": ["supabase/migrations/*_analytics.sql", "supabase/seed.sql", "supabase/tests/database/24_analytics.test.sql", "src/lib/supabase/database.types.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T2",
+    "title": "Dashboards",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T1"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `paletteFor(3)` is called THE SYSTEM SHALL return the first three colors of `tokens.light.chartSeries` in order.",
+      "WHEN `paletteFor` is asked for more colors than the palette has THE SYSTEM SHALL repeat the palette from its first color.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0.",
+      "WHEN `pnpm test:e2e tests/e2e/shell.spec.ts` runs after this change THE SYSTEM SHALL still exit 0 with the seeded admin on `/dashboard`."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/chart-palette.test.ts",
+      "pnpm build",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/shell.spec.ts"
+    ],
+    "checkpoint": "step-65-dashboards",
+    "files": ["src/app/(app)/dashboard/page.tsx", "src/components/charts/orders-by-status.tsx", "src/components/charts/chart-palette.ts", "src/server/analytics/queries.ts", "tests/unit/chart-palette.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T3",
+    "title": "Exportaciones CSV/XLSX",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T2"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `toCsv` serializes a value containing a comma, a quote and a line break THE SYSTEM SHALL quote it and double the inner quotes, and a value starting with `=` SHALL be prefixed with `'`.",
+      "WHEN the seeded admin exports `ordenes` as CSV THE SYSTEM SHALL return a first line equal to `organizacion,numero,tipo,estado,prioridad,cliente,sede,provincia,programada,inicio,fin,tecnico_lider`.",
+      "WHEN an unknown view is requested THE SYSTEM SHALL respond 404, and the seeded leader SHALL get 403.",
+      "WHEN `format=xlsx` is requested THE SYSTEM SHALL respond with a spreadsheetml content type."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/export-serialize.test.ts",
+      "pnpm db:reset",
+      "pnpm test:e2e tests/e2e/exports.spec.ts"
+    ],
+    "checkpoint": "step-66-exports",
+    "files": ["src/app/api/v1/exports/[view]/route.ts", "src/lib/export/serialize.ts", "tests/unit/export-serialize.test.ts", "tests/e2e/exports.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T4",
+    "title": "Matriz RLS completa",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T3"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `90_rls_enabled.test.sql` runs THE SYSTEM SHALL find no public table without RLS, no public table readable by `anon`, and no analytics view without `security_invoker=on`.",
+      "WHEN `91_isolation_matrix.test.sql` runs as the admin of org B THE SYSTEM SHALL find 0 rows of org A in every public table that has `organization_id`.",
+      "WHEN the same file runs as `cliente2.jefe@demo.mmi.test` and as an unassigned technician THE SYSTEM SHALL find 0 rows of client 1 and 0 rows of the other technician's order respectively.",
+      "WHEN `92_costs_matrix.test.sql` runs THE SYSTEM SHALL find 0 cost rows for the leader, control, technician and client users, and rows for the admin.",
+      "WHEN `pnpm db:test` runs THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test"
+    ],
+    "checkpoint": "step-67-rls-matrix",
+    "files": ["supabase/tests/database/90_rls_enabled.test.sql", "supabase/tests/database/91_isolation_matrix.test.sql", "supabase/tests/database/92_costs_matrix.test.sql"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T5",
+    "title": "Rate limiting",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T4"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `hit_rate_limit` is called three times with a limit of 2 in one window THE SYSTEM SHALL return true, true and false.",
+      "WHEN an authenticated user calls `hit_rate_limit` or reads `rate_limits` THE SYSTEM SHALL raise `42501`.",
+      "WHEN the login action is blocked by `checkRateLimit` THE SYSTEM SHALL return `RATE_LIMITED` with \"Demasiados intentos. Espere un minuto e intente de nuevo.\" without calling `signInWithPassword`.",
+      "WHEN `pnpm db:test` runs and `pnpm test:e2e tests/e2e/auth-login.spec.ts` runs again THE SYSTEM SHALL exit 0 on both."
+    ],
+    "verify": [
+      "pnpm db:reset",
+      "pnpm db:test",
+      "pnpm db:types",
+      "pnpm typecheck",
+      "pnpm lint",
+      "pnpm test:e2e tests/e2e/auth-login.spec.ts"
+    ],
+    "checkpoint": "step-68-rate-limit",
+    "files": ["supabase/migrations/*_rate_limits.sql", "supabase/tests/database/25_rate_limits.test.sql", "src/lib/supabase/database.types.ts", "src/lib/rate-limit.ts", "src/app/(auth)/login/actions.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T6",
+    "title": "Logging, errores y reporte",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T5"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `log(\"info\", \"x\", { password: \"p\", nested: { apiKey: \"k\" } })` runs THE SYSTEM SHALL write one JSON line where both values are `\"[REDACTED]\"`.",
+      "WHEN `LOG_LEVEL` is `warn` THE SYSTEM SHALL write nothing for an `info` call.",
+      "WHEN `pnpm build` runs with `src/instrumentation.ts`, `src/app/error.tsx` and `src/app/global-error.tsx` THE SYSTEM SHALL exit 0.",
+      "WHEN `pnpm smoke /api/health=200 /=307` runs after the build THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/log.test.ts",
+      "pnpm build",
+      "pnpm smoke /api/health=200 /=307"
+    ],
+    "checkpoint": "step-69-observability",
+    "files": ["src/lib/log.ts", "src/app/error.tsx", "src/app/global-error.tsx", "src/instrumentation.ts", "tests/unit/log.test.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T7",
+    "title": "Cabeceras, Vercel y despliegue",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T6"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/vercel-config.test.ts` runs THE SYSTEM SHALL assert the cron path `/api/cron/daily`, the existence of its route file, the five security headers and `cacheComponents: false`.",
+      "WHEN `docs/DEPLOYMENT.md` is read THE SYSTEM SHALL contain the headings `## Variables de entorno`, `## Supabase`, `## Vercel`, `## Cron`, `## Correo`, `## Migraciones` and `## Reversión`.",
+      "WHEN `pnpm build` runs THE SYSTEM SHALL exit 0.",
+      "WHEN `pnpm smoke /api/health=200 /=307` runs after the build THE SYSTEM SHALL exit 0."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm test tests/unit/vercel-config.test.ts",
+      "missing=0; for h in '## Variables de entorno' '## Supabase' '## Vercel' '## Cron' '## Correo' '## Migraciones' '## Reversión'; do grep -qxF \"$h\" docs/DEPLOYMENT.md || missing=1; done; test \"$missing\" -eq 0",
+      "pnpm build",
+      "pnpm smoke /api/health=200 /=307"
+    ],
+    "checkpoint": "step-70-deploy-config",
+    "files": ["next.config.ts", "vercel.json", "tests/unit/vercel-config.test.ts", "docs/DEPLOYMENT.md"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T8",
+    "title": "E2E de flujos integrales",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T7"],
+    "priority": "p0",
+    "acceptance": [
+      "WHEN the full preventive flow runs through the UI THE SYSTEM SHALL end with the order \"Recibida\" and a final report PDF starting with `%PDF-`.",
+      "WHEN the full corrective flow runs from a client fault report THE SYSTEM SHALL end with the order accepted after quote approval, scheduling and execution.",
+      "WHEN the admin of org B or `cliente2.jefe@demo.mmi.test` opens URLs of org A or client 1 records THE SYSTEM SHALL render the not-found page, and direct API selects SHALL return 0 rows.",
+      "WHEN `/login`, `/dashboard`, a technician order page and `/portal` are checked at 375 px THE SYSTEM SHALL have one `h1`, accessible names on every form control, `alt` on every image, the skip link as first focus and no horizontal scroll.",
+      "WHEN `pnpm test:e2e` runs the whole suite THE SYSTEM SHALL exit 0 with 0 failed."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm typecheck",
+      "pnpm db:reset",
+      "pnpm test:e2e"
+    ],
+    "checkpoint": "step-71-e2e-flows",
+    "files": ["tests/e2e/full-preventive.spec.ts", "tests/e2e/full-corrective.spec.ts", "tests/e2e/isolation.spec.ts", "tests/e2e/a11y.spec.ts"],
+    "status": "pending"
+  },
+  {
+    "id": "E9-T9",
+    "title": "Documentación final",
+    "epic": "09-analytics-launch",
+    "dependencies": ["E9-T8"],
+    "priority": "p1",
+    "acceptance": [
+      "WHEN `pnpm test tests/unit/docs.test.ts` runs THE SYSTEM SHALL assert that every table and view created in `supabase/migrations/` has a `### <name>` section in `docs/DATA_DICTIONARY.md`.",
+      "WHEN the same test reads `docs/ACCEPTANCE.md` THE SYSTEM SHALL find the nine headings `## Épica 1` to `## Épica 9`.",
+      "WHEN the same test reads `docs/PRD.md` THE SYSTEM SHALL find the headings `## Visión`, `## Usuarios`, `## Alcance v1`, `## Fuera de alcance` and `## Métricas`.",
+      "WHEN `pnpm test` runs the whole unit suite THE SYSTEM SHALL exit 0 with 0 failed."
+    ],
+    "verify": [
+      "pnpm lint",
+      "pnpm test tests/unit/docs.test.ts",
+      "pnpm test"
+    ],
+    "checkpoint": "step-72-docs",
+    "files": ["docs/PRD.md", "docs/ACCEPTANCE.md", "docs/DATA_DICTIONARY.md", "tests/unit/docs.test.ts"],
+    "status": "pending"
+  }
+]
