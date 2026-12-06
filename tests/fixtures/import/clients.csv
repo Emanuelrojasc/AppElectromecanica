@@ -1,0 +1,5 @@
+trade_name,legal_name,id_type,id_number,economic_activity_code,phone,billing_email,preferred_locale
+Hospital del Sur,Hospital del Sur S.A.,juridica,3-101-555001,,2222-3333,facturas@hospitalsur.test,es
+Juan Pérez Mora,,fisica,112345678,,,juan.perez@correo.test,es
+Ana Solís Rojas,,fisica,11234567,,,,es
+Hospital del Sur Bis,,juridica,3101555001,,,,en

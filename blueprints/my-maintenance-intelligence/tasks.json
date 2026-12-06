@@ -566,7 +566,7 @@
     ],
     "checkpoint": "step-25-import-parse",
     "files": ["src/lib/import/parse.ts", "src/lib/import/validate.ts", "src/lib/import/templates.ts", "tests/unit/import.test.ts", "tests/fixtures/import/clients.csv"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T9",
