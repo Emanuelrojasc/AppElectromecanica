@@ -409,7 +409,7 @@
     ],
     "checkpoint": "step-18-storage",
     "files": ["supabase/migrations/*_storage.sql", "supabase/tests/database/04_storage.test.sql", "src/lib/storage/paths.ts", "tests/unit/storage-paths.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T2",
