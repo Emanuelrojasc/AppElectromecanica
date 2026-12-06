@@ -293,7 +293,7 @@
     ],
     "checkpoint": "step-13-route-guard",
     "files": ["src/proxy.ts", "src/app/(app)/layout.tsx", "src/lib/auth/guards.ts", "tests/unit/guards.test.ts", "tests/e2e/route-guard.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T6",
