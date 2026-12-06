@@ -37,6 +37,44 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"invitations": {
+                  Row: {
+                    "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"email": string,"expires_at": string,"id": string,"is_active": boolean,"organization_id": string,"role_ids": (string)[],"token_hash": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email": string,"expires_at"?: string,"id"?: string,"is_active"?: boolean,"organization_id": string,"role_ids": (string)[],"token_hash": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "accepted_at"?: string | null,"accepted_by"?: string | null,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"email"?: string,"expires_at"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"role_ids"?: (string)[],"token_hash"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitations_accepted_by_fkey"
+      columns: ["accepted_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_memberships": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"status": Database["public"]['Enums']["membership_status"],"updated_at": string,"updated_by": string | null,"user_id": string
@@ -261,7 +299,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "auth_client_id":
+            "accept_invitation":
+{ Args: { "p_token": string }; Returns: string
+                           },
+"auth_client_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "auth_org_ids":

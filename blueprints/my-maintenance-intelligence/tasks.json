@@ -341,7 +341,7 @@
     ],
     "checkpoint": "step-15-invitations-schema",
     "files": ["supabase/migrations/*_invitations.sql", "supabase/tests/database/03_invitations.test.sql", "src/lib/supabase/database.types.ts", "supabase/templates/invite.html", "supabase/config.jsonc"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T8",
