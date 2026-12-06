@@ -111,7 +111,7 @@
     ],
     "checkpoint": "step-05-brand-login",
     "files": ["src/components/brand/wordmark.tsx", "src/components/brand/logo.tsx", "src/app/(auth)/login/page.tsx", "tests/unit/wordmark.test.tsx", "tests/e2e/login-visual.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E1-T6",
