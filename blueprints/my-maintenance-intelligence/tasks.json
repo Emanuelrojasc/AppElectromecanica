@@ -246,7 +246,7 @@
     ],
     "checkpoint": "step-11-supabase-lib",
     "files": ["src/lib/env.ts", "src/lib/supabase/server.ts", "src/lib/supabase/client.ts", "src/lib/result.ts", "tests/unit/env-result.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T4",
