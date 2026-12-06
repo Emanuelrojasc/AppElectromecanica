@@ -101,6 +101,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"permissions": {
+                  Row: {
+                    "code": string,"description": string,"scope": Database["public"]['Enums']["user_type"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"description": string,"scope": Database["public"]['Enums']["user_type"]
+                  }
+                  Update: {
+                    "code"?: string,"description"?: string,"scope"?: Database["public"]['Enums']["user_type"]
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "client_id": string | null,"created_at": string,"created_by": string | null,"email": string,"full_name": string,"gps_consent_at": string | null,"id": string,"is_active": boolean,"is_platform_admin": boolean,"last_sign_in_at": string | null,"locale": Database["public"]['Enums']["app_locale"],"phone": string | null,"updated_at": string,"updated_by": string | null,"user_type": Database["public"]['Enums']["user_type"]
@@ -127,6 +141,120 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"role_permissions": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"permission_code": string,"role_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"permission_code": string,"role_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"permission_code"?: string,"role_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "role_permissions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "role_permissions_organization_id_role_id_fkey"
+      columns: ["organization_id","role_id"]
+isOneToOne: false
+      referencedRelation: "roles"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "role_permissions_permission_code_fkey"
+      columns: ["permission_code"]
+isOneToOne: false
+      referencedRelation: "permissions"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "role_permissions_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"roles": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_system": boolean,"name": string,"organization_id": string,"scope": Database["public"]['Enums']["user_type"],"system_key": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_system"?: boolean,"name": string,"organization_id": string,"scope": Database["public"]['Enums']["user_type"],"system_key"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_system"?: boolean,"name"?: string,"organization_id"?: string,"scope"?: Database["public"]['Enums']["user_type"],"system_key"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "roles_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roles_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "roles_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"user_roles": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"role_id": string,"updated_at": string,"updated_by": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"role_id": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"role_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_roles_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_roles_organization_id_role_id_fkey"
+      columns: ["organization_id","role_id"]
+isOneToOne: false
+      referencedRelation: "roles"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "user_roles_organization_id_user_id_fkey"
+      columns: ["organization_id","user_id"]
+isOneToOne: false
+      referencedRelation: "organization_memberships"
+      referencedColumns: ["organization_id","user_id"]
+    },{
+      foreignKeyName: "user_roles_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_roles_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -138,6 +266,15 @@ isOneToOne: false
                            },
 "auth_org_ids":
 { Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"auth_org_member_ids":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"auth_orgs_with":
+{ Args: { "p_code": string }; Returns: string[]
+                           },
+"has_permission":
+{ Args: { "p_code": string,"p_org": string }; Returns: boolean
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean

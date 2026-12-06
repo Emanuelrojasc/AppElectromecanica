@@ -55,3 +55,43 @@ begin
 end $$;
 revoke execute on function tests.clear_auth() from public, anon;
 grant execute on function tests.clear_auth() to authenticated;
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 10 · organizaciones y usuarios internos (UUID fijos de §4 Seed data)
+-- ---------------------------------------------------------------------------------------------
+-- El trigger seed_system_roles crea los 6 roles de sistema de cada organización.
+insert into public.organizations (id, name, slug, allow_example_procedures) values
+  ('aaaaaaaa-0000-4000-8000-000000000001', 'Demo Mantenimiento', 'demo-mantenimiento', true),
+  ('bbbbbbbb-0000-4000-8000-000000000002', 'Otra Empresa', 'otra-empresa', false);
+
+select tests.create_user('00000000-0000-4000-8000-00000000f001', 'plataforma@mmi.test', 'Superadmin de plataforma');
+select tests.create_user('00000000-0000-4000-8000-00000000a001', 'admin@demo.mmi.test', 'Admin Demo');
+select tests.create_user('00000000-0000-4000-8000-00000000a002', 'lider@demo.mmi.test', 'Líder Demo');
+select tests.create_user('00000000-0000-4000-8000-00000000a003', 'control@demo.mmi.test', 'Control Demo');
+select tests.create_user('00000000-0000-4000-8000-00000000a004', 'tecnico1@demo.mmi.test', 'Técnico Uno');
+select tests.create_user('00000000-0000-4000-8000-00000000a005', 'tecnico2@demo.mmi.test', 'Técnico Dos');
+select tests.create_user('00000000-0000-4000-8000-00000000b001', 'admin@otra.mmi.test', 'Admin Otra Empresa');
+
+-- El superadmin no tiene membresía.
+update public.profiles set is_platform_admin = true
+where id = '00000000-0000-4000-8000-00000000f001';
+
+with seeded (user_id, organization_id, system_key) as (
+  values
+    ('00000000-0000-4000-8000-00000000a001'::uuid, 'aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'admin'),
+    ('00000000-0000-4000-8000-00000000a002'::uuid, 'aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'leader'),
+    ('00000000-0000-4000-8000-00000000a003'::uuid, 'aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'control'),
+    ('00000000-0000-4000-8000-00000000a004'::uuid, 'aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'technician'),
+    ('00000000-0000-4000-8000-00000000a005'::uuid, 'aaaaaaaa-0000-4000-8000-000000000001'::uuid, 'technician'),
+    ('00000000-0000-4000-8000-00000000b001'::uuid, 'bbbbbbbb-0000-4000-8000-000000000002'::uuid, 'admin')
+),
+memberships as (
+  insert into public.organization_memberships (organization_id, user_id, status)
+  select organization_id, user_id, 'active' from seeded
+  returning organization_id, user_id
+)
+insert into public.user_roles (organization_id, user_id, role_id)
+select s.organization_id, s.user_id, r.id
+from seeded s
+join memberships m on m.organization_id = s.organization_id and m.user_id = s.user_id
+join public.roles r on r.organization_id = s.organization_id and r.system_key = s.system_key;

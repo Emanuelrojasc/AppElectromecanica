@@ -222,7 +222,7 @@
     ],
     "checkpoint": "step-10-permissions-roles",
     "files": ["supabase/migrations/*_permissions_roles.sql", "supabase/seed.sql", "supabase/tests/database/02_permissions.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T3",
