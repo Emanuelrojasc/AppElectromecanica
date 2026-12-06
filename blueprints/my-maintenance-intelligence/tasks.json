@@ -477,7 +477,7 @@
     ],
     "checkpoint": "step-21-clients-ui",
     "files": ["src/app/(app)/clients/page.tsx", "src/app/(app)/clients/[id]/page.tsx", "src/server/clients/actions.ts", "src/lib/validation/clients.ts", "tests/unit/clients-validation.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T5",
