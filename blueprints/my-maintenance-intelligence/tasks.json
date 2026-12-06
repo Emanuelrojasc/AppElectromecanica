@@ -172,7 +172,7 @@
     ],
     "checkpoint": "step-08-ci",
     "files": [".github/workflows/ci.yml", "tests/unit/ci-config.test.ts", "docs/DECISIONS.md"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T1",

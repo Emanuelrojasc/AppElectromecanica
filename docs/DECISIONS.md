@@ -1,0 +1,25 @@
+# Registro de decisiones
+
+Copia de la tabla de decisiones de `blueprints/my-maintenance-intelligence/blueprint.md` §20.3. Cada decisión nueva se agrega aquí con el mismo formato.
+
+| # | Decisión | Alternativa descartada | Por qué | Se revierte si |
+|---|---|---|---|---|
+| 1 | Track ts-node: Next.js App Router con Server Components y server actions | SPA + API REST separada | Una sola capa de autorización y un solo despliegue; las acciones eliminan la API intermedia | Se necesita una app nativa o terceros que consuman una API pública estable |
+| 2 | Supabase Postgres con RLS como barrera de datos | Autorización solo en la capa de aplicación | RLS protege también las llamadas directas con el JWT del usuario; es la única barrera que no se puede olvidar en un endpoint | El costo de RLS en consultas grandes supera el presupuesto de latencia de §16 tras optimizar |
+| 3 | Supabase Auth | Clerk / Auth.js | Un solo dueño de sesión y `auth.uid()` disponible dentro de las políticas | Se exige SSO empresarial (SAML) que el plan de Supabase no cubra |
+| 4 | Migraciones SQL con la CLI de Supabase, sin ORM | Prisma / Drizzle | RLS, triggers y funciones se escriben en SQL de todos modos; un ORM sería un segundo sistema de migraciones | El equipo crece y la mayoría del trabajo pasa a ser CRUD sin lógica en la base |
+| 5 | Vercel + Vercel Cron diario | Cola de trabajos con worker | Las tareas periódicas son diarias e idempotentes | Aparece trabajo de larga duración (más que el límite de una función) o colas con reintentos finos |
+| 6 | Tailwind CSS v4 + shadcn/ui | Librería de componentes cerrada (MUI) | Tokens CSS-first sin runtime y componentes editables en el repo | La marca exige un sistema de diseño corporativo ya implementado en otra librería |
+| 7 | Estado en el servidor; react-query solo en el wizard del técnico | Store global en el cliente | Casi toda la UI es lectura del servidor; el wizard es el único lugar con reintentos y estado local | Varias pantallas necesitan edición colaborativa en tiempo real |
+| 8 | Biome como único lint y formato | ESLint + Prettier | Una herramienta, un archivo, más rápida; parser de Tailwind v4 | Se necesita una regla de lint que solo exista como plugin de ESLint |
+| 9 | next-intl sin prefijo de idioma en la URL (cookie `NEXT_LOCALE`) | Rutas `/es` y `/en` | Las URLs de órdenes y del portal se comparten por correo y no deben cambiar con el idioma | Se necesita SEO público por idioma |
+| 10 | Validación de env perezosa por grupo | Validar todo al arrancar | Cada variable se exige desde el paso que la consume; ningún gate anterior necesita secretos falsos | Un incidente en producción por una variable faltante que una validación al arrancar habría detectado |
+| 11 | pnpm instalado con `npm install -g` | Corepack | Corepack no viene con Node ≥ 25 y en Node 24 no está verificado | Corepack vuelve a ser estable y verificado en la versión de Node fijada |
+| 12 | El checklist de seguridad previo es siempre bloqueante en pasos críticos | Un interruptor de política "si la política lo exige" | La política que se modela: todo procedimiento aprobado con pasos `is_critical` los exige; un procedimiento sin pasos críticos no bloquea | El cliente documenta trabajos donde un paso crítico no aplica y necesita una excepción auditada |
+| 13 | Rate limit del login que permite la solicitud si el RPC falla | Bloquear el login si la base no responde | Disponibilidad del login sobre bloqueo ante fallas de la base; Supabase Auth mantiene sus propios límites | Se detecta abuso de credenciales durante caídas parciales |
+| 14 | Copia inmutable (snapshot) de checklist y seguridad en cada orden | Referenciar la versión vigente de la plantilla | Una orden cerrada debe mostrar exactamente lo que se ejecutó aunque la plantilla cambie | Los snapshots crecen más que el almacenamiento presupuestado |
+| 15 | Costos en tablas separadas con RLS propia | Permisos por columna | Las políticas de fila son más simples de probar (0 filas) y no dependen de que cada consulta omita columnas | Postgres/Supabase ofrece seguridad por columna verificable con la misma facilidad |
+| 16 | PWA con borrador local y reintento de fotos | Offline completo con sincronización | Resolver conflictos multiusuario es un subsistema propio | Más del 20 % de las órdenes del piloto quedan sin enviar por conectividad |
+| 17 | `read-excel-file` / `write-excel-file` | exceljs / `xlsx` | exceljs sin mantenimiento desde 2024-01-12; `xlsx` de npm congelado en 0.18.5 | Se necesita leer fórmulas o estilos complejos de Excel |
+| 18 | Verificación de accesibilidad propia en Playwright | `@axe-core/playwright` | No estaba en el informe de versiones verificado; sin pin no se instala | `@axe-core/playwright` se verifica con `stack-researcher` y se agrega con versión exacta |
+| 19 | Gates por propiedades, sin golden files byte a byte | Snapshots y archivos esperados | Los bytes de PDF, fechas y formatos cambian con versiones de runtime y fuentes | Aparece un formato de salida contractual con un tercero que exige bytes exactos |
