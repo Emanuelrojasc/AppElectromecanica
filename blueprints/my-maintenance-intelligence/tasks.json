@@ -545,7 +545,7 @@
     ],
     "checkpoint": "step-24-equipment-ui",
     "files": ["src/app/(app)/equipment/page.tsx", "src/app/(app)/equipment/[id]/page.tsx", "src/server/equipment/actions.ts", "src/lib/validation/equipment.ts", "tests/e2e/equipment.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T8",
