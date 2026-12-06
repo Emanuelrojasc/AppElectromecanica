@@ -431,7 +431,7 @@
     ],
     "checkpoint": "step-19-platform-orgs",
     "files": ["src/app/(app)/platform/organizations/page.tsx", "src/app/(app)/settings/organization/page.tsx", "src/server/platform/actions.ts", "src/lib/validation/organizations.ts", "tests/e2e/platform-orgs.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T3",
