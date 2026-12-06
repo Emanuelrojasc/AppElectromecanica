@@ -499,7 +499,7 @@
     ],
     "checkpoint": "step-22-sites-contacts",
     "files": ["src/components/clients/site-form.tsx", "src/components/clients/contact-form.tsx", "src/server/clients/sites-actions.ts", "src/lib/validation/sites.ts", "tests/e2e/clients.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T6",

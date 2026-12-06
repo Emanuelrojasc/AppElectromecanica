@@ -12,6 +12,7 @@ import type { ErrorCode } from "@/lib/result";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { CLIENT_FIELD_MESSAGES } from "@/lib/validation/clients";
 import { createClient, deactivateClient, updateClient } from "@/server/clients/actions";
+import { createContact, createSite } from "@/server/clients/sites-actions";
 
 const copy = defineCopy({
   es: {
@@ -29,11 +30,6 @@ const copy = defineCopy({
     saved: "Cliente guardado.",
     deactivate: "Desactivar cliente",
     duplicate: "Ya existe un cliente con esa identificación.",
-    sites: "Sedes",
-    contacts: "Contactos",
-    noSites: "Este cliente no tiene sedes.",
-    noContacts: "Este cliente no tiene contactos.",
-    primary: "Principal",
     fisica: "Cédula física",
     juridica: "Cédula jurídica",
     dimex: "DIMEX",
@@ -56,11 +52,6 @@ const copy = defineCopy({
     saved: "Client saved.",
     deactivate: "Deactivate client",
     duplicate: "A client with that identification already exists.",
-    sites: "Sites",
-    contacts: "Contacts",
-    noSites: "This client has no sites.",
-    noContacts: "This client has no contacts.",
-    primary: "Primary",
     fisica: "Physical ID",
     juridica: "Legal ID",
     dimex: "DIMEX",
@@ -236,13 +227,8 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/c
         <ClientRelatedLists
           sites={sites ?? []}
           contacts={contacts ?? []}
-          labels={{
-            sites: c.sites,
-            contacts: c.contacts,
-            noSites: c.noSites,
-            noContacts: c.noContacts,
-            primary: c.primary,
-          }}
+          siteAction={canEdit ? createSite.bind(null, client.id) : undefined}
+          contactAction={canEdit ? createContact.bind(null, client.id) : undefined}
         />
       ) : null}
     </div>
