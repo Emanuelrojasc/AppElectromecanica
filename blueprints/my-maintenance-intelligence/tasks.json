@@ -197,7 +197,7 @@
     ],
     "checkpoint": "step-09-db-foundation",
     "files": ["supabase/migrations/*_foundation.sql", "supabase/seed.sql", "supabase/tests/database/01_foundation.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T2",
