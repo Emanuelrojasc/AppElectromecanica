@@ -386,7 +386,7 @@
     ],
     "checkpoint": "step-17-roles-ui",
     "files": ["src/app/(app)/settings/roles/page.tsx", "src/server/roles/actions.ts", "src/components/settings/role-permissions-form.tsx", "tests/e2e/roles.spec.ts", "docs/ROLE_MATRIX.md"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T1",
