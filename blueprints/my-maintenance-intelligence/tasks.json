@@ -363,7 +363,7 @@
     ],
     "checkpoint": "step-16-invite-flow",
     "files": ["src/lib/supabase/admin.ts", "src/server/users/invite.ts", "src/app/(auth)/accept-invite/page.tsx", "src/app/(app)/settings/users/page.tsx", "tests/e2e/invite.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T9",

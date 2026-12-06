@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { publicSupabaseEnv } from "@/lib/env";
+import { publicSupabaseEnv, siteEnv } from "@/lib/env";
 import type { Database } from "@/lib/supabase/database.types";
 
 const querySchema = z.object({
@@ -12,12 +12,23 @@ const querySchema = z.object({
   next: z.string().optional(),
 });
 
-/** Solo rutas del mismo origen: empiezan con "/" y no con "//" ni "/\". */
+/**
+ * Solo destinos del mismo origen: una ruta que empieza con "/" (no "//" ni "/\"), o una URL absoluta
+ * del propio sitio (la plantilla de invitación pasa {{ .RedirectTo }}, que es absoluta). Cualquier
+ * otra cosa → /dashboard.
+ */
 function safeNext(next: string | undefined): string {
-  if (!next?.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) {
+  if (!next) return "/dashboard";
+  if (next.startsWith("/")) {
+    return next.startsWith("//") || next.startsWith("/\\") ? "/dashboard" : next;
+  }
+  try {
+    const target = new URL(next);
+    const site = new URL(siteEnv().NEXT_PUBLIC_SITE_URL);
+    return target.origin === site.origin ? `${target.pathname}${target.search}` : "/dashboard";
+  } catch {
     return "/dashboard";
   }
-  return next;
 }
 
 /**
