@@ -1,0 +1,194 @@
+{
+  "es": {
+    "common": {
+      "appName": "My Maintenance Intelligence",
+      "guardar": "Guardar",
+      "cancelar": "Cancelar",
+      "reintentar": "Reintentar",
+      "cargando": "Cargando…",
+      "sinConexion": "Sin conexión. Sus cambios se guardan en este dispositivo."
+    },
+    "theme": {
+      "toDark": "Cambiar a modo oscuro",
+      "toLight": "Cambiar a modo claro"
+    },
+    "shell": {
+      "skipToContent": "Saltar al contenido",
+      "navPrincipal": "Principal",
+      "navInferior": "Navegación inferior",
+      "logout": "Cerrar sesión"
+    },
+    "nav": {
+      "dashboard": "Inicio",
+      "clients": "Clientes",
+      "equipment": "Equipos",
+      "orders": "Órdenes",
+      "calendar": "Calendario",
+      "tech": "Mis trabajos",
+      "quotes": "Cotizaciones",
+      "settings": "Configuración"
+    },
+    "auth": {
+      "login": {
+        "title": "Ingresar.",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "submit": "Ingresar",
+        "invalid": "Correo o contraseña incorrectos.",
+        "forgot": "¿Olvidó su contraseña?",
+        "tagline": "Del mantenimiento a la decisión."
+      },
+      "forgot": {
+        "title": "Recuperar contraseña.",
+        "description": "Escriba su correo y le enviaremos un enlace para crear una contraseña nueva.",
+        "email": "Correo electrónico",
+        "submit": "Enviar enlace",
+        "sent": "Si el correo existe, le enviamos un enlace.",
+        "linkInvalid": "El enlace no es válido o venció. Solicite uno nuevo.",
+        "backToLogin": "Volver a ingresar"
+      },
+      "reset": {
+        "title": "Nueva contraseña.",
+        "password": "Contraseña nueva",
+        "confirm": "Confirmar contraseña",
+        "submit": "Guardar contraseña",
+        "short": "La contraseña debe tener al menos 8 caracteres.",
+        "mismatch": "Las contraseñas no coinciden.",
+        "linkInvalid": "El enlace no es válido o venció. Solicite uno nuevo.",
+        "requestNew": "Solicitar un enlace nuevo"
+      },
+      "invite": {
+        "title": "Aceptar invitación.",
+        "description": "Cree su contraseña para entrar a My Maintenance Intelligence.",
+        "submit": "Aceptar y entrar",
+        "invalid": "Esta invitación ya no es válida. Pida una nueva a su administrador."
+      }
+    },
+    "settings": {
+      "users": {
+        "title": "Usuarios.",
+        "invite": "Invitar usuario",
+        "email": "Correo electrónico",
+        "role": "Rol",
+        "send": "Enviar invitación",
+        "sent": "Invitación enviada.",
+        "empty": "Todavía no hay usuarios."
+      },
+      "roles": {
+        "title": "Roles y permisos.",
+        "new": "Nuevo rol",
+        "name": "Nombre del rol",
+        "permissions": "Permisos",
+        "saved": "Rol guardado.",
+        "system": "Rol del sistema"
+      }
+    },
+    "errors": {
+      "VALIDATION_FAILED": "Revise los campos marcados.",
+      "UNAUTHENTICATED": "Su sesión terminó. Ingrese de nuevo.",
+      "FORBIDDEN": "No tiene permiso para hacer esto.",
+      "NOT_FOUND": "No encontramos lo que busca.",
+      "INVALID_TRANSITION": "La orden no puede pasar a ese estado.",
+      "PRECONDITION_FAILED": "Falta completar un requisito antes de continuar.",
+      "CONFLICT": "Otra persona cambió estos datos. Recargue e intente de nuevo.",
+      "RATE_LIMITED": "Demasiados intentos. Espere un momento e intente de nuevo.",
+      "INTERNAL": "Ocurrió un error inesperado. Intente de nuevo."
+    }
+  },
+  "en": {
+    "common": {
+      "appName": "My Maintenance Intelligence",
+      "guardar": "Save",
+      "cancelar": "Cancel",
+      "reintentar": "Retry",
+      "cargando": "Loading…",
+      "sinConexion": "Offline. Your changes are saved on this device."
+    },
+    "theme": {
+      "toDark": "Switch to dark mode",
+      "toLight": "Switch to light mode"
+    },
+    "shell": {
+      "skipToContent": "Skip to content",
+      "navPrincipal": "Main",
+      "navInferior": "Bottom navigation",
+      "logout": "Sign out"
+    },
+    "nav": {
+      "dashboard": "Home",
+      "clients": "Clients",
+      "equipment": "Equipment",
+      "orders": "Orders",
+      "calendar": "Calendar",
+      "tech": "My jobs",
+      "quotes": "Quotes",
+      "settings": "Settings"
+    },
+    "auth": {
+      "login": {
+        "title": "Sign in.",
+        "email": "Email",
+        "password": "Password",
+        "submit": "Sign in",
+        "invalid": "Incorrect email or password.",
+        "forgot": "Forgot your password?",
+        "tagline": "From maintenance to decision."
+      },
+      "forgot": {
+        "title": "Recover password.",
+        "description": "Enter your email and we will send you a link to create a new password.",
+        "email": "Email",
+        "submit": "Send link",
+        "sent": "If the email exists, we sent you a link.",
+        "linkInvalid": "The link is invalid or expired. Request a new one.",
+        "backToLogin": "Back to sign in"
+      },
+      "reset": {
+        "title": "New password.",
+        "password": "New password",
+        "confirm": "Confirm password",
+        "submit": "Save password",
+        "short": "The password must be at least 8 characters.",
+        "mismatch": "The passwords do not match.",
+        "linkInvalid": "The link is invalid or expired. Request a new one.",
+        "requestNew": "Request a new link"
+      },
+      "invite": {
+        "title": "Accept invitation.",
+        "description": "Create your password to enter My Maintenance Intelligence.",
+        "submit": "Accept and enter",
+        "invalid": "This invitation is no longer valid. Ask your administrator for a new one."
+      }
+    },
+    "settings": {
+      "users": {
+        "title": "Users.",
+        "invite": "Invite user",
+        "email": "Email",
+        "role": "Role",
+        "send": "Send invitation",
+        "sent": "Invitation sent.",
+        "empty": "There are no users yet."
+      },
+      "roles": {
+        "title": "Roles and permissions.",
+        "new": "New role",
+        "name": "Role name",
+        "permissions": "Permissions",
+        "saved": "Role saved.",
+        "system": "System role"
+      }
+    },
+    "errors": {
+      "VALIDATION_FAILED": "Check the highlighted fields.",
+      "UNAUTHENTICATED": "Your session ended. Sign in again.",
+      "FORBIDDEN": "You do not have permission to do this.",
+      "NOT_FOUND": "We could not find what you are looking for.",
+      "INVALID_TRANSITION": "The order cannot move to that state.",
+      "PRECONDITION_FAILED": "A requirement must be completed before continuing.",
+      "CONFLICT": "Someone else changed this data. Reload and try again.",
+      "RATE_LIMITED": "Too many attempts. Wait a moment and try again.",
+      "INTERNAL": "An unexpected error occurred. Try again."
+    }
+  }
+}

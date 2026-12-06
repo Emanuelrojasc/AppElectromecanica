@@ -42,7 +42,7 @@
     ],
     "checkpoint": "step-02-i18n",
     "files": ["src/i18n/request.ts", "src/i18n/locale.ts", "messages/catalog.json", "next.config.ts", "tests/unit/messages-parity.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E1-T3",
