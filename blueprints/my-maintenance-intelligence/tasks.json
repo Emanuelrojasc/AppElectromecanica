@@ -590,7 +590,7 @@
     ],
     "checkpoint": "step-26-import-run",
     "files": ["supabase/tests/database/07_import.test.sql", "src/app/api/v1/imports/[entity]/route.ts", "src/app/(app)/imports/page.tsx", "tests/e2e/imports.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T1",
