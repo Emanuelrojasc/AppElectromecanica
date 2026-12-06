@@ -21,7 +21,7 @@
     ],
     "checkpoint": "step-01-health-smoke",
     "files": ["src/app/api/health/route.ts", "src/app/page.tsx", "tests/unit/health.test.ts"],
-    "status": "in_progress"
+    "status": "done"
   },
   {
     "id": "E1-T2",
