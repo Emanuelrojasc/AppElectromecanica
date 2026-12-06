@@ -268,7 +268,7 @@
     ],
     "checkpoint": "step-12-login",
     "files": ["src/app/(auth)/login/page.tsx", "src/app/(auth)/login/actions.ts", "src/app/auth/signout/route.ts", "src/lib/auth/session.ts", "tests/e2e/auth-login.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T5",
