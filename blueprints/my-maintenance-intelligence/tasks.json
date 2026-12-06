@@ -90,7 +90,7 @@
     ],
     "checkpoint": "step-04-design-tokens",
     "files": ["src/app/globals.css", "src/lib/design/tokens.ts", "tests/unit/tokens-contrast.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E1-T5",
