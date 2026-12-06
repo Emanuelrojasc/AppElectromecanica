@@ -37,6 +37,108 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"client_contacts": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string | null,"email": string | null,"id": string,"is_active": boolean,"is_primary": boolean,"locale": Database["public"]['Enums']["app_locale"],"name": string,"organization_id": string,"phone": string | null,"position": string | null,"receives_reports": boolean,"site_id": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"id"?: string,"is_active"?: boolean,"is_primary"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name": string,"organization_id": string,"phone"?: string | null,"position"?: string | null,"receives_reports"?: boolean,"site_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string | null,"email"?: string | null,"id"?: string,"is_active"?: boolean,"is_primary"?: boolean,"locale"?: Database["public"]['Enums']["app_locale"],"name"?: string,"organization_id"?: string,"phone"?: string | null,"position"?: string | null,"receives_reports"?: boolean,"site_id"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_contacts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_contacts_organization_id_client_id_fkey"
+      columns: ["organization_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "client_contacts_organization_id_client_id_site_id_fkey"
+      columns: ["organization_id","client_id","site_id"]
+isOneToOne: false
+      referencedRelation: "client_sites"
+      referencedColumns: ["organization_id","client_id","id"]
+    },{
+      foreignKeyName: "client_contacts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_sites": {
+                  Row: {
+                    "address": string | null,"canton": string,"client_id": string,"created_at": string,"created_by": string | null,"district": string,"id": string,"is_active": boolean,"latitude": number | null,"longitude": number | null,"name": string,"organization_id": string,"province": Database["public"]['Enums']["cr_province"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: string | null,"canton": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"district": string,"id"?: string,"is_active"?: boolean,"latitude"?: number | null,"longitude"?: number | null,"name": string,"organization_id": string,"province": Database["public"]['Enums']["cr_province"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "address"?: string | null,"canton"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"district"?: string,"id"?: string,"is_active"?: boolean,"latitude"?: number | null,"longitude"?: number | null,"name"?: string,"organization_id"?: string,"province"?: Database["public"]['Enums']["cr_province"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_sites_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_sites_organization_id_client_id_fkey"
+      columns: ["organization_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "client_sites_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "billing_email": string | null,"created_at": string,"created_by": string | null,"economic_activity_code": string | null,"id": string,"id_number": string,"id_type": Database["public"]['Enums']["id_type"],"is_active": boolean,"legal_name": string | null,"organization_id": string,"phone": string | null,"preferred_locale": Database["public"]['Enums']["app_locale"],"trade_name": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "billing_email"?: string | null,"created_at"?: string,"created_by"?: string | null,"economic_activity_code"?: string | null,"id"?: string,"id_number": string,"id_type": Database["public"]['Enums']["id_type"],"is_active"?: boolean,"legal_name"?: string | null,"organization_id": string,"phone"?: string | null,"preferred_locale"?: Database["public"]['Enums']["app_locale"],"trade_name": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "billing_email"?: string | null,"created_at"?: string,"created_by"?: string | null,"economic_activity_code"?: string | null,"id"?: string,"id_number"?: string,"id_type"?: Database["public"]['Enums']["id_type"],"is_active"?: boolean,"legal_name"?: string | null,"organization_id"?: string,"phone"?: string | null,"preferred_locale"?: Database["public"]['Enums']["app_locale"],"trade_name"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "clients_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "clients_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"email": string,"expires_at": string,"id": string,"is_active": boolean,"organization_id": string,"role_ids": (string)[],"token_hash": string,"updated_at": string,"updated_by": string | null
@@ -166,6 +268,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "profiles_client_fk"
+      columns: ["client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "profiles_created_by_fkey"
       columns: ["created_by"]
 isOneToOne: false
@@ -322,7 +430,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","gps_policy": "required"|"optional","membership_status": "active"|"suspended","user_type": "internal"|"client"
+            "app_locale": "es"|"en","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","user_type": "internal"|"client"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -442,7 +550,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"gps_policy": ["required", "optional"],"membership_status": ["active", "suspended"],"user_type": ["internal", "client"]
+            "app_locale": ["es", "en"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"user_type": ["internal", "client"]
           }
         }
 } as const

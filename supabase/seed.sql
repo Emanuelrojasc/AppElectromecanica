@@ -95,3 +95,49 @@ select s.organization_id, s.user_id, r.id
 from seeded s
 join memberships m on m.organization_id = s.organization_id and m.user_id = s.user_id
 join public.roles r on r.organization_id = s.organization_id and r.system_key = s.system_key;
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 20 · clientes, sedes y usuarios del cliente (UUID fijos de §4 Seed data)
+-- ---------------------------------------------------------------------------------------------
+insert into public.clients (id, organization_id, trade_name, legal_name, id_type, id_number, phone, billing_email) values
+  ('cccccccc-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000001',
+   'Hospital Central', 'Hospital Central S.A.', 'juridica', '3101000001', '2222-0001', 'facturas@hospital.test'),
+  ('cccccccc-0000-4000-8000-000000000002', 'aaaaaaaa-0000-4000-8000-000000000001',
+   'Planta Industrial Norte', 'Planta Industrial Norte S.A.', 'juridica', '3101000002', '2222-0002', 'facturas@planta.test'),
+  ('cccccccc-0000-4000-8000-000000000003', 'bbbbbbbb-0000-4000-8000-000000000002',
+   'Cliente Otra Empresa', 'Cliente Otra Empresa S.A.', 'juridica', '3101000003', '2222-0003', 'facturas@otra.test');
+
+insert into public.client_sites (id, organization_id, client_id, name, province, canton, district, address) values
+  ('dddddddd-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000001',
+   'cccccccc-0000-4000-8000-000000000001', 'Edificio principal', 'san_jose', 'San José', 'Carmen', 'Avenida 2, calle 14'),
+  ('dddddddd-0000-4000-8000-000000000002', 'aaaaaaaa-0000-4000-8000-000000000001',
+   'cccccccc-0000-4000-8000-000000000002', 'Planta Heredia', 'heredia', 'Heredia', 'Ulloa', 'Zona industrial'),
+  ('dddddddd-0000-4000-8000-000000000003', 'bbbbbbbb-0000-4000-8000-000000000002',
+   'cccccccc-0000-4000-8000-000000000003', 'Sede Cartago', 'cartago', 'Cartago', 'Oriental', 'Centro');
+
+select tests.create_user('00000000-0000-4000-8000-00000000c001', 'cliente.jefe@demo.mmi.test', 'Jefe Hospital Central');
+select tests.create_user('00000000-0000-4000-8000-00000000c002', 'cliente.resp@demo.mmi.test', 'Responsable Hospital Central');
+select tests.create_user('00000000-0000-4000-8000-00000000c003', 'cliente2.jefe@demo.mmi.test', 'Jefe Planta Norte');
+
+-- Como postgres: guard_profile_update solo bloquea al rol authenticated.
+update public.profiles set user_type = 'client', client_id = 'cccccccc-0000-4000-8000-000000000001'
+where id in ('00000000-0000-4000-8000-00000000c001', '00000000-0000-4000-8000-00000000c002');
+update public.profiles set user_type = 'client', client_id = 'cccccccc-0000-4000-8000-000000000002'
+where id = '00000000-0000-4000-8000-00000000c003';
+
+with seeded (user_id, system_key) as (
+  values
+    ('00000000-0000-4000-8000-00000000c001'::uuid, 'client_manager'),
+    ('00000000-0000-4000-8000-00000000c002'::uuid, 'client_responsible'),
+    ('00000000-0000-4000-8000-00000000c003'::uuid, 'client_manager')
+),
+memberships as (
+  insert into public.organization_memberships (organization_id, user_id, status)
+  select 'aaaaaaaa-0000-4000-8000-000000000001', user_id, 'active' from seeded
+  returning organization_id, user_id
+)
+insert into public.user_roles (organization_id, user_id, role_id)
+select m.organization_id, s.user_id, r.id
+from seeded s
+join memberships m on m.user_id = s.user_id
+join public.roles r on r.organization_id = m.organization_id and r.system_key = s.system_key;

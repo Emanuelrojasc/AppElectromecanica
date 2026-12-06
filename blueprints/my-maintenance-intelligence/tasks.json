@@ -455,7 +455,7 @@
     ],
     "checkpoint": "step-20-clients-schema",
     "files": ["supabase/migrations/*_clients.sql", "supabase/seed.sql", "supabase/tests/database/05_clients.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T4",
