@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { SwRegister } from "@/components/pwa/sw-register";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -16,6 +17,10 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   title: "My Maintenance Intelligence",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0E2C4F",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,6 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <ThemeProvider>
             {children}
             <Toaster />
+            <SwRegister />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

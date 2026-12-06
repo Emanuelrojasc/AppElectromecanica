@@ -151,7 +151,7 @@
     ],
     "checkpoint": "step-07-pwa",
     "files": ["src/app/manifest.ts", "public/sw.js", "src/components/pwa/sw-register.tsx", "src/app/layout.tsx", "tests/e2e/pwa.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E1-T8",
