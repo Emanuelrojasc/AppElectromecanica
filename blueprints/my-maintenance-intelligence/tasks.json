@@ -314,7 +314,7 @@
     ],
     "checkpoint": "step-14-password-recovery",
     "files": ["src/app/(auth)/forgot-password/page.tsx", "src/app/(auth)/actions.ts", "src/app/(auth)/reset-password/page.tsx", "src/app/auth/confirm/route.ts", "tests/e2e/auth-recovery.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E2-T7",
