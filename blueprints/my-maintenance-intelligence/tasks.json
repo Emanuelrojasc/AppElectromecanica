@@ -523,7 +523,7 @@
     ],
     "checkpoint": "step-23-equipment-schema",
     "files": ["supabase/migrations/*_equipment.sql", "supabase/seed.sql", "supabase/tests/database/06_equipment.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E3-T7",

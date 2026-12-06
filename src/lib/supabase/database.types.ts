@@ -139,6 +139,184 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"control_points": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"data_type": Database["public"]['Enums']["control_data_type"],"id": string,"is_active": boolean,"max_value": number | null,"min_value": number | null,"name": string,"options": Json | null,"organization_id": string,"unit": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"data_type": Database["public"]['Enums']["control_data_type"],"id"?: string,"is_active"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"name": string,"options"?: Json | null,"organization_id": string,"unit"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"data_type"?: Database["public"]['Enums']["control_data_type"],"id"?: string,"is_active"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"name"?: string,"options"?: Json | null,"organization_id"?: string,"unit"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "control_points_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "control_points_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "control_points_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"equipment": {
+                  Row: {
+                    "brand": string | null,"client_id": string,"created_at": string,"created_by": string | null,"equipment_type_id": string,"id": string,"installed_on": string | null,"internal_code": string,"is_active": boolean,"last_maintenance_on": string | null,"location_detail": string | null,"model": string | null,"organization_id": string,"preventive_frequency_days": number | null,"serial_number": string | null,"site_id": string,"status": Database["public"]['Enums']["equipment_status"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "brand"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"equipment_type_id": string,"id"?: string,"installed_on"?: string | null,"internal_code": string,"is_active"?: boolean,"last_maintenance_on"?: string | null,"location_detail"?: string | null,"model"?: string | null,"organization_id": string,"preventive_frequency_days"?: number | null,"serial_number"?: string | null,"site_id": string,"status"?: Database["public"]['Enums']["equipment_status"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "brand"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"equipment_type_id"?: string,"id"?: string,"installed_on"?: string | null,"internal_code"?: string,"is_active"?: boolean,"last_maintenance_on"?: string | null,"location_detail"?: string | null,"model"?: string | null,"organization_id"?: string,"preventive_frequency_days"?: number | null,"serial_number"?: string | null,"site_id"?: string,"status"?: Database["public"]['Enums']["equipment_status"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "equipment_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "equipment_organization_id_client_id_site_id_fkey"
+      columns: ["organization_id","client_id","site_id"]
+isOneToOne: false
+      referencedRelation: "client_sites"
+      referencedColumns: ["organization_id","client_id","id"]
+    },{
+      foreignKeyName: "equipment_organization_id_equipment_type_id_fkey"
+      columns: ["organization_id","equipment_type_id"]
+isOneToOne: false
+      referencedRelation: "equipment_types"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "equipment_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"equipment_attributes": {
+                  Row: {
+                    "control_point_id": string,"created_at": string,"created_by": string | null,"equipment_id": string,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "control_point_id": string,"created_at"?: string,"created_by"?: string | null,"equipment_id": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"value": string
+                  }
+                  Update: {
+                    "control_point_id"?: string,"created_at"?: string,"created_by"?: string | null,"equipment_id"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"value"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "equipment_attributes_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "equipment_attributes_organization_id_control_point_id_fkey"
+      columns: ["organization_id","control_point_id"]
+isOneToOne: false
+      referencedRelation: "control_points"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "equipment_attributes_organization_id_equipment_id_fkey"
+      columns: ["organization_id","equipment_id"]
+isOneToOne: false
+      referencedRelation: "equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "equipment_attributes_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"equipment_type_control_points": {
+                  Row: {
+                    "control_point_id": string,"created_at": string,"created_by": string | null,"equipment_type_id": string,"id": string,"is_active": boolean,"is_nameplate": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "control_point_id": string,"created_at"?: string,"created_by"?: string | null,"equipment_type_id": string,"id"?: string,"is_active"?: boolean,"is_nameplate"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "control_point_id"?: string,"created_at"?: string,"created_by"?: string | null,"equipment_type_id"?: string,"id"?: string,"is_active"?: boolean,"is_nameplate"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "equipment_type_control_points_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "equipment_type_control_points_organization_id_control_poin_fkey"
+      columns: ["organization_id","control_point_id"]
+isOneToOne: false
+      referencedRelation: "control_points"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "equipment_type_control_points_organization_id_equipment_ty_fkey"
+      columns: ["organization_id","equipment_type_id"]
+isOneToOne: false
+      referencedRelation: "equipment_types"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "equipment_type_control_points_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"equipment_types": {
+                  Row: {
+                    "code": string,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"name": string,"organization_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name": string,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name"?: string,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "equipment_types_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "equipment_types_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "equipment_types_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "accepted_at": string | null,"accepted_by": string | null,"client_id": string | null,"created_at": string,"created_by": string | null,"email": string,"expires_at": string,"id": string,"is_active": boolean,"organization_id": string,"role_ids": (string)[],"token_hash": string,"updated_at": string,"updated_by": string | null
@@ -425,12 +603,15 @@ isOneToOne: false
 "has_permission":
 { Args: { "p_code": string,"p_org": string }; Returns: boolean
                            },
+"import_rows":
+{ Args: { "p_entity": string,"p_org": string,"p_rows": Json }; Returns: number
+                           },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","user_type": "internal"|"client"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","user_type": "internal"|"client"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -550,7 +731,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"user_type": ["internal", "client"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"user_type": ["internal", "client"]
           }
         }
 } as const

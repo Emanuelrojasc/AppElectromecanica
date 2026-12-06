@@ -141,3 +141,52 @@ select m.organization_id, s.user_id, r.id
 from seeded s
 join memberships m on m.user_id = s.user_id
 join public.roles r on r.organization_id = m.organization_id and r.system_key = s.system_key;
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 23 · puntos de control del transformador, equipos y datos de placa (UUID fijos de §4 Seed data)
+-- ---------------------------------------------------------------------------------------------
+-- Los 5 tipos de equipo de cada organización los crea el trigger seed_equipment_types.
+with cp (name, data_type, unit, min_value, max_value, options, is_nameplate) as (
+  values
+    ('Tensión primaria', 'number'::public.control_data_type, 'kV', null::numeric, null::numeric, null::jsonb, false),
+    ('Resistencia de aislamiento', 'number', 'MΩ', 1000, null, null, false),
+    ('Temperatura de aceite', 'number', '°C', null, 90, null, false),
+    ('Nivel de aceite', 'option', null, null, null, '["Normal", "Bajo", "Alto"]'::jsonb, false),
+    ('Potencia nominal', 'number', 'kVA', null, null, null, true),
+    ('Tensión secundaria', 'number', 'V', null, null, null, true)
+),
+inserted as (
+  insert into public.control_points (organization_id, name, data_type, unit, min_value, max_value, options)
+  select 'aaaaaaaa-0000-4000-8000-000000000001', name, data_type, unit, min_value, max_value, options from cp
+  returning id, organization_id, name
+)
+insert into public.equipment_type_control_points (organization_id, equipment_type_id, control_point_id, is_nameplate)
+select i.organization_id, t.id, i.id, cp.is_nameplate
+from inserted i
+join cp on cp.name = i.name
+join public.equipment_types t on t.organization_id = i.organization_id and t.code = 'transformer';
+
+insert into public.equipment (id, organization_id, client_id, site_id, equipment_type_id, internal_code, location_detail,
+                              brand, model, serial_number, last_maintenance_on, preventive_frequency_days)
+select x.id::uuid, x.org::uuid, x.client::uuid, x.site::uuid, t.id, x.code, x.location, x.brand, x.model, x.serial,
+       current_date - 30, 180
+from (values
+  ('eeeeeeee-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000001',
+   'dddddddd-0000-4000-8000-000000000001', 'transformer', 'TR-001', 'Subestación principal', 'ABB', 'TRP-500', 'ABB-0001'),
+  ('eeeeeeee-0000-4000-8000-000000000002', 'aaaaaaaa-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000001',
+   'dddddddd-0000-4000-8000-000000000001', 'transformer', 'TR-002', 'Torre de emergencias', 'Siemens', 'GEAFOL-400', 'SIE-0002'),
+  ('eeeeeeee-0000-4000-8000-000000000003', 'aaaaaaaa-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000001',
+   'dddddddd-0000-4000-8000-000000000001', 'transformer', 'TR-003', 'Edificio de consulta externa', 'ABB', 'TRP-300', 'ABB-0003'),
+  ('eeeeeeee-0000-4000-8000-000000000004', 'aaaaaaaa-0000-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000002',
+   'dddddddd-0000-4000-8000-000000000002', 'ups', 'UPS-001', 'Cuarto de control', 'Eaton', '93PM-50', 'EAT-0004'),
+  ('eeeeeeee-0000-4000-8000-000000000005', 'bbbbbbbb-0000-4000-8000-000000000002', 'cccccccc-0000-4000-8000-000000000003',
+   'dddddddd-0000-4000-8000-000000000003', 'transformer', 'TR-B-001', 'Patio de transformadores', 'WEG', 'TPS-250', 'WEG-0005')
+) as x (id, org, client, site, type_code, code, location, brand, model, serial)
+join public.equipment_types t on t.organization_id = x.org::uuid and t.code = x.type_code;
+
+-- Datos de placa del equipo 1 (TR-001)
+insert into public.equipment_attributes (organization_id, equipment_id, control_point_id, value)
+select cp.organization_id, 'eeeeeeee-0000-4000-8000-000000000001', cp.id, v.value
+from (values ('Potencia nominal', '500'), ('Tensión secundaria', '480')) as v (name, value)
+join public.control_points cp
+  on cp.organization_id = 'aaaaaaaa-0000-4000-8000-000000000001' and cp.name = v.name;
