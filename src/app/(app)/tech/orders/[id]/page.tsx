@@ -6,6 +6,13 @@ import { resolveLocale } from "@/i18n/locale";
 import { requireInternal } from "@/lib/auth/guards";
 import { type OrderStatus, statusLabel } from "@/lib/orders/state-machine";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  addActivity,
+  closeReadiness,
+  completeOrder,
+  removeActivity,
+  saveGeneralNotes,
+} from "@/server/tech/close-actions";
 import { photoUrls, registerPhoto, requestPhotoUpload } from "@/server/tech/photo-actions";
 import { recordResult } from "@/server/tech/results-actions";
 import {
@@ -54,7 +61,7 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
     await Promise.all([
       supabase
         .from("work_orders")
-        .select("id, number, status, client_sites(name, clients(trade_name))")
+        .select("id, number, status, general_notes, client_sites(name, clients(trade_name))")
         .eq("id", id)
         .maybeSingle(),
       supabase
@@ -84,7 +91,7 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         .eq("work_order_id", id),
       supabase
         .from("work_order_activities")
-        .select("description")
+        .select("id, description")
         .eq("work_order_id", id)
         .eq("is_active", true)
         .order("created_at"),
@@ -109,6 +116,7 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
       status: order.data.status,
       statusLabel: statusLabel[order.data.status as OrderStatus][locale],
       place: [site?.clients?.trade_name, site?.name].filter(Boolean).join(" · "),
+      generalNotes: order.data.general_notes ?? "",
     },
     safety: (safety.data ?? []).map((step) => ({
       id: step.id,
@@ -154,7 +162,7 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
           };
         }),
     })),
-    activities: (activities.data ?? []).map((a) => a.description),
+    activities: (activities.data ?? []).map((a) => ({ id: a.id, description: a.description })),
   };
 
   return (
@@ -170,6 +178,11 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         requestPhotoUpload,
         registerPhoto,
         photoUrls,
+        addActivity,
+        removeActivity,
+        saveGeneralNotes,
+        closeReadiness,
+        completeOrder,
       }}
     />
   );

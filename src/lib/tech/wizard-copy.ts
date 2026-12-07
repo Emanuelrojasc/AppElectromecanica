@@ -1,6 +1,6 @@
 import { defineCopy } from "@/i18n/locale";
 
-// Textos del wizard del técnico (paso 42). Los pasos se completan en 43–47.
+// Textos del marco del wizard del técnico; cada paso trae sus propios textos.
 export const wizardCopy = defineCopy({
   es: {
     steps: {
@@ -16,18 +16,6 @@ export const wizardCopy = defineCopy({
     offline:
       "Sin conexión. Sus respuestas se guardan en este dispositivo y se enviarán al recuperar la señal.",
     recovered: "Se recuperaron respuestas guardadas en este dispositivo.",
-    critical: "Crítico",
-    required: "Obligatorio",
-    pending: "Sin respuesta",
-    outOfRange: "Fuera de rango",
-    yes: "Sí",
-    no: "No",
-    noSafety: "Esta orden no tiene pasos de seguridad.",
-    noChecklist: "Este equipo no tiene pasos de checklist.",
-    noActivities: "Todavía no hay actividades registradas.",
-    closingLead: "Revise el avance antes de cerrar la orden.",
-    safetyDone: "Seguridad respondida",
-    checklistDone: "Checklist respondido",
   },
   en: {
     steps: {
@@ -43,18 +31,6 @@ export const wizardCopy = defineCopy({
     offline:
       "You are offline. Your answers are saved on this device and will be sent when the signal returns.",
     recovered: "Answers saved on this device were recovered.",
-    critical: "Critical",
-    required: "Required",
-    pending: "No answer",
-    outOfRange: "Out of range",
-    yes: "Yes",
-    no: "No",
-    noSafety: "This order has no safety steps.",
-    noChecklist: "This equipment has no checklist steps.",
-    noActivities: "No activities have been recorded yet.",
-    closingLead: "Review the progress before closing the order.",
-    safetyDone: "Safety answered",
-    checklistDone: "Checklist answered",
   },
 });
 

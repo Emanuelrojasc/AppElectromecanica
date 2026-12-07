@@ -75,3 +75,28 @@ export type OrderPhoto = {
   gpsStatus: z.infer<typeof registerPhotoSchema>["gpsStatus"];
   takenAt: string;
 };
+
+export const ACTIVITY_MESSAGES = { description: "Describa la actividad." } as const;
+
+export const addActivitySchema = z.object({
+  orderId: z.uuid(),
+  description: z
+    .string(ACTIVITY_MESSAGES.description)
+    .trim()
+    .min(1, ACTIVITY_MESSAGES.description)
+    .max(500),
+});
+
+export const removeActivitySchema = z.object({ orderId: z.uuid(), activityId: z.uuid() });
+
+export const generalNotesSchema = z.object({
+  orderId: z.uuid(),
+  notes: z.string().trim().max(4000),
+});
+
+export type AddActivityInput = z.input<typeof addActivitySchema>;
+export type RemoveActivityInput = z.input<typeof removeActivitySchema>;
+export type GeneralNotesInput = z.input<typeof generalNotesSchema>;
+
+/** Pendientes que impiden finalizar, según las mismas reglas que valida el trigger de transición. */
+export type CloseReadiness = { missingResults: number; missingPhotos: number };

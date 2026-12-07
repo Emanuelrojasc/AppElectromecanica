@@ -9,25 +9,15 @@ import { resolveLocale } from "@/i18n/locale";
 import { loadDraft } from "@/lib/tech/draft";
 import { flushPhotoQueue } from "@/lib/tech/photo-upload";
 import { wizardCopy } from "@/lib/tech/wizard-copy";
-import { ActivitiesSummary } from "./activities-summary";
+import { ActivitiesStep } from "./activities-step";
 import { ChecklistStep } from "./checklist-step";
-import { ClosingSummary } from "./closing-summary";
+import { CloseStep } from "./close-step";
 import { PhotoCapture } from "./photo-capture";
 import { SafetyChecklist } from "./safety-checklist";
 import { StopWorkDialog } from "./stop-work-dialog";
 import type { WizardActions, WizardData } from "./wizard-types";
 
 const STEPS = ["safety", "checklist", "photos", "activities", "closing"] as const;
-type StepKey = (typeof STEPS)[number];
-
-// Pasos aún de solo lectura; cada paso posterior (47) reemplaza su resumen por el componente real.
-const SUMMARY: Record<
-  Exclude<StepKey, "safety" | "checklist" | "photos">,
-  typeof ClosingSummary
-> = {
-  activities: ActivitiesSummary,
-  closing: ClosingSummary,
-};
 
 /** true cuando el navegador informa que no hay red; se actualiza con los eventos online/offline. */
 function useOffline(): boolean {
@@ -96,7 +86,6 @@ function WizardBody({ data, actions }: TechWizardProps) {
   }, [data.order.id]);
 
   const key = STEPS[index] ?? "safety";
-  const Summary = key === "safety" || key === "checklist" || key === "photos" ? null : SUMMARY[key];
   const progress = Math.round(((index + 1) / STEPS.length) * 100);
   const progressLabel = copy.progress
     .replace("{current}", String(index + 1))
@@ -172,8 +161,16 @@ function WizardBody({ data, actions }: TechWizardProps) {
         <h2 id="wizard-step-title" className="text-lg font-bold text-fg">
           {copy.steps[key]}
         </h2>
-        {Summary ? (
-          <Summary data={data} copy={copy} />
+        {key === "closing" ? (
+          <CloseStep data={data} actions={actions} />
+        ) : key === "activities" ? (
+          <ActivitiesStep
+            orderId={data.order.id}
+            status={data.order.status}
+            activities={data.activities}
+            generalNotes={data.order.generalNotes}
+            actions={actions}
+          />
         ) : key === "photos" ? (
           <PhotoCapture
             orderId={data.order.id}

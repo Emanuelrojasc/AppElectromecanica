@@ -1075,7 +1075,7 @@
     ],
     "checkpoint": "step-47-tech-close",
     "files": ["src/components/tech/activities-step.tsx", "src/components/tech/close-step.tsx", "src/server/tech/close-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-close.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T7",
