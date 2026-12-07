@@ -10,7 +10,7 @@ export const EXPENSE_MESSAGES = {
   vendor: "El comercio admite hasta 200 caracteres.",
   notes: "Las notas admiten hasta 2000 caracteres.",
   decision: "Elija aprobar o rechazar.",
-  reason: "Escriba el motivo del rechazo.",
+  reason: "Indique el motivo del rechazo.",
 } as const;
 
 export const EXPENSE_CURRENCIES = ["CRC", "USD"] as const;

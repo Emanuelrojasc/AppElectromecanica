@@ -1380,7 +1380,7 @@
     ],
     "checkpoint": "step-60-expenses-review",
     "files": ["src/app/(app)/expenses/review/page.tsx", "src/server/expenses/review-actions.ts", "src/app/api/v1/exports/expenses/route.ts", "src/app/(app)/billing/page.tsx", "tests/e2e/expenses.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T4",
