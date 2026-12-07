@@ -869,7 +869,7 @@
     ],
     "checkpoint": "step-38-preventive-cron",
     "files": ["supabase/migrations/*_preventive_notifications.sql", "supabase/tests/database/14_preventive.test.sql", "src/lib/supabase/database.types.ts", "src/app/api/cron/daily/route.ts", "tests/unit/cron-route.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T7",

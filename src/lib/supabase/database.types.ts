@@ -533,6 +533,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notifications": {
+                  Row: {
+                    "channel": string,"created_at": string,"created_by": string | null,"delivery_attempts": number,"delivery_status": string,"id": string,"is_active": boolean,"organization_id": string,"payload": NonNullable<Json>,"read_at": string | null,"reference_id": string | null,"reference_table": string | null,"type": string,"updated_at": string,"updated_by": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel"?: string,"created_at"?: string,"created_by"?: string | null,"delivery_attempts"?: number,"delivery_status"?: string,"id"?: string,"is_active"?: boolean,"organization_id": string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"reference_id"?: string | null,"reference_table"?: string | null,"type": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "channel"?: string,"created_at"?: string,"created_by"?: string | null,"delivery_attempts"?: number,"delivery_status"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"payload"?: NonNullable<Json>,"read_at"?: string | null,"reference_id"?: string | null,"reference_table"?: string | null,"type"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"org_counters": {
                   Row: {
                     "kind": string,"last_value": number,"organization_id": string,"year": number
@@ -630,6 +668,44 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"preventive_suggestions": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"due_on": string,"equipment_id": string,"id": string,"is_active": boolean,"organization_id": string,"source": string,"status": string,"updated_at": string,"updated_by": string | null,"work_order_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"due_on": string,"equipment_id": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"source"?: string,"status"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"due_on"?: string,"equipment_id"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"source"?: string,"status"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "preventive_suggestions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "preventive_suggestions_organization_id_equipment_id_fkey"
+      columns: ["organization_id","equipment_id"]
+isOneToOne: false
+      referencedRelation: "equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "preventive_suggestions_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "preventive_suggestions_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"profiles": {
                   Row: {
@@ -1294,6 +1370,9 @@ isOneToOne: false
                            },
 "auth_orgs_with":
 { Args: { "p_code": string }; Returns: string[]
+                           },
+"compute_preventive_suggestions":
+{ Args: { "p_today": string }; Returns: number
                            },
 "create_work_order":
 { Args: { "p": Json }; Returns: string
