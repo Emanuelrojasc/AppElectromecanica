@@ -1123,7 +1123,7 @@
     ],
     "checkpoint": "step-49-report-pdf",
     "files": ["src/lib/pdf/fonts.ts", "src/lib/pdf/maintenance-report.tsx", "src/lib/pdf/report-data.ts", "src/app/api/v1/orders/[id]/report/route.ts", "tests/unit/report-pdf.test.tsx"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T9",
