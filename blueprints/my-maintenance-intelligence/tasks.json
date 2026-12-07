@@ -1635,7 +1635,7 @@
     ],
     "checkpoint": "step-71-e2e-flows",
     "files": ["tests/e2e/full-preventive.spec.ts", "tests/e2e/full-corrective.spec.ts", "tests/e2e/isolation.spec.ts", "tests/e2e/a11y.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T9",
