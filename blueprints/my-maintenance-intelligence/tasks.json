@@ -1403,7 +1403,7 @@
     ],
     "checkpoint": "step-61-lifespan",
     "files": ["src/lib/lifespan/compute.ts", "tests/unit/lifespan.test.ts", "src/app/(app)/equipment/[id]/components/page.tsx", "src/server/components/replace-actions.ts", "tests/e2e/components.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T5",

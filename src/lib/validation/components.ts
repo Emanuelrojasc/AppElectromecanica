@@ -87,3 +87,17 @@ export function equipmentComponentFormValues(formData: FormData): Record<string,
     lifeSource: text(formData, "lifeSource"),
   };
 }
+
+// Reemplazo de un componente (paso 61): fecha y motivo obligatorios; evidencia opcional (ruta de Storage).
+export const REPLACEMENT_MESSAGES = {
+  replacedOn: "Escriba la fecha del reemplazo.",
+  reason: "Escriba el motivo del reemplazo.",
+} as const;
+
+export const replaceComponentSchema = z.object({
+  componentId: z.uuid(),
+  replacedOn: z.iso.date(REPLACEMENT_MESSAGES.replacedOn),
+  reason: z.string(REPLACEMENT_MESSAGES.reason).trim().min(1, REPLACEMENT_MESSAGES.reason).max(500),
+  evidencePath: optionalText(500),
+});
+export type ReplaceComponentInput = z.infer<typeof replaceComponentSchema>;
