@@ -533,6 +533,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"org_counters": {
+                  Row: {
+                    "kind": string,"last_value": number,"organization_id": string,"year": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "kind": string,"last_value"?: number,"organization_id": string,"year": number
+                  }
+                  Update: {
+                    "kind"?: string,"last_value"?: number,"organization_id"?: string,"year"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "org_counters_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_memberships": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"status": Database["public"]['Enums']["membership_status"],"updated_at": string,"updated_by": string | null,"user_id": string
@@ -865,6 +885,126 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_assignments": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_lead": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"user_id": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_lead"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_lead"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_assignments_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_assignments_organization_id_user_id_fkey"
+      columns: ["organization_id","user_id"]
+isOneToOne: false
+      referencedRelation: "organization_memberships"
+      referencedColumns: ["organization_id","user_id"]
+    },{
+      foreignKeyName: "work_order_assignments_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_assignments_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_equipment": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"equipment_id": string,"id": string,"is_active": boolean,"maintenance_template_version_id": string | null,"organization_id": string,"status": Database["public"]['Enums']["woe_status"],"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_id": string,"id"?: string,"is_active"?: boolean,"maintenance_template_version_id"?: string | null,"organization_id": string,"status"?: Database["public"]['Enums']["woe_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_id"?: string,"id"?: string,"is_active"?: boolean,"maintenance_template_version_id"?: string | null,"organization_id"?: string,"status"?: Database["public"]['Enums']["woe_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_equipment_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_equipment_organization_id_equipment_id_fkey"
+      columns: ["organization_id","equipment_id"]
+isOneToOne: false
+      referencedRelation: "equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_equipment_organization_id_maintenance_template__fkey"
+      columns: ["organization_id","maintenance_template_version_id"]
+isOneToOne: false
+      referencedRelation: "maintenance_templates"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_equipment_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_equipment_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_orders": {
+                  Row: {
+                    "authorization_id": string | null,"cancel_reason": string | null,"client_id": string,"created_at": string,"created_by": string | null,"fault_report_id": string | null,"finished_at": string | null,"general_notes": string | null,"id": string,"is_active": boolean,"kind": Database["public"]['Enums']["order_kind"],"number": string,"organization_id": string,"priority": Database["public"]['Enums']["order_priority"],"quote_id": string | null,"reason": string | null,"report_pdf_path": string | null,"safety_version_id": string | null,"scheduled_at": string | null,"site_id": string,"started_at": string | null,"status": Database["public"]['Enums']["order_status"],"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "authorization_id"?: string | null,"cancel_reason"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"fault_report_id"?: string | null,"finished_at"?: string | null,"general_notes"?: string | null,"id"?: string,"is_active"?: boolean,"kind": Database["public"]['Enums']["order_kind"],"number": string,"organization_id": string,"priority"?: Database["public"]['Enums']["order_priority"],"quote_id"?: string | null,"reason"?: string | null,"report_pdf_path"?: string | null,"safety_version_id"?: string | null,"scheduled_at"?: string | null,"site_id": string,"started_at"?: string | null,"status": Database["public"]['Enums']["order_status"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "authorization_id"?: string | null,"cancel_reason"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"fault_report_id"?: string | null,"finished_at"?: string | null,"general_notes"?: string | null,"id"?: string,"is_active"?: boolean,"kind"?: Database["public"]['Enums']["order_kind"],"number"?: string,"organization_id"?: string,"priority"?: Database["public"]['Enums']["order_priority"],"quote_id"?: string | null,"reason"?: string | null,"report_pdf_path"?: string | null,"safety_version_id"?: string | null,"scheduled_at"?: string | null,"site_id"?: string,"started_at"?: string | null,"status"?: Database["public"]['Enums']["order_status"],"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_orders_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_orders_organization_id_client_id_site_id_fkey"
+      columns: ["organization_id","client_id","site_id"]
+isOneToOne: false
+      referencedRelation: "client_sites"
+      referencedColumns: ["organization_id","client_id","id"]
+    },{
+      foreignKeyName: "work_orders_organization_id_safety_version_id_fkey"
+      columns: ["organization_id","safety_version_id"]
+isOneToOne: false
+      referencedRelation: "safety_procedure_versions"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_orders_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -876,6 +1016,9 @@ isOneToOne: false
                            },
 "approve_safety_version":
 { Args: { "p_version": string }; Returns: string
+                           },
+"auth_assigned_order_ids":
+{ Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "auth_client_id":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -912,7 +1055,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","user_type": "internal"|"client"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1032,7 +1175,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"user_type": ["internal", "client"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const

@@ -751,7 +751,7 @@
     ],
     "checkpoint": "step-33-orders-schema",
     "files": ["supabase/migrations/*_work_orders.sql", "supabase/tests/database/11_work_orders.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T2",
