@@ -1,10 +1,12 @@
 import { LogOutIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Wordmark } from "@/components/brand/wordmark";
+import { NotificationBell } from "@/components/notifications/bell";
 import { BottomNav } from "@/components/shell/bottom-nav";
 import { Sidebar } from "@/components/shell/sidebar";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { requireInternal } from "@/lib/auth/guards";
+import { markAllRead } from "@/server/preventive/actions";
 
 // Shell del área interna: solo usuarios internos con sesión válida.
 export default async function AppLayout({ children }: LayoutProps<"/">) {
@@ -22,6 +24,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <span className="hidden max-w-48 truncate text-sm font-medium text-fg sm:inline">
               {displayName}
             </span>
+            <NotificationBell userId={ctx.profile.id} markAllRead={markAllRead} />
             <ThemeToggle />
             <form action="/auth/signout" method="post">
               <button

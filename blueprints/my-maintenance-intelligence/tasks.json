@@ -890,7 +890,7 @@
     ],
     "checkpoint": "step-39-preventive-ui",
     "files": ["src/app/(app)/preventive/page.tsx", "src/server/preventive/actions.ts", "src/components/notifications/bell.tsx", "src/app/(app)/layout.tsx", "tests/e2e/preventive.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T8",

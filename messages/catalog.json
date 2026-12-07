@@ -93,6 +93,20 @@
       "CONFLICT": "Otra persona cambió estos datos. Recargue e intente de nuevo.",
       "RATE_LIMITED": "Demasiados intentos. Espere un momento e intente de nuevo.",
       "INTERNAL": "Ocurrió un error inesperado. Intente de nuevo."
+    },
+    "notifications": {
+      "label": "Notificaciones",
+      "title": "Avisos",
+      "unread": "{count, plural, one {# aviso sin leer} other {# avisos sin leer}}",
+      "markAllRead": "Marcar todo como leído",
+      "empty": "No tiene avisos sin leer.",
+      "error": "No pudimos cargar los avisos.",
+      "retry": "Reintentar",
+      "types": {
+        "preventive_due": "Mantenimiento preventivo por vencer",
+        "other": "Aviso nuevo"
+      },
+      "dueOn": "Vence el {date}"
     }
   },
   "en": {
@@ -189,6 +203,20 @@
       "CONFLICT": "Someone else changed this data. Reload and try again.",
       "RATE_LIMITED": "Too many attempts. Wait a moment and try again.",
       "INTERNAL": "An unexpected error occurred. Try again."
+    },
+    "notifications": {
+      "label": "Notifications",
+      "title": "Alerts",
+      "unread": "{count, plural, one {# unread alert} other {# unread alerts}}",
+      "markAllRead": "Mark all as read",
+      "empty": "You have no unread alerts.",
+      "error": "We could not load the alerts.",
+      "retry": "Retry",
+      "types": {
+        "preventive_due": "Preventive maintenance coming due",
+        "other": "New alert"
+      },
+      "dueOn": "Due on {date}"
     }
   }
 }
