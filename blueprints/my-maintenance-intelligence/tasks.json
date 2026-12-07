@@ -1449,7 +1449,7 @@
     ],
     "checkpoint": "step-63-quality-ui",
     "files": ["src/app/(portal)/portal/orders/[id]/rate/page.tsx", "src/app/(app)/complaints/page.tsx", "src/app/(app)/complaints/[id]/page.tsx", "src/server/quality/actions.ts", "tests/e2e/quality.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T1",
