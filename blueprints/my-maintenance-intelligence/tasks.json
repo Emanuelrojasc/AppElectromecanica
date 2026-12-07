@@ -727,7 +727,7 @@
     ],
     "checkpoint": "step-32-components-schema",
     "files": ["supabase/migrations/*_components.sql", "supabase/tests/database/10_components.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/catalog/components/page.tsx", "src/server/components/actions.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T1",
