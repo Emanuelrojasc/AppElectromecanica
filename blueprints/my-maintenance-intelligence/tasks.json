@@ -983,7 +983,7 @@
     ],
     "checkpoint": "step-43-tech-safety",
     "files": ["src/components/tech/safety-checklist.tsx", "src/components/tech/stop-work-dialog.tsx", "src/server/tech/safety-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-safety.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T3",

@@ -8,18 +8,23 @@ import { Button } from "@/components/ui/button";
 import { resolveLocale } from "@/i18n/locale";
 import { loadDraft } from "@/lib/tech/draft";
 import { wizardCopy } from "@/lib/tech/wizard-copy";
-import { ActivitiesStep, ChecklistStep, ClosingStep, PhotosStep, SafetyStep } from "./wizard-steps";
-import type { WizardData } from "./wizard-types";
+import { ActivitiesSummary } from "./activities-summary";
+import { ChecklistSummary } from "./checklist-summary";
+import { ClosingSummary } from "./closing-summary";
+import { PhotosSummary } from "./photos-summary";
+import { SafetyChecklist } from "./safety-checklist";
+import { StopWorkDialog } from "./stop-work-dialog";
+import type { WizardActions, WizardData } from "./wizard-types";
 
 const STEPS = ["safety", "checklist", "photos", "activities", "closing"] as const;
 type StepKey = (typeof STEPS)[number];
 
-const STEP_BODY: Record<StepKey, typeof SafetyStep> = {
-  safety: SafetyStep,
-  checklist: ChecklistStep,
-  photos: PhotosStep,
-  activities: ActivitiesStep,
-  closing: ClosingStep,
+// Pasos aún de solo lectura; cada paso posterior (44–47) reemplaza su resumen por el componente real.
+const SUMMARY: Record<Exclude<StepKey, "safety">, typeof ChecklistSummary> = {
+  checklist: ChecklistSummary,
+  photos: PhotosSummary,
+  activities: ActivitiesSummary,
+  closing: ClosingSummary,
 };
 
 /** true cuando el navegador informa que no hay red; se actualiza con los eventos online/offline. */
@@ -39,16 +44,18 @@ function useOffline(): boolean {
 }
 
 /** Wizard del técnico en campo: cinco pasos con progreso, aviso sin conexión y borrador local. */
-export function TechWizard({ data }: { data: WizardData }) {
+type TechWizardProps = { data: WizardData; actions: WizardActions };
+
+export function TechWizard({ data, actions }: TechWizardProps) {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={queryClient}>
-      <WizardBody data={data} />
+      <WizardBody data={data} actions={actions} />
     </QueryClientProvider>
   );
 }
 
-function WizardBody({ data }: { data: WizardData }) {
+function WizardBody({ data, actions }: TechWizardProps) {
   const copy = wizardCopy[resolveLocale(useLocale())];
   const offline = useOffline();
   const [index, setIndex] = useState(0);
@@ -69,7 +76,7 @@ function WizardBody({ data }: { data: WizardData }) {
   }, [data.order.id]);
 
   const key = STEPS[index] ?? "safety";
-  const Body = STEP_BODY[key];
+  const Summary = key === "safety" ? null : SUMMARY[key];
   const progress = Math.round(((index + 1) / STEPS.length) * 100);
   const progressLabel = copy.progress
     .replace("{current}", String(index + 1))
@@ -84,7 +91,8 @@ function WizardBody({ data }: { data: WizardData }) {
           </h1>
           <Badge variant="outline">{data.order.statusLabel}</Badge>
         </div>
-        <p className="text-sm text-fg-muted">{data.order.place}</p>
+        {data.order.place ? <p className="text-sm text-fg-muted">{data.order.place}</p> : null}
+        <StopWorkDialog orderId={data.order.id} status={data.order.status} actions={actions} />
       </header>
 
       {offline ? (
@@ -144,7 +152,16 @@ function WizardBody({ data }: { data: WizardData }) {
         <h2 id="wizard-step-title" className="text-lg font-bold text-fg">
           {copy.steps[key]}
         </h2>
-        <Body data={data} copy={copy} />
+        {Summary ? (
+          <Summary data={data} copy={copy} />
+        ) : (
+          <SafetyChecklist
+            orderId={data.order.id}
+            status={data.order.status}
+            steps={data.safety}
+            actions={actions}
+          />
+        )}
       </section>
 
       <div className="flex justify-between gap-3">

@@ -6,6 +6,13 @@ import { resolveLocale } from "@/i18n/locale";
 import { requireInternal } from "@/lib/auth/guards";
 import { type OrderStatus, statusLabel } from "@/lib/orders/state-machine";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  recordSafetyResult,
+  requestEvidenceUpload,
+  resumeWork,
+  startWork,
+  stopWork,
+} from "@/server/tech/safety-actions";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -64,12 +71,12 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         .eq("work_order_id", id),
       supabase
         .from("work_order_safety_steps")
-        .select("id, position, instruction, is_critical")
+        .select("id, position, instruction, is_critical, kind, response_type, requires_evidence")
         .eq("work_order_id", id)
         .order("position"),
       supabase
         .from("work_order_safety_results")
-        .select("safety_step_id, response")
+        .select("safety_step_id, response, evidence_path")
         .eq("work_order_id", id),
       supabase
         .from("work_order_activities")
@@ -83,6 +90,9 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
   const yes = locale === "en" ? "Yes" : "Sí";
   const no = "No";
   const resultByStep = new Map((results.data ?? []).map((r) => [r.step_id, r as Result]));
+  const evidenceByStep = new Set(
+    (safetyResults.data ?? []).filter((r) => r.evidence_path).map((r) => r.safety_step_id),
+  );
   const responseByStep = new Map(
     (safetyResults.data ?? []).map((r) => [r.safety_step_id, r.response]),
   );
@@ -101,7 +111,11 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
       position: step.position,
       instruction: step.instruction,
       isCritical: step.is_critical,
+      kind: step.kind,
+      responseType: step.response_type,
+      requiresEvidence: step.requires_evidence,
       response: responseByStep.get(step.id) ?? null,
+      hasEvidence: evidenceByStep.has(step.id),
     })),
     equipment: (equipment.data ?? []).map((item) => ({
       id: item.id,
@@ -127,5 +141,10 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
     activities: (activities.data ?? []).map((a) => a.description),
   };
 
-  return <TechWizard data={data} />;
+  return (
+    <TechWizard
+      data={data}
+      actions={{ requestEvidenceUpload, recordSafetyResult, startWork, stopWork, resumeWork }}
+    />
+  );
 }

@@ -1,10 +1,17 @@
+import type { OrderStatus } from "@/lib/orders/state-machine";
+import type { Result } from "@/lib/result";
+
 // Datos que la página /tech/orders/[id] carga en el servidor y entrega al wizard (serializables).
 export type WizardSafetyStep = {
   id: string;
   position: number;
   instruction: string;
   isCritical: boolean;
+  kind: string;
+  responseType: "confirm" | "yes_no" | "text" | "photo";
+  requiresEvidence: boolean;
   response: string | null;
+  hasEvidence: boolean;
 };
 
 export type WizardChecklistStep = {
@@ -37,4 +44,27 @@ export type WizardData = {
   safety: WizardSafetyStep[];
   equipment: WizardEquipment[];
   activities: string[];
+};
+
+type StatusResult = Result<{ status: OrderStatus }>;
+
+/** Server actions que la página entrega al wizard como props (los componentes no importan src/server). */
+export type WizardActions = {
+  requestEvidenceUpload: (input: {
+    orderId: string;
+    safetyStepId: string;
+  }) => Promise<Result<{ path: string; token: string }>>;
+  recordSafetyResult: (input: {
+    orderId: string;
+    safetyStepId: string;
+    response: string;
+    evidencePath?: string;
+  }) => Promise<Result<void>>;
+  startWork: (input: { orderId: string }) => Promise<StatusResult>;
+  stopWork: (input: {
+    orderId: string;
+    reason: string;
+    unsafeCondition?: string;
+  }) => Promise<StatusResult>;
+  resumeWork: (input: { orderId: string }) => Promise<StatusResult>;
 };

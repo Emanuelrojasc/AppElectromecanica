@@ -66,3 +66,8 @@ export function quotePdfPath(org: string, client: string, quote: string): string
 export function importPath(org: string, user: string, id: string, ext: string): string {
   return join(org, user, `${segment(id)}.${extension(ext)}`);
 }
+
+/** order-photos: evidencia de un paso de seguridad, {org}/{order}/safety/{stepId}-{id}.jpg */
+export function safetyEvidencePath(org: string, order: string, stepId: string, id: string): string {
+  return join(org, order, "safety", `${segment(stepId)}-${segment(id)}.jpg`);
+}
