@@ -190,3 +190,29 @@ select cp.organization_id, 'eeeeeeee-0000-4000-8000-000000000001', cp.id, v.valu
 from (values ('Potencia nominal', '500'), ('Tensión secundaria', '480')) as v (name, value)
 join public.control_points cp
   on cp.organization_id = 'aaaaaaaa-0000-4000-8000-000000000001' and cp.name = v.name;
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 28 · plantilla activa "Transformador – preventivo" v1 (org A), un paso por punto de medición
+-- ---------------------------------------------------------------------------------------------
+-- Nace en 'draft' (guard_template_status), recibe sus pasos y luego pasa a 'active'.
+with tpl as (
+  insert into public.maintenance_templates (organization_id, equipment_type_id, name)
+  select t.organization_id, t.id, 'Transformador – preventivo'
+  from public.equipment_types t
+  where t.organization_id = 'aaaaaaaa-0000-4000-8000-000000000001' and t.code = 'transformer'
+  returning id, organization_id
+)
+insert into public.maintenance_template_steps
+  (organization_id, template_id, position, control_point_id, instruction, requires_photo)
+select tpl.organization_id, tpl.id, s.position, cp.id, s.instruction, s.requires_photo
+from tpl
+cross join (values
+  (1, 'Tensión primaria', 'Mida la tensión primaria en el lado de alta.', false),
+  (2, 'Resistencia de aislamiento', 'Mida la resistencia de aislamiento con megóhmetro y fotografíe la lectura.', true),
+  (3, 'Temperatura de aceite', 'Registre la temperatura del aceite en el termómetro del tanque.', false),
+  (4, 'Nivel de aceite', 'Revise el nivel de aceite en el indicador.', false)
+) as s (position, point_name, instruction, requires_photo)
+join public.control_points cp on cp.organization_id = tpl.organization_id and cp.name = s.point_name;
+
+update public.maintenance_templates set status = 'active'
+where organization_id = 'aaaaaaaa-0000-4000-8000-000000000001' and name = 'Transformador – preventivo';

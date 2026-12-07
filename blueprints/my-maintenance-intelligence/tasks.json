@@ -636,7 +636,7 @@
     ],
     "checkpoint": "step-28-templates-schema",
     "files": ["supabase/migrations/*_templates.sql", "supabase/seed.sql", "supabase/tests/database/08_templates.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T3",

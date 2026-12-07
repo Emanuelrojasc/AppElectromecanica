@@ -355,6 +355,76 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"maintenance_template_steps": {
+                  Row: {
+                    "control_point_id": string,"created_at": string,"created_by": string | null,"id": string,"instruction": string,"is_active": boolean,"is_required": boolean,"organization_id": string,"position": number,"requires_photo": boolean,"template_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "control_point_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction": string,"is_active"?: boolean,"is_required"?: boolean,"organization_id": string,"position": number,"requires_photo"?: boolean,"template_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "control_point_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction"?: string,"is_active"?: boolean,"is_required"?: boolean,"organization_id"?: string,"position"?: number,"requires_photo"?: boolean,"template_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "maintenance_template_steps_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_template_steps_organization_id_control_point_i_fkey"
+      columns: ["organization_id","control_point_id"]
+isOneToOne: false
+      referencedRelation: "control_points"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "maintenance_template_steps_organization_id_template_id_fkey"
+      columns: ["organization_id","template_id"]
+isOneToOne: false
+      referencedRelation: "maintenance_templates"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "maintenance_template_steps_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"maintenance_templates": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"equipment_type_id": string,"family_id": string,"id": string,"is_active": boolean,"name": string,"organization_id": string,"status": Database["public"]['Enums']["template_status"],"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_type_id": string,"family_id"?: string,"id"?: string,"is_active"?: boolean,"name": string,"organization_id": string,"status"?: Database["public"]['Enums']["template_status"],"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_type_id"?: string,"family_id"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"organization_id"?: string,"status"?: Database["public"]['Enums']["template_status"],"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "maintenance_templates_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "maintenance_templates_organization_id_equipment_type_id_fkey"
+      columns: ["organization_id","equipment_type_id"]
+isOneToOne: false
+      referencedRelation: "equipment_types"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "maintenance_templates_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"organization_memberships": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"status": Database["public"]['Enums']["membership_status"],"updated_at": string,"updated_by": string | null,"user_id": string
@@ -608,10 +678,13 @@ isOneToOne: false
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"publish_template":
+{ Args: { "p_template": string }; Returns: string
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","user_type": "internal"|"client"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","template_status": "draft"|"active"|"retired","user_type": "internal"|"client"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -731,7 +804,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"user_type": ["internal", "client"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"template_status": ["draft", "active", "retired"],"user_type": ["internal", "client"]
           }
         }
 } as const
