@@ -1218,7 +1218,7 @@
     ],
     "checkpoint": "step-53-quotes-schema",
     "files": ["supabase/migrations/*_quotes.sql", "supabase/tests/database/19_quotes.test.sql", "src/lib/supabase/database.types.ts", "src/lib/money/tax.ts", "tests/unit/tax.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T4",

@@ -853,6 +853,126 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"quote_approvals": {
+                  Row: {
+                    "client_user_id": string,"comment": string | null,"created_at": string,"created_by": string | null,"decided_at": string,"decision": string,"id": string,"is_active": boolean,"organization_id": string,"quote_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_user_id"?: string,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"decided_at"?: string,"decision": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"quote_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "client_user_id"?: string,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"decided_at"?: string,"decision"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"quote_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quote_approvals_client_user_id_fkey"
+      columns: ["client_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "quote_approvals_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "quote_approvals_organization_id_quote_id_fkey"
+      columns: ["organization_id","quote_id"]
+isOneToOne: false
+      referencedRelation: "quotes"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quote_approvals_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"quote_items": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"description": string,"id": string,"is_active": boolean,"is_tax_exempt": boolean,"kind": string,"organization_id": string,"part_id": string | null,"quantity": number,"quote_id": string,"unit_price": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"description": string,"id"?: string,"is_active"?: boolean,"is_tax_exempt"?: boolean,"kind": string,"organization_id": string,"part_id"?: string | null,"quantity": number,"quote_id": string,"unit_price": number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_active"?: boolean,"is_tax_exempt"?: boolean,"kind"?: string,"organization_id"?: string,"part_id"?: string | null,"quantity"?: number,"quote_id"?: string,"unit_price"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quote_items_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "quote_items_organization_id_part_id_fkey"
+      columns: ["organization_id","part_id"]
+isOneToOne: false
+      referencedRelation: "parts"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quote_items_organization_id_quote_id_fkey"
+      columns: ["organization_id","quote_id"]
+isOneToOne: false
+      referencedRelation: "quotes"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quote_items_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"quotes": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string | null,"currency": string,"description": string,"equipment_id": string | null,"id": string,"is_active": boolean,"number": string,"organization_id": string,"pdf_path": string | null,"sent_at": string | null,"status": Database["public"]['Enums']["quote_status"],"subtotal": number,"tax": number,"total": number,"updated_at": string,"updated_by": string | null,"valid_until": string,"work_order_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by"?: string | null,"currency": string,"description": string,"equipment_id"?: string | null,"id"?: string,"is_active"?: boolean,"number": string,"organization_id": string,"pdf_path"?: string | null,"sent_at"?: string | null,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"tax"?: number,"total"?: number,"updated_at"?: string,"updated_by"?: string | null,"valid_until": string,"work_order_id"?: string | null
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string,"equipment_id"?: string | null,"id"?: string,"is_active"?: boolean,"number"?: string,"organization_id"?: string,"pdf_path"?: string | null,"sent_at"?: string | null,"status"?: Database["public"]['Enums']["quote_status"],"subtotal"?: number,"tax"?: number,"total"?: number,"updated_at"?: string,"updated_by"?: string | null,"valid_until"?: string,"work_order_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quotes_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "quotes_organization_id_client_id_fkey"
+      columns: ["organization_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quotes_organization_id_equipment_id_fkey"
+      columns: ["organization_id","equipment_id"]
+isOneToOne: false
+      referencedRelation: "equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quotes_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quotes_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"role_permissions": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"permission_code": string,"role_id": string,"updated_at": string,"updated_by": string | null
@@ -1070,6 +1190,44 @@ isOneToOne: false
     },{
       foreignKeyName: "user_roles_user_id_fkey"
       columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_authorizations": {
+                  Row: {
+                    "accepted_text": string,"authorized_at": string,"client_actor_name": string,"client_user_id": string | null,"created_at": string,"created_by": string | null,"evidence_path": string | null,"id": string,"is_active": boolean,"is_energized_work": boolean,"organization_id": string,"qualified_authorizer_name": string | null,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accepted_text": string,"authorized_at": string,"client_actor_name": string,"client_user_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_path"?: string | null,"id"?: string,"is_active"?: boolean,"is_energized_work"?: boolean,"organization_id": string,"qualified_authorizer_name"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "accepted_text"?: string,"authorized_at"?: string,"client_actor_name"?: string,"client_user_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_path"?: string | null,"id"?: string,"is_active"?: boolean,"is_energized_work"?: boolean,"organization_id"?: string,"qualified_authorizer_name"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_authorizations_client_user_id_fkey"
+      columns: ["client_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_authorizations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_authorizations_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_authorizations_updated_by_fkey"
+      columns: ["updated_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -1582,6 +1740,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "work_orders_authorization_fk"
+      columns: ["organization_id","authorization_id"]
+isOneToOne: false
+      referencedRelation: "work_authorizations"
+      referencedColumns: ["organization_id","id"]
+    },{
       foreignKeyName: "work_orders_created_by_fkey"
       columns: ["created_by"]
 isOneToOne: false
@@ -1604,6 +1768,12 @@ isOneToOne: false
       columns: ["organization_id","safety_version_id"]
 isOneToOne: false
       referencedRelation: "safety_procedure_versions"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_orders_quote_fk"
+      columns: ["organization_id","quote_id"]
+isOneToOne: false
+      referencedRelation: "quotes"
       referencedColumns: ["organization_id","id"]
     },{
       foreignKeyName: "work_orders_updated_by_fkey"
@@ -1681,11 +1851,17 @@ isOneToOne: false
 "auth_orgs_with":
 { Args: { "p_code": string }; Returns: string[]
                            },
+"authorize_work":
+{ Args: { "p_actor": string,"p_authorized_at": string,"p_authorizer": string,"p_energized": boolean,"p_evidence": string,"p_order": string,"p_text": string }; Returns: string
+                           },
 "compute_preventive_suggestions":
 { Args: { "p_today": string }; Returns: number
                            },
 "create_work_order":
 { Args: { "p": Json }; Returns: string
+                           },
+"decide_quote":
+{ Args: { "p_comment": string,"p_decision": string,"p_quote": string }; Returns: Database["public"]['Enums']["quote_status"]
                            },
 "has_permission":
 { Args: { "p_code": string,"p_org": string }; Returns: boolean
@@ -1713,7 +1889,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","quote_status": "draft"|"sent"|"approved"|"rejected"|"expired","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1833,7 +2009,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"quote_status": ["draft", "sent", "approved", "rejected", "expired"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const
