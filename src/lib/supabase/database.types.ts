@@ -2125,6 +2125,9 @@ isOneToOne: false
 "decide_quote":
 { Args: { "p_comment": string,"p_decision": string,"p_quote": string }; Returns: Database["public"]['Enums']["quote_status"]
                            },
+"expire_quotes":
+{ Args: { "p_today": string }; Returns: number
+                           },
 "has_permission":
 { Args: { "p_code": string,"p_org": string }; Returns: boolean
                            },

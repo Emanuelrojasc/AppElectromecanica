@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { deliverPendingNotifications } from "@/lib/email/send";
 import { cronEnv } from "@/lib/env";
 import { fail, httpStatus, ok, toResultError } from "@/lib/result";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -27,22 +28,34 @@ function costaRicaToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Costa_Rica" }).format(new Date());
 }
 
-// Cron diario de Vercel: sugerencias preventivas. Desde el paso 57 también vence cotizaciones y envía correos.
+function errorResponse(error: Parameters<typeof toResultError>[0]) {
+  const result = toResultError(error);
+  const status = result.ok ? 500 : httpStatus(result.error.code);
+  return NextResponse.json(result, { status });
+}
+
+// Cron diario de Vercel: sugerencias preventivas, vencimiento de cotizaciones y reintento de correos pendientes.
 export async function GET(request: Request) {
   if (!isAuthorized(request.headers.get("authorization"))) {
     return NextResponse.json(fail("UNAUTHENTICATED"), { status: httpStatus("UNAUTHENTICATED") });
   }
 
-  const { data, error } = await createSupabaseAdminClient().rpc("compute_preventive_suggestions", {
-    p_today: costaRicaToday(),
-  });
-  if (error) {
-    const result = toResultError(error);
-    const status = result.ok ? 500 : httpStatus(result.error.code);
-    return NextResponse.json(result, { status });
-  }
+  const admin = createSupabaseAdminClient();
+  const today = costaRicaToday();
+
+  const suggestions = await admin.rpc("compute_preventive_suggestions", { p_today: today });
+  if (suggestions.error) return errorResponse(suggestions.error);
+
+  const expired = await admin.rpc("expire_quotes", { p_today: today });
+  if (expired.error) return errorResponse(expired.error);
+
+  const emailsSent = await deliverPendingNotifications(admin);
 
   return NextResponse.json(
-    ok<CronDailyData>({ suggestions: data ?? 0, expiredQuotes: 0, emailsSent: 0 }),
+    ok<CronDailyData>({
+      suggestions: suggestions.data ?? 0,
+      expiredQuotes: expired.data ?? 0,
+      emailsSent,
+    }),
   );
 }

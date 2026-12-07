@@ -1311,7 +1311,7 @@
     ],
     "checkpoint": "step-57-quote-expiry",
     "files": ["supabase/migrations/*_quote_expiry.sql", "supabase/tests/database/21_quote_expiry.test.sql", "src/app/api/cron/daily/route.ts", "tests/unit/cron-route.test.ts", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T1",
