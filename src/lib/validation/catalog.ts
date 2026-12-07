@@ -113,3 +113,31 @@ export function typeControlPointFormValues(formData: FormData): Record<string, u
     isNameplate: formData.get("isNameplate") === "on",
   };
 }
+
+export const TEMPLATE_MESSAGES = {
+  name: "Escriba el nombre de la plantilla.",
+  equipmentType: "Elija el tipo de equipo.",
+  controlPoint: "Elija el punto de control de cada paso.",
+  instruction: "Escriba la instrucción de cada paso.",
+  steps: "Agregue al menos un paso.",
+} as const;
+
+export const templateSchema = z.object({
+  name: z.string().trim().min(1, TEMPLATE_MESSAGES.name).max(160),
+  equipmentTypeId: z.uuid(TEMPLATE_MESSAGES.equipmentType),
+});
+export type TemplateInput = z.infer<typeof templateSchema>;
+
+export const templateStepSchema = z.object({
+  controlPointId: z.uuid(TEMPLATE_MESSAGES.controlPoint),
+  instruction: z.string().trim().min(1, TEMPLATE_MESSAGES.instruction).max(500),
+  isRequired: z.boolean().default(true),
+  requiresPhoto: z.boolean().default(false),
+});
+export type TemplateStepInput = z.infer<typeof templateStepSchema>;
+
+/** Pasos en su orden final: la posición de cada uno es su índice + 1. */
+export const templateStepsSchema = z
+  .array(templateStepSchema)
+  .min(1, TEMPLATE_MESSAGES.steps)
+  .max(100);

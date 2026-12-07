@@ -657,7 +657,7 @@
     ],
     "checkpoint": "step-29-templates-ui",
     "files": ["src/app/(app)/catalog/templates/page.tsx", "src/app/(app)/catalog/templates/[id]/page.tsx", "src/server/templates/actions.ts", "src/components/templates/step-editor.tsx", "tests/e2e/templates.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T4",
