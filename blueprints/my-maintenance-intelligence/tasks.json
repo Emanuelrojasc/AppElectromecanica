@@ -1286,7 +1286,7 @@
     ],
     "checkpoint": "step-56-labor-costs",
     "files": ["supabase/migrations/*_labor_costs.sql", "supabase/tests/database/20_costs.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/orders/[id]/costs/page.tsx", "src/server/costs/actions.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T7",

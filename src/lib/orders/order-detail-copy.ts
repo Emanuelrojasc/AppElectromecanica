@@ -4,6 +4,7 @@ import { defineCopy } from "@/i18n/locale";
 export const orderDetailCopy = defineCopy({
   es: {
     back: "Volver a órdenes",
+    costs: "Costos",
     eyebrow: "ORDEN DE TRABAJO",
     kinds: { preventive: "Preventiva", corrective: "Correctiva" },
     priorities: { low: "Baja", medium: "Media", high: "Alta", urgent: "Urgente" },
@@ -63,6 +64,7 @@ export const orderDetailCopy = defineCopy({
   },
   en: {
     back: "Back to orders",
+    costs: "Costs",
     eyebrow: "WORK ORDER",
     kinds: { preventive: "Preventive", corrective: "Corrective" },
     priorities: { low: "Low", medium: "Medium", high: "High", urgent: "Urgent" },

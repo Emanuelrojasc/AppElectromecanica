@@ -110,6 +110,14 @@ export default async function OrderPage({ params }: PageProps<"/orders/[id]">) {
           <span>
             {order.client_sites?.clients?.trade_name} · {order.client_sites?.name}
           </span>
+          {ctx.can("costs.view") ? (
+            <Link
+              href={`/orders/${order.id}/costs`}
+              className="font-semibold text-link hover:underline"
+            >
+              {c.costs}
+            </Link>
+          ) : null}
         </div>
         <dl className="grid gap-2 text-sm sm:grid-cols-3">
           {[

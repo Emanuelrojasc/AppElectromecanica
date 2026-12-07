@@ -37,6 +37,44 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"billing_records": {
+                  Row: {
+                    "amount": number,"billed_on": string,"created_at": string,"created_by": string | null,"currency": string,"external_invoice_ref": string,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"billed_on": string,"created_at"?: string,"created_by"?: string | null,"currency": string,"external_invoice_ref": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "amount"?: number,"billed_on"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"external_invoice_ref"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "billing_records_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "billing_records_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "billing_records_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "billing_records_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_contacts": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string | null,"email": string | null,"id": string,"is_active": boolean,"is_primary": boolean,"locale": Database["public"]['Enums']["app_locale"],"name": string,"organization_id": string,"phone": string | null,"position": string | null,"receives_reports": boolean,"site_id": string | null,"updated_at": string,"updated_by": string | null
@@ -453,6 +491,12 @@ isOneToOne: false
       foreignKeyName: "fault_reports_organization_id_converted_work_order_id_fkey"
       columns: ["organization_id","converted_work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "fault_reports_organization_id_converted_work_order_id_fkey"
+      columns: ["organization_id","converted_work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -811,6 +855,12 @@ isOneToOne: false
       foreignKeyName: "preventive_suggestions_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "preventive_suggestions_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -959,6 +1009,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "equipment"
       referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "quotes_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "quotes_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1151,6 +1207,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_cost_rates": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"currency": string,"hourly_cost": number,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"currency"?: string,"hourly_cost": number,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"currency"?: string,"hourly_cost"?: number,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "user_cost_rates_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "user_cost_rates_organization_id_user_id_fkey"
+      columns: ["organization_id","user_id"]
+isOneToOne: true
+      referencedRelation: "organization_memberships"
+      referencedColumns: ["organization_id","user_id"]
+    },{
+      foreignKeyName: "user_cost_rates_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"user_roles": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"role_id": string,"updated_at": string,"updated_by": string | null,"user_id": string
@@ -1223,6 +1311,12 @@ isOneToOne: false
       foreignKeyName: "work_authorizations_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_authorizations_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1251,6 +1345,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_activities_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "work_order_activities_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1293,6 +1393,12 @@ isOneToOne: false
       foreignKeyName: "work_order_assignments_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_assignments_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1327,6 +1433,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "work_order_equipment"
       referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_checklist_steps_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "work_order_checklist_steps_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1375,10 +1487,92 @@ isOneToOne: false
       foreignKeyName: "work_order_equipment_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_equipment_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
       foreignKeyName: "work_order_equipment_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_labor": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"hours": number,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"user_id": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"hours": number,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"user_id": string,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"hours"?: number,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"user_id"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_labor_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_labor_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_labor_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_labor_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_labor_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_labor_costs": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"hourly_cost_at_time": number,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"work_order_labor_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"hourly_cost_at_time": number,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"work_order_labor_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"hourly_cost_at_time"?: number,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_labor_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_labor_costs_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_labor_costs_organization_id_work_order_labor_id_fkey"
+      columns: ["organization_id","work_order_labor_id"]
+isOneToOne: false
+      referencedRelation: "work_order_labor"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_labor_costs_updated_by_fkey"
       columns: ["updated_by"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -1445,6 +1639,12 @@ isOneToOne: false
       foreignKeyName: "work_order_parts_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_parts_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1489,6 +1689,12 @@ isOneToOne: false
       foreignKeyName: "work_order_photos_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_photos_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1527,6 +1733,12 @@ isOneToOne: false
       foreignKeyName: "work_order_reports_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_reports_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1561,6 +1773,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "work_order_checklist_steps"
       referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_results_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "work_order_results_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1609,6 +1827,12 @@ isOneToOne: false
       foreignKeyName: "work_order_safety_results_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_safety_results_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1647,6 +1871,12 @@ isOneToOne: false
       foreignKeyName: "work_order_safety_steps_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_order_safety_steps_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1675,6 +1905,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_status_history_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "work_order_status_history_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1713,6 +1949,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_stops_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
     },{
       foreignKeyName: "work_order_stops_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
@@ -1811,6 +2053,12 @@ isOneToOne: false
       foreignKeyName: "work_receptions_organization_id_work_order_id_fkey"
       columns: ["organization_id","work_order_id"]
 isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "work_receptions_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
       referencedRelation: "work_orders"
       referencedColumns: ["organization_id","id"]
     },{
@@ -1824,7 +2072,21 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "order_cost_summary": {
+                  Row: {
+                    "labor_cost": number | null,"number": string,"organization_id": string,"parts_cost": number | null,"parts_price": number | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "labor_cost"?: never,"number"?: string | null,"organization_id"?: string | null,"parts_cost"?: never,"parts_price"?: never,"work_order_id"?: string | null
+                         }
+                        Update: {
+                           "labor_cost"?: never,"number"?: string | null,"organization_id"?: string | null,"parts_cost"?: never,"parts_price"?: never,"work_order_id"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "accept_invitation":
