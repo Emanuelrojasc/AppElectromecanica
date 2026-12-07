@@ -463,6 +463,158 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"expense_categories": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"name": string,"organization_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name": string,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name"?: string,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expense_categories_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_categories_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_categories_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expense_receipts": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"expense_id": string,"id": string,"is_active": boolean,"organization_id": string,"storage_path": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"expense_id": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"storage_path": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"expense_id"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"storage_path"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expense_receipts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_receipts_organization_id_expense_id_fkey"
+      columns: ["organization_id","expense_id"]
+isOneToOne: false
+      referencedRelation: "expenses"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "expense_receipts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expense_reviews": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"decision": string,"expense_id": string,"id": string,"is_active": boolean,"organization_id": string,"reason": string | null,"reviewed_at": string,"reviewer_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"decision": string,"expense_id": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"reason"?: string | null,"reviewed_at"?: string,"reviewer_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"decision"?: string,"expense_id"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"reason"?: string | null,"reviewed_at"?: string,"reviewer_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expense_reviews_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_reviews_organization_id_expense_id_fkey"
+      columns: ["organization_id","expense_id"]
+isOneToOne: false
+      referencedRelation: "expenses"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "expense_reviews_reviewer_id_fkey"
+      columns: ["reviewer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_reviews_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expenses": {
+                  Row: {
+                    "amount": number,"billable": boolean,"category_id": string,"client_request_id": string,"created_at": string,"created_by": string | null,"currency": string,"id": string,"is_active": boolean,"notes": string | null,"organization_id": string,"reimbursable": boolean,"spent_on": string,"status": Database["public"]['Enums']["expense_status"],"submitted_by": string,"updated_at": string,"updated_by": string | null,"vendor": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"billable"?: boolean,"category_id": string,"client_request_id": string,"created_at"?: string,"created_by"?: string | null,"currency": string,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"organization_id": string,"reimbursable"?: boolean,"spent_on": string,"status"?: Database["public"]['Enums']["expense_status"],"submitted_by"?: string,"updated_at"?: string,"updated_by"?: string | null,"vendor"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "amount"?: number,"billable"?: boolean,"category_id"?: string,"client_request_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"is_active"?: boolean,"notes"?: string | null,"organization_id"?: string,"reimbursable"?: boolean,"spent_on"?: string,"status"?: Database["public"]['Enums']["expense_status"],"submitted_by"?: string,"updated_at"?: string,"updated_by"?: string | null,"vendor"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expenses_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_organization_id_category_id_fkey"
+      columns: ["organization_id","category_id"]
+isOneToOne: false
+      referencedRelation: "expense_categories"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "expenses_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "expenses_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "expenses_submitted_by_fkey"
+      columns: ["submitted_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"fault_reports": {
                   Row: {
                     "client_id": string,"converted_work_order_id": string | null,"created_at": string,"created_by": string | null,"description": string,"equipment_id": string | null,"id": string,"is_active": boolean,"organization_id": string,"photo_paths": (string)[],"reported_by": string,"site_id": string,"status": string,"updated_at": string,"updated_by": string | null,"urgency": Database["public"]['Enums']["urgency"]
@@ -2098,6 +2250,9 @@ isOneToOne: false
 "auth_assigned_order_ids":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
+"auth_can_review_expenses":
+{ Args: { "p_order": string,"p_org": string }; Returns: boolean
+                           },
 "auth_client_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -2154,7 +2309,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","quote_status": "draft"|"sent"|"approved"|"rejected"|"expired","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","expense_status": "draft"|"submitted"|"approved"|"rejected"|"corrected","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","quote_status": "draft"|"sent"|"approved"|"rejected"|"expired","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2274,7 +2429,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"quote_status": ["draft", "sent", "approved", "rejected", "expired"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"expense_status": ["draft", "submitted", "approved", "rejected", "corrected"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"quote_status": ["draft", "sent", "approved", "rejected", "expired"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const

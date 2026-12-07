@@ -1335,7 +1335,7 @@
     ],
     "checkpoint": "step-58-expenses-schema",
     "files": ["supabase/migrations/*_expenses.sql", "supabase/tests/database/22_expenses.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T2",
