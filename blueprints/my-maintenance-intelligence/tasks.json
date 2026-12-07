@@ -1588,7 +1588,7 @@
     ],
     "checkpoint": "step-69-observability",
     "files": ["src/lib/log.ts", "src/app/error.tsx", "src/app/global-error.tsx", "src/instrumentation.ts", "tests/unit/log.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T7",
