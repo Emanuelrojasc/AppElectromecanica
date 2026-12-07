@@ -1520,7 +1520,7 @@
     ],
     "checkpoint": "step-66-exports",
     "files": ["src/app/api/v1/exports/[view]/route.ts", "src/lib/export/serialize.ts", "tests/unit/export-serialize.test.ts", "tests/e2e/exports.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T4",
