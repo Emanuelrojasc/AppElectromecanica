@@ -703,7 +703,7 @@
     ],
     "checkpoint": "step-31-safety-ui",
     "files": ["src/app/(app)/catalog/safety/page.tsx", "src/app/(app)/catalog/safety/[id]/page.tsx", "src/server/safety/actions.ts", "src/components/safety/example-banner.tsx", "tests/e2e/safety.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T6",
