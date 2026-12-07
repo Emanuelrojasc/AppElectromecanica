@@ -1053,7 +1053,7 @@
     ],
     "checkpoint": "step-46-photo-capture",
     "files": ["src/lib/geo/position.ts", "src/components/tech/photo-capture.tsx", "src/server/tech/photo-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-photos.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T6",

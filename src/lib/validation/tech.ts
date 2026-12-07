@@ -41,3 +41,37 @@ export const resultSchema = z.object({
 });
 
 export type ResultInput = z.input<typeof resultSchema>;
+
+const optionalText = (max: number) =>
+  z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().max(max).optional(),
+  );
+
+export const photoMoments = ["before", "during", "after"] as const;
+
+export const registerPhotoSchema = z.object({
+  orderId: z.uuid(),
+  path: z.string().trim().min(1).max(500),
+  moment: z.enum(photoMoments),
+  description: optionalText(500),
+  stepId: z.uuid().nullish(),
+  latitude: z.number().min(-90).max(90).nullish(),
+  longitude: z.number().min(-180).max(180).nullish(),
+  accuracyM: z.number().min(0).max(999999).nullish(),
+  gpsStatus: z.enum(["ok", "denied", "unavailable", "inaccurate"]),
+  takenAt: z.iso.datetime({ offset: true }).optional(),
+});
+
+export type RegisterPhotoInput = z.input<typeof registerPhotoSchema>;
+
+/** Foto de la orden como la devuelve photoUrls (URL firmada por 5 minutos). */
+export type OrderPhoto = {
+  id: string;
+  url: string | null;
+  moment: (typeof photoMoments)[number];
+  description: string | null;
+  stepId: string | null;
+  gpsStatus: z.infer<typeof registerPhotoSchema>["gpsStatus"];
+  takenAt: string;
+};

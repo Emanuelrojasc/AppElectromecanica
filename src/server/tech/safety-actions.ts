@@ -4,8 +4,6 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { defineCopy, resolveLocale } from "@/i18n/locale";
-import { requireInternal } from "@/lib/auth/guards";
-import type { SessionContext } from "@/lib/auth/session";
 import type { OrderStatus } from "@/lib/orders/state-machine";
 import { fail, ok, type Result, toResultError } from "@/lib/result";
 import { safetyEvidencePath } from "@/lib/storage/paths";
@@ -21,28 +19,12 @@ import {
   stopWorkSchema,
 } from "@/lib/validation/tech";
 import { transitionOrder } from "@/server/orders/actions";
+import { requireAssignment } from "./assignment";
 
 const copy = defineCopy({
   es: { evidence: "Adjunte la evidencia de este paso.", response: "Responda este paso." },
   en: { evidence: "Attach the evidence for this step.", response: "Answer this step." },
 });
-
-type Assigned = { ctx: SessionContext; orgId: string; isLead: boolean };
-
-/** Exige orders.execute y una asignación activa del usuario en la orden (consulta con la sesión). */
-async function requireAssignment(orderId: string): Promise<Assigned | null> {
-  const ctx = await requireInternal();
-  if (!ctx.org || !ctx.can("orders.execute")) return null;
-  const supabase = await createSupabaseServerClient();
-  const { data } = await supabase
-    .from("work_order_assignments")
-    .select("organization_id, is_lead")
-    .eq("work_order_id", orderId)
-    .eq("user_id", ctx.profile.id)
-    .eq("is_active", true)
-    .maybeSingle();
-  return data ? { ctx, orgId: data.organization_id, isLead: data.is_lead } : null;
-}
 
 function refresh(orderId: string) {
   revalidatePath(`/tech/orders/${orderId}`);

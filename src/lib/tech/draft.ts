@@ -15,6 +15,7 @@ export type QueuedPhoto = {
   latitude?: number | null;
   longitude?: number | null;
   accuracyM?: number | null;
+  gpsStatus?: "ok" | "denied" | "unavailable" | "inaccurate";
   takenAt: string;
 };
 

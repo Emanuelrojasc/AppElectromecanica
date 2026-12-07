@@ -1,5 +1,7 @@
 import type { OrderStatus } from "@/lib/orders/state-machine";
 import type { Result } from "@/lib/result";
+import type { PhotoActions } from "@/lib/tech/photo-upload";
+import type { OrderPhoto } from "@/lib/validation/tech";
 
 // Datos que la página /tech/orders/[id] carga en el servidor y entrega al wizard (serializables).
 export type WizardSafetyStep = {
@@ -57,7 +59,8 @@ export type WizardData = {
 type StatusResult = Result<{ status: OrderStatus }>;
 
 /** Server actions que la página entrega al wizard como props (los componentes no importan src/server). */
-export type WizardActions = {
+export type WizardActions = PhotoActions & {
+  photoUrls: (input: { orderId: string }) => Promise<Result<OrderPhoto[]>>;
   requestEvidenceUpload: (input: {
     orderId: string;
     safetyStepId: string;

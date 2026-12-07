@@ -1,17 +1,18 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { resolveLocale } from "@/i18n/locale";
 import { loadDraft } from "@/lib/tech/draft";
+import { flushPhotoQueue } from "@/lib/tech/photo-upload";
 import { wizardCopy } from "@/lib/tech/wizard-copy";
 import { ActivitiesSummary } from "./activities-summary";
 import { ChecklistStep } from "./checklist-step";
 import { ClosingSummary } from "./closing-summary";
-import { PhotosSummary } from "./photos-summary";
+import { PhotoCapture } from "./photo-capture";
 import { SafetyChecklist } from "./safety-checklist";
 import { StopWorkDialog } from "./stop-work-dialog";
 import type { WizardActions, WizardData } from "./wizard-types";
@@ -19,9 +20,11 @@ import type { WizardActions, WizardData } from "./wizard-types";
 const STEPS = ["safety", "checklist", "photos", "activities", "closing"] as const;
 type StepKey = (typeof STEPS)[number];
 
-// Pasos aún de solo lectura; cada paso posterior (44–47) reemplaza su resumen por el componente real.
-const SUMMARY: Record<Exclude<StepKey, "safety" | "checklist">, typeof ClosingSummary> = {
-  photos: PhotosSummary,
+// Pasos aún de solo lectura; cada paso posterior (47) reemplaza su resumen por el componente real.
+const SUMMARY: Record<
+  Exclude<StepKey, "safety" | "checklist" | "photos">,
+  typeof ClosingSummary
+> = {
   activities: ActivitiesSummary,
   closing: ClosingSummary,
 };
@@ -59,6 +62,24 @@ function WizardBody({ data, actions }: TechWizardProps) {
   const offline = useOffline();
   const [index, setIndex] = useState(0);
   const [recovered, setRecovered] = useState(false);
+  const queryClient = useQueryClient();
+  const orderId = data.order.id;
+
+  // Reintenta la cola de fotos al montar y cada vez que vuelve la red.
+  useEffect(() => {
+    const flush = () => {
+      flushPhotoQueue(orderId, actions)
+        .then((saved) => {
+          if (saved > 0) void queryClient.invalidateQueries({ queryKey: ["photos", orderId] });
+        })
+        .catch(() => {
+          // IndexedDB no disponible: no hay cola que reintentar.
+        });
+    };
+    flush();
+    window.addEventListener("online", flush);
+    return () => window.removeEventListener("online", flush);
+  }, [orderId, actions, queryClient]);
 
   useEffect(() => {
     let active = true;
@@ -75,7 +96,7 @@ function WizardBody({ data, actions }: TechWizardProps) {
   }, [data.order.id]);
 
   const key = STEPS[index] ?? "safety";
-  const Summary = key === "safety" || key === "checklist" ? null : SUMMARY[key];
+  const Summary = key === "safety" || key === "checklist" || key === "photos" ? null : SUMMARY[key];
   const progress = Math.round(((index + 1) / STEPS.length) * 100);
   const progressLabel = copy.progress
     .replace("{current}", String(index + 1))
@@ -153,6 +174,13 @@ function WizardBody({ data, actions }: TechWizardProps) {
         </h2>
         {Summary ? (
           <Summary data={data} copy={copy} />
+        ) : key === "photos" ? (
+          <PhotoCapture
+            orderId={data.order.id}
+            status={data.order.status}
+            equipment={data.equipment}
+            actions={actions}
+          />
         ) : key === "checklist" ? (
           <ChecklistStep
             orderId={data.order.id}

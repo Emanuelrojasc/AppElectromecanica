@@ -6,6 +6,7 @@ import { resolveLocale } from "@/i18n/locale";
 import { requireInternal } from "@/lib/auth/guards";
 import { type OrderStatus, statusLabel } from "@/lib/orders/state-machine";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { photoUrls, registerPhoto, requestPhotoUpload } from "@/server/tech/photo-actions";
 import { recordResult } from "@/server/tech/results-actions";
 import {
   recordSafetyResult,
@@ -166,6 +167,9 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         stopWork,
         resumeWork,
         recordResult,
+        requestPhotoUpload,
+        registerPhoto,
+        photoUrls,
       }}
     />
   );
