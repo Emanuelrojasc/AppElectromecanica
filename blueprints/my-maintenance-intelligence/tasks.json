@@ -1172,7 +1172,7 @@
     ],
     "checkpoint": "step-51-parts",
     "files": ["supabase/migrations/*_parts.sql", "supabase/tests/database/18_parts.test.sql", "src/lib/supabase/database.types.ts", "src/app/(app)/parts/page.tsx", "src/server/parts/actions.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T2",

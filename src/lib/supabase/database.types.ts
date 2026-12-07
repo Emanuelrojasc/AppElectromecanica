@@ -705,6 +705,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"part_costs": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"part_id": string,"unit_cost": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"part_id": string,"unit_cost": number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"part_id"?: string,"unit_cost"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "part_costs_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "part_costs_organization_id_part_id_fkey"
+      columns: ["organization_id","part_id"]
+isOneToOne: false
+      referencedRelation: "parts"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "part_costs_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"parts": {
+                  Row: {
+                    "code": string,"created_at": string,"created_by": string | null,"currency": string,"id": string,"is_active": boolean,"name": string,"organization_id": string,"sale_price": number,"unit": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"is_active"?: boolean,"name": string,"organization_id": string,"sale_price": number,"unit"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"organization_id"?: string,"sale_price"?: number,"unit"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "parts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parts_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"permissions": {
                   Row: {
                     "code": string,"description": string,"scope": Database["public"]['Enums']["user_type"]
@@ -1157,6 +1221,76 @@ isOneToOne: false
       referencedColumns: ["organization_id","id"]
     },{
       foreignKeyName: "work_order_equipment_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_part_costs": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"unit_cost_at_time": number,"updated_at": string,"updated_by": string | null,"work_order_part_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"unit_cost_at_time": number,"updated_at"?: string,"updated_by"?: string | null,"work_order_part_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"unit_cost_at_time"?: number,"updated_at"?: string,"updated_by"?: string | null,"work_order_part_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_part_costs_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_part_costs_organization_id_work_order_part_id_fkey"
+      columns: ["organization_id","work_order_part_id"]
+isOneToOne: false
+      referencedRelation: "work_order_parts"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_part_costs_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_parts": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"currency": string,"id": string,"is_active": boolean,"organization_id": string,"part_id": string,"quantity": number,"unit_price_at_time": number,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"currency": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"part_id": string,"quantity": number,"unit_price_at_time": number,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"part_id"?: string,"quantity"?: number,"unit_price_at_time"?: number,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_parts_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_parts_organization_id_part_id_fkey"
+      columns: ["organization_id","part_id"]
+isOneToOne: false
+      referencedRelation: "parts"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_parts_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_parts_updated_by_fkey"
       columns: ["updated_by"]
 isOneToOne: false
       referencedRelation: "profiles"
