@@ -960,7 +960,7 @@
     ],
     "checkpoint": "step-42-tech-wizard",
     "files": ["src/app/(app)/tech/page.tsx", "src/app/(app)/tech/orders/[id]/page.tsx", "src/components/tech/tech-wizard.tsx", "src/lib/tech/draft.ts", "tests/unit/draft.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T2",
