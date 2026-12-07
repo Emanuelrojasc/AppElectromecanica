@@ -1030,7 +1030,7 @@
     ],
     "checkpoint": "step-45-photos-schema",
     "files": ["supabase/migrations/*_photos.sql", "supabase/tests/database/16_photos.test.sql", "src/lib/supabase/database.types.ts", "src/lib/images/compress.ts", "tests/unit/compress.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T5",

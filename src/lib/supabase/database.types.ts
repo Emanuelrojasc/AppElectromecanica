@@ -1163,6 +1163,56 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_photos": {
+                  Row: {
+                    "accuracy_m": number | null,"created_at": string,"created_by": string | null,"description": string | null,"gps_status": Database["public"]['Enums']["gps_status"],"id": string,"is_active": boolean,"latitude": number | null,"longitude": number | null,"moment": Database["public"]['Enums']["photo_moment"],"organization_id": string,"step_id": string | null,"storage_path": string,"taken_at": string,"taken_by": string,"updated_at": string,"updated_by": string | null,"work_order_equipment_id": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accuracy_m"?: number | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"gps_status": Database["public"]['Enums']["gps_status"],"id"?: string,"is_active"?: boolean,"latitude"?: number | null,"longitude"?: number | null,"moment": Database["public"]['Enums']["photo_moment"],"organization_id": string,"step_id"?: string | null,"storage_path": string,"taken_at"?: string,"taken_by"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_equipment_id"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "accuracy_m"?: number | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"gps_status"?: Database["public"]['Enums']["gps_status"],"id"?: string,"is_active"?: boolean,"latitude"?: number | null,"longitude"?: number | null,"moment"?: Database["public"]['Enums']["photo_moment"],"organization_id"?: string,"step_id"?: string | null,"storage_path"?: string,"taken_at"?: string,"taken_by"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_equipment_id"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_photos_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_photos_organization_id_step_id_fkey"
+      columns: ["organization_id","step_id"]
+isOneToOne: false
+      referencedRelation: "work_order_checklist_steps"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_photos_organization_id_work_order_equipment_id_fkey"
+      columns: ["organization_id","work_order_equipment_id"]
+isOneToOne: false
+      referencedRelation: "work_order_equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_photos_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_photos_taken_by_fkey"
+      columns: ["taken_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_photos_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"work_order_results": {
                   Row: {
                     "comment": string | null,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_out_of_range": boolean,"organization_id": string,"recorded_at": string,"recorded_by": string,"step_id": string,"updated_at": string,"updated_by": string | null,"value_boolean": boolean | null,"value_number": number | null,"value_text": string | null,"work_order_id": string
@@ -1453,7 +1503,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1573,7 +1623,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const

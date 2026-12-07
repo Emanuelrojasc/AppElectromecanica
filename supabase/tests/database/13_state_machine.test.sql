@@ -143,13 +143,19 @@ select throws_ok(
 );
 select tests.clear_auth();
 
--- 16–17 · el técnico completa los obligatorios y finaliza
+-- 16–17 · el técnico completa los obligatorios (y, desde el paso 45, las fotos de los pasos requires_photo) y
+-- finaliza
 select tests.authenticate_as(:tech1);
 select lives_ok(
   $$insert into public.work_order_results (organization_id, work_order_id, step_id, value_text)
     select s.organization_id, s.work_order_id, s.id, 'ok' from public.work_order_checklist_steps s
     where s.work_order_id = (select id from ids where label = 'order1')
       and not exists (select 1 from public.work_order_results r where r.step_id = s.id);
+    insert into public.work_order_photos (organization_id, work_order_id, step_id, storage_path, moment, gps_status)
+    select s.organization_id, s.work_order_id, s.id,
+           s.organization_id || '/' || s.work_order_id || '/paso-' || s.id || '.jpg', 'during', 'unavailable'
+    from public.work_order_checklist_steps s
+    where s.work_order_id = (select id from ids where label = 'order1') and s.requires_photo;
     update public.work_orders set status = 'completed' where id = (select id from ids where label = 'order1')$$,
   'con todos los pasos obligatorios respondidos, in_progress → completed funciona'
 );
