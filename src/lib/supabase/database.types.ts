@@ -885,6 +885,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_activities": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"description": string,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"description": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_activities_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_activities_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_activities_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"work_order_assignments": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_lead": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"user_id": string,"work_order_id": string
@@ -1005,6 +1037,94 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_results": {
+                  Row: {
+                    "comment": string | null,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_out_of_range": boolean,"organization_id": string,"recorded_at": string,"recorded_by": string,"step_id": string,"updated_at": string,"updated_by": string | null,"value_boolean": boolean | null,"value_number": number | null,"value_text": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_out_of_range"?: boolean,"organization_id": string,"recorded_at"?: string,"recorded_by"?: string,"step_id": string,"updated_at"?: string,"updated_by"?: string | null,"value_boolean"?: boolean | null,"value_number"?: number | null,"value_text"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"is_out_of_range"?: boolean,"organization_id"?: string,"recorded_at"?: string,"recorded_by"?: string,"step_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"value_boolean"?: boolean | null,"value_number"?: number | null,"value_text"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_results_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_results_organization_id_step_id_fkey"
+      columns: ["organization_id","step_id"]
+isOneToOne: false
+      referencedRelation: "work_order_checklist_steps"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_results_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_results_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_results_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_safety_results": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"evidence_path": string | null,"id": string,"is_active": boolean,"organization_id": string,"responded_at": string,"response": string,"responsible_id": string,"safety_step_id": string,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"evidence_path"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"responded_at"?: string,"response": string,"responsible_id"?: string,"safety_step_id": string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"evidence_path"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"responded_at"?: string,"response"?: string,"responsible_id"?: string,"safety_step_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_safety_results_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_safety_results_organization_id_safety_step_id_fkey"
+      columns: ["organization_id","safety_step_id"]
+isOneToOne: false
+      referencedRelation: "work_order_safety_steps"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_safety_results_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_safety_results_responsible_id_fkey"
+      columns: ["responsible_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_safety_results_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"work_order_safety_steps": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"instruction": string,"is_active": boolean,"is_critical": boolean,"kind": Database["public"]['Enums']["safety_step_kind"],"organization_id": string,"position": number,"requires_evidence": boolean,"response_type": Database["public"]['Enums']["safety_response_type"],"safety_version_id": string,"updated_at": string,"updated_by": string | null,"work_order_id": string
@@ -1031,6 +1151,76 @@ isOneToOne: false
       referencedColumns: ["organization_id","id"]
     },{
       foreignKeyName: "work_order_safety_steps_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_status_history": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"from_status": Database["public"]['Enums']["order_status"] | null,"id": string,"is_active": boolean,"note": string | null,"organization_id": string,"to_status": Database["public"]['Enums']["order_status"],"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"from_status"?: Database["public"]['Enums']["order_status"] | null,"id"?: string,"is_active"?: boolean,"note"?: string | null,"organization_id": string,"to_status": Database["public"]['Enums']["order_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"from_status"?: Database["public"]['Enums']["order_status"] | null,"id"?: string,"is_active"?: boolean,"note"?: string | null,"organization_id"?: string,"to_status"?: Database["public"]['Enums']["order_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_status_history_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_status_history_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_status_history_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_stops": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"escalated_to": string | null,"id": string,"is_active": boolean,"organization_id": string,"reason": string,"resumed_at": string | null,"stopped_at": string,"unsafe_condition": string | null,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"escalated_to"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"reason": string,"resumed_at"?: string | null,"stopped_at"?: string,"unsafe_condition"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"escalated_to"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"reason"?: string,"resumed_at"?: string | null,"stopped_at"?: string,"unsafe_condition"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_stops_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_stops_escalated_to_fkey"
+      columns: ["escalated_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_stops_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_stops_updated_by_fkey"
       columns: ["updated_by"]
 isOneToOne: false
       referencedRelation: "profiles"

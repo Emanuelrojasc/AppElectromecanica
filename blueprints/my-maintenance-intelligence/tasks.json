@@ -800,7 +800,7 @@
     ],
     "checkpoint": "step-35-state-machine",
     "files": ["supabase/migrations/*_state_machine.sql", "supabase/tests/database/13_state_machine.test.sql", "src/lib/supabase/database.types.ts", "src/lib/orders/state-machine.ts", "tests/unit/state-machine.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T4",
