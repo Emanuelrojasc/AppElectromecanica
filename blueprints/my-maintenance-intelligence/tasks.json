@@ -612,7 +612,7 @@
     ],
     "checkpoint": "step-27-catalog-ui",
     "files": ["src/app/(app)/catalog/equipment-types/page.tsx", "src/app/(app)/catalog/control-points/page.tsx", "src/server/catalog/actions.ts", "src/lib/validation/catalog.ts", "tests/unit/catalog-validation.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T2",
