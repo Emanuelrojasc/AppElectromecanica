@@ -938,7 +938,7 @@
     ],
     "checkpoint": "step-41-portal-faults",
     "files": ["src/app/(portal)/layout.tsx", "src/app/(portal)/portal/page.tsx", "src/app/(portal)/portal/faults/new/page.tsx", "src/server/faults/actions.ts", "tests/e2e/portal-fault.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T1",
