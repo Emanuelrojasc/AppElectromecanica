@@ -1497,7 +1497,7 @@
     ],
     "checkpoint": "step-65-dashboards",
     "files": ["src/app/(app)/dashboard/page.tsx", "src/components/charts/orders-by-status.tsx", "src/components/charts/chart-palette.ts", "src/server/analytics/queries.ts", "tests/unit/chart-palette.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T3",

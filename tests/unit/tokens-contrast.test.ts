@@ -4,7 +4,8 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contrastRatio, type ThemeTokens, tokens } from "@/lib/design/tokens";
 
-type Pair = [keyof ThemeTokens, keyof ThemeTokens];
+type ColorKey = Exclude<keyof ThemeTokens, "chartSeries">;
+type Pair = [ColorKey, ColorKey];
 
 // Texto normal: AA exige 4.5:1.
 const textPairs: Pair[] = [
@@ -54,7 +55,9 @@ describe("decisiones de color", () => {
 
   it("cada hex de tokens.light aparece en globals.css", () => {
     const css = readFileSync(resolve(process.cwd(), "src/app/globals.css"), "utf8").toUpperCase();
-    const missing = Object.values(tokens.light).filter((hex) => !css.includes(hex.toUpperCase()));
+    const missing = Object.values(tokens.light)
+      .flat()
+      .filter((hex) => !css.includes(hex.toUpperCase()));
     expect(missing).toEqual([]);
   });
 });

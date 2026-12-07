@@ -19,7 +19,22 @@ export type ThemeTokens = {
   success: string;
   successFg: string;
   info: string;
+  /** Orden fijo de series en gráficos (paletteFor de src/components/charts/chart-palette.ts). */
+  chartSeries: readonly string[];
 };
+
+// Orden fijo de series en gráficos (§7). En oscuro, el mismo juego de colores empieza por los tonos que se leen
+// sobre el fondo #0A1F36; el navy #0E2C4F queda fuera porque desaparece sobre ese fondo.
+const lightChartSeries = [
+  "#0E2C4F",
+  "#1F9E7E",
+  "#1A4576",
+  "#3DBFA0",
+  "#157A60",
+  "#5C6478",
+  "#8691A3",
+] as const;
+const darkChartSeries = ["#3DBFA0", "#1F9E7E", "#8691A3", "#157A60", "#5C6478", "#1A4576"] as const;
 
 export const tokens: { light: ThemeTokens; dark: ThemeTokens } = {
   light: {
@@ -40,6 +55,7 @@ export const tokens: { light: ThemeTokens; dark: ThemeTokens } = {
     success: "#1F9E7E",
     successFg: "#157A60",
     info: "#1A4576",
+    chartSeries: lightChartSeries,
   },
   dark: {
     primary: "#3DBFA0",
@@ -59,19 +75,12 @@ export const tokens: { light: ThemeTokens; dark: ThemeTokens } = {
     success: "#3DBFA0",
     successFg: "#3DBFA0",
     info: "#8691A3",
+    chartSeries: darkChartSeries,
   },
 };
 
-// Orden fijo de series en gráficos.
-export const chartSeries = [
-  "#0E2C4F",
-  "#1F9E7E",
-  "#1A4576",
-  "#3DBFA0",
-  "#157A60",
-  "#5C6478",
-  "#8691A3",
-] as const;
+// Alias de tokens.light.chartSeries para quien ya lo importaba.
+export const chartSeries = lightChartSeries;
 
 function channel(value: number): number {
   const c = value / 255;
