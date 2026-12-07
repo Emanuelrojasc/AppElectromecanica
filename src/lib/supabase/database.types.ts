@@ -605,6 +605,114 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"safety_procedure_steps": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"instruction": string,"is_active": boolean,"is_critical": boolean,"kind": Database["public"]['Enums']["safety_step_kind"],"organization_id": string,"position": number,"requires_evidence": boolean,"response_type": Database["public"]['Enums']["safety_response_type"],"updated_at": string,"updated_by": string | null,"version_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction": string,"is_active"?: boolean,"is_critical"?: boolean,"kind": Database["public"]['Enums']["safety_step_kind"],"organization_id": string,"position": number,"requires_evidence"?: boolean,"response_type"?: Database["public"]['Enums']["safety_response_type"],"updated_at"?: string,"updated_by"?: string | null,"version_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction"?: string,"is_active"?: boolean,"is_critical"?: boolean,"kind"?: Database["public"]['Enums']["safety_step_kind"],"organization_id"?: string,"position"?: number,"requires_evidence"?: boolean,"response_type"?: Database["public"]['Enums']["safety_response_type"],"updated_at"?: string,"updated_by"?: string | null,"version_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "safety_procedure_steps_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_procedure_steps_organization_id_version_id_fkey"
+      columns: ["organization_id","version_id"]
+isOneToOne: false
+      referencedRelation: "safety_procedure_versions"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "safety_procedure_steps_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"safety_procedure_templates": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"equipment_type_id": string | null,"id": string,"is_active": boolean,"maintenance_kind": Database["public"]['Enums']["maintenance_kind"],"name": string,"organization_id": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_type_id"?: string | null,"id"?: string,"is_active"?: boolean,"maintenance_kind"?: Database["public"]['Enums']["maintenance_kind"],"name": string,"organization_id": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"equipment_type_id"?: string | null,"id"?: string,"is_active"?: boolean,"maintenance_kind"?: Database["public"]['Enums']["maintenance_kind"],"name"?: string,"organization_id"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "safety_procedure_templates_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_procedure_templates_organization_id_equipment_type__fkey"
+      columns: ["organization_id","equipment_type_id"]
+isOneToOne: false
+      referencedRelation: "equipment_types"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "safety_procedure_templates_organization_id_fkey"
+      columns: ["organization_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_procedure_templates_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"safety_procedure_versions": {
+                  Row: {
+                    "approved_at": string | null,"approved_by": string | null,"created_at": string,"created_by": string | null,"declared_risks": (Database["public"]['Enums']["risk_kind"])[],"id": string,"is_active": boolean,"is_example": boolean,"organization_id": string,"status": Database["public"]['Enums']["safety_version_status"],"template_id": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approved_at"?: string | null,"approved_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"declared_risks"?: (Database["public"]['Enums']["risk_kind"])[],"id"?: string,"is_active"?: boolean,"is_example"?: boolean,"organization_id": string,"status"?: Database["public"]['Enums']["safety_version_status"],"template_id": string,"updated_at"?: string,"updated_by"?: string | null,"version": number
+                  }
+                  Update: {
+                    "approved_at"?: string | null,"approved_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"declared_risks"?: (Database["public"]['Enums']["risk_kind"])[],"id"?: string,"is_active"?: boolean,"is_example"?: boolean,"organization_id"?: string,"status"?: Database["public"]['Enums']["safety_version_status"],"template_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "safety_procedure_versions_approved_by_fkey"
+      columns: ["approved_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_procedure_versions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "safety_procedure_versions_organization_id_template_id_fkey"
+      columns: ["organization_id","template_id"]
+isOneToOne: false
+      referencedRelation: "safety_procedure_templates"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "safety_procedure_versions_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"user_roles": {
                   Row: {
                     "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"role_id": string,"updated_at": string,"updated_by": string | null,"user_id": string
@@ -658,6 +766,9 @@ isOneToOne: false
             "accept_invitation":
 { Args: { "p_token": string }; Returns: string
                            },
+"approve_safety_version":
+{ Args: { "p_version": string }; Returns: string
+                           },
 "auth_client_id":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -681,10 +792,13 @@ isOneToOne: false
                            },
 "publish_template":
 { Args: { "p_template": string }; Returns: string
+                           },
+"usable_safety_version":
+{ Args: { "p_equipment_type": string,"p_kind": Database["public"]['Enums']["maintenance_kind"],"p_org": string }; Returns: string
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","membership_status": "active"|"suspended","template_status": "draft"|"active"|"retired","user_type": "internal"|"client"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","id_type": "fisica"|"juridica"|"dimex"|"nite","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","user_type": "internal"|"client"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -804,7 +918,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"membership_status": ["active", "suspended"],"template_status": ["draft", "active", "retired"],"user_type": ["internal", "client"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"id_type": ["fisica", "juridica", "dimex", "nite"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"user_type": ["internal", "client"]
           }
         }
 } as const

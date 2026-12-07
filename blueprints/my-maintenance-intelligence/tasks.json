@@ -682,7 +682,7 @@
     ],
     "checkpoint": "step-30-safety-schema",
     "files": ["supabase/migrations/*_safety.sql", "supabase/seed.sql", "supabase/tests/database/09_safety.test.sql", "src/lib/supabase/database.types.ts", "docs/SAFETY_GOVERNANCE.md"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E4-T5",

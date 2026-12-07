@@ -216,3 +216,45 @@ join public.control_points cp on cp.organization_id = tpl.organization_id and cp
 
 update public.maintenance_templates set status = 'active'
 where organization_id = 'aaaaaaaa-0000-4000-8000-000000000001' and name = 'Transformador – preventivo';
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 30 · procedimiento de seguridad de ejemplo "EJEMPLO – NO APROBADO · Transformador" (org A y org B)
+-- ---------------------------------------------------------------------------------------------
+-- Como postgres: la versión nace en 'draft', recibe sus pasos (guard_safety_steps) y luego se marca
+-- aprobada con approved_by / approved_at directos. Org B tiene allow_example_procedures = false: su copia
+-- está aprobada pero usable_safety_version nunca la devuelve.
+with orgs (org_id) as (
+  values ('aaaaaaaa-0000-4000-8000-000000000001'::uuid), ('bbbbbbbb-0000-4000-8000-000000000002'::uuid)
+),
+procs as (
+  insert into public.safety_procedure_templates (organization_id, equipment_type_id, maintenance_kind, name)
+  select o.org_id, t.id, 'any', 'EJEMPLO – NO APROBADO · Transformador'
+  from orgs o join public.equipment_types t on t.organization_id = o.org_id and t.code = 'transformer'
+  returning id, organization_id
+),
+versions as (
+  insert into public.safety_procedure_versions (organization_id, template_id, version, is_example, declared_risks)
+  select p.organization_id, p.id, 1, true, '{electrical_energy, residual_energy}'
+  from procs p
+  returning id, organization_id
+)
+insert into public.safety_procedure_steps
+  (organization_id, version_id, position, kind, instruction, requires_evidence, is_critical, response_type)
+select v.organization_id, v.id, s.position, s.kind::public.safety_step_kind, s.instruction, s.evidence, s.critical,
+       s.response::public.safety_response_type
+from versions v
+cross join (values
+  (1, 'risk_assessment', 'Evalúe los riesgos del sitio y confirme que el área está delimitada.', false, false, 'confirm'),
+  (2, 'loto', 'Aplique bloqueo y etiquetado (LOTO) en todas las fuentes de energía y fotografíe los candados.', true, true, 'photo'),
+  (3, 'verification', 'Verifique ausencia de tensión con un detector probado antes y después de la medición.', false, true, 'yes_no'),
+  (4, 'ppe', 'Confirme el uso del equipo de protección personal para riesgo eléctrico.', false, false, 'confirm')
+) as s (position, kind, instruction, evidence, critical, response);
+
+update public.safety_procedure_versions v
+set status = 'approved',
+    approved_by = case v.organization_id
+      when 'aaaaaaaa-0000-4000-8000-000000000001' then '00000000-0000-4000-8000-00000000a001'::uuid
+      else '00000000-0000-4000-8000-00000000b001'::uuid end,
+    approved_at = now()
+from public.safety_procedure_templates t
+where t.id = v.template_id and t.name = 'EJEMPLO – NO APROBADO · Transformador';
