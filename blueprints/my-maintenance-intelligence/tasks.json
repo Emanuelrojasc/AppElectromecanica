@@ -822,7 +822,7 @@
     ],
     "checkpoint": "step-36-orders-create",
     "files": ["src/app/(app)/orders/page.tsx", "src/app/(app)/orders/new/page.tsx", "src/server/orders/actions.ts", "src/lib/validation/orders.ts", "tests/e2e/orders-create.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T5",
