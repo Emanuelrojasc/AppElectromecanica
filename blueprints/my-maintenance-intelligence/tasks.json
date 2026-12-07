@@ -1262,7 +1262,7 @@
     ],
     "checkpoint": "step-55-quote-approval",
     "files": ["src/lib/pdf/quote.tsx", "src/app/api/v1/quotes/[id]/pdf/route.ts", "src/app/(portal)/portal/quotes/[id]/page.tsx", "src/server/quotes/portal-actions.ts", "tests/e2e/quote-approval.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T6",
