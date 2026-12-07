@@ -2356,7 +2356,55 @@ isOneToOne: false
                 }
           }
           Views: {
-            "order_cost_summary": {
+            "analytics_calificaciones": {
+                  Row: {
+                    "cliente": string | null,"comentario": string | null,"fecha": string,"numero_orden": string,"organizacion": string,"puntaje": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"analytics_costos": {
+                  Row: {
+                    "costo_mano_obra": number | null,"costo_repuestos": number | null,"margen": number | null,"numero_orden": string,"organizacion": string,"precio_repuestos": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"analytics_gastos": {
+                  Row: {
+                    "categoria": string | null,"estado": string | null,"facturable": boolean,"fecha": string,"moneda": string | null,"monto": number,"numero_orden": string,"organizacion": string,"proveedor": string | null,"reembolsable": boolean,"tecnico": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"analytics_mediciones": {
+                  Row: {
+                    "equipo": string | null,"fuera_de_rango": boolean,"maximo": number | null,"minimo": number | null,"numero_orden": string,"organizacion": string,"punto_control": string,"registrado": string,"tipo_equipo": string | null,"unidad": string | null,"valor": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"analytics_ordenes": {
+                  Row: {
+                    "cliente": string | null,"estado": string | null,"fin": string | null,"inicio": string | null,"numero": string,"organizacion": string,"prioridad": string | null,"programada": string | null,"provincia": string | null,"sede": string | null,"tecnico_lider": string | null,"tipo": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"analytics_vida_util": {
+                  Row: {
+                    "componente": string,"equipo": string | null,"fecha_reemplazo_estimada": string | null,"instalado": string | null,"organizacion": string,"porcentaje_consumido": number | null,"semaforo": string | null,"vida_anios": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"order_cost_summary": {
                   Row: {
                     "labor_cost": number | null,"number": string,"organization_id": string,"parts_cost": number | null,"parts_price": number | null,"work_order_id": string
                   }

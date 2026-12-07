@@ -1473,7 +1473,7 @@
     ],
     "checkpoint": "step-64-analytics-views",
     "files": ["supabase/migrations/*_analytics.sql", "supabase/seed.sql", "supabase/tests/database/24_analytics.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T2",

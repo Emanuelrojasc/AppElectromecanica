@@ -258,3 +258,77 @@ set status = 'approved',
     approved_at = now()
 from public.safety_procedure_templates t
 where t.id = v.template_id and t.name = 'EJEMPLO – NO APROBADO · Transformador';
+
+-- ---------------------------------------------------------------------------------------------
+-- Paso 64 · datos de demo para analítica (org A): preventiva aceptada de TR-002 con resultados de checklist,
+-- un repuesto usado (DEMO-ACEITE-1L) y una calificación del cliente
+-- ---------------------------------------------------------------------------------------------
+-- Como postgres, en un solo bloque: la orden nace 'accepted' (validate_transition solo vigila los UPDATE) con
+-- mmi.system_transition activo, su snapshot de checklist sale de la plantilla activa y los resultados los registra
+-- técnico 1 (compute_out_of_range marca la resistencia de aislamiento por debajo del mínimo). La orden no lleva
+-- asignaciones: las pruebas de RLS esperan que los técnicos sembrados no vean órdenes ni equipos. La calificación exige
+-- que la inserte el usuario del cliente (guard_rating), por eso se toma su identidad solo para ese insert.
+do $$
+declare
+  v_org constant uuid := 'aaaaaaaa-0000-4000-8000-000000000001';
+  v_tech constant uuid := '00000000-0000-4000-8000-00000000a004';
+  v_order uuid;
+  v_woe uuid;
+  v_template uuid;
+  v_part uuid;
+begin
+  perform set_config('mmi.system_transition', 'on', true);
+
+  select t.id into v_template from public.maintenance_templates t
+  where t.organization_id = v_org and t.name = 'Transformador – preventivo' and t.status = 'active';
+
+  insert into public.work_orders (organization_id, number, kind, client_id, site_id, priority, safety_version_id,
+                                  scheduled_at, started_at, finished_at, status, general_notes)
+  values (v_org, private.next_number(v_org, 'work_order', 'OT'), 'preventive',
+          'cccccccc-0000-4000-8000-000000000001', 'dddddddd-0000-4000-8000-000000000001', 'medium',
+          (select v.id from public.safety_procedure_versions v
+           join public.safety_procedure_templates st on st.id = v.template_id
+           where v.organization_id = v_org and st.name = 'EJEMPLO – NO APROBADO · Transformador'),
+          now() - interval '10 days', now() - interval '10 days', now() - interval '10 days' + interval '3 hours',
+          'accepted', 'Mantenimiento preventivo de demostración.')
+  returning id into v_order;
+
+  insert into public.work_order_equipment (organization_id, work_order_id, equipment_id,
+                                           maintenance_template_version_id, status)
+  values (v_org, v_order, 'eeeeeeee-0000-4000-8000-000000000002', v_template, 'done')
+  returning id into v_woe;
+
+  insert into public.work_order_checklist_steps
+    (organization_id, work_order_id, work_order_equipment_id, position, control_point_id, cp_name, cp_data_type,
+     cp_unit, cp_min, cp_max, cp_options, instruction, is_required, requires_photo)
+  select v_org, v_order, v_woe, s.position, cp.id, cp.name, cp.data_type, cp.unit, cp.min_value, cp.max_value,
+         cp.options, s.instruction, s.is_required, s.requires_photo
+  from public.maintenance_template_steps s
+  join public.control_points cp on cp.organization_id = s.organization_id and cp.id = s.control_point_id
+  where s.template_id = v_template and s.is_active;
+
+  insert into public.work_order_results (organization_id, work_order_id, step_id, value_number, value_text,
+                                         recorded_by, recorded_at)
+  select v_org, v_order, st.id, r.value_number, r.value_text, v_tech, now() - interval '10 days' + interval '1 hour'
+  from (values
+    ('Tensión primaria', 13.2::numeric, null::text),
+    ('Resistencia de aislamiento', 850, null),
+    ('Temperatura de aceite', 72, null),
+    ('Nivel de aceite', null, 'Normal')
+  ) as r (cp_name, value_number, value_text)
+  join public.work_order_checklist_steps st on st.work_order_id = v_order and st.cp_name = r.cp_name;
+
+  insert into public.parts (organization_id, code, name, unit, sale_price, currency)
+  values (v_org, 'DEMO-ACEITE-1L', 'Aceite dieléctrico (litro)', 'litro', 12000, 'CRC')
+  returning id into v_part;
+  insert into public.part_costs (organization_id, part_id, unit_cost) values (v_org, v_part, 7500);
+  insert into public.work_order_parts (organization_id, work_order_id, part_id, quantity, unit_price_at_time, currency)
+  values (v_org, v_order, v_part, 2, 0, 'CRC');
+
+  perform set_config('mmi.system_transition', 'off', true);
+
+  perform tests.authenticate_as('00000000-0000-4000-8000-00000000c001');
+  insert into public.service_ratings (organization_id, work_order_id, score, comment)
+  values (v_org, v_order, 5, 'Trabajo puntual y ordenado.');
+  perform tests.clear_auth();
+end $$;
