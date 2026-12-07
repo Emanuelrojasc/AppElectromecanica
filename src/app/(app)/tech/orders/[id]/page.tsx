@@ -6,6 +6,7 @@ import { resolveLocale } from "@/i18n/locale";
 import { requireInternal } from "@/lib/auth/guards";
 import { type OrderStatus, statusLabel } from "@/lib/orders/state-machine";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { recordResult } from "@/server/tech/results-actions";
 import {
   recordSafetyResult,
   requestEvidenceUpload,
@@ -62,7 +63,9 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         .order("created_at"),
       supabase
         .from("work_order_checklist_steps")
-        .select("id, work_order_equipment_id, position, cp_name, cp_unit, instruction, is_required")
+        .select(
+          "id, work_order_equipment_id, position, cp_name, cp_unit, instruction, is_required, cp_data_type, cp_min, cp_max, cp_options, requires_photo",
+        )
         .eq("work_order_id", id)
         .order("position"),
       supabase
@@ -135,6 +138,18 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
             isRequired: step.is_required,
             value: display(result, yes, no),
             isOutOfRange: result?.is_out_of_range ?? false,
+            dataType: step.cp_data_type,
+            min: step.cp_min === null ? null : Number(step.cp_min),
+            max: step.cp_max === null ? null : Number(step.cp_max),
+            options: Array.isArray(step.cp_options) ? step.cp_options.map(String) : [],
+            requiresPhoto: step.requires_photo,
+            raw: !result
+              ? null
+              : result.value_boolean !== null
+                ? result.value_boolean
+                : result.value_number !== null
+                  ? String(result.value_number)
+                  : result.value_text,
           };
         }),
     })),
@@ -144,7 +159,14 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
   return (
     <TechWizard
       data={data}
-      actions={{ requestEvidenceUpload, recordSafetyResult, startWork, stopWork, resumeWork }}
+      actions={{
+        requestEvidenceUpload,
+        recordSafetyResult,
+        startWork,
+        stopWork,
+        resumeWork,
+        recordResult,
+      }}
     />
   );
 }

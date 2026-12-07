@@ -29,3 +29,15 @@ export const stopWorkSchema = z.object({
 export type SafetyResultInput = z.input<typeof safetyResultSchema>;
 export type EvidenceUploadInput = z.input<typeof evidenceUploadSchema>;
 export type StopWorkInput = z.input<typeof stopWorkSchema>;
+
+export const resultSchema = z.object({
+  orderId: z.uuid(),
+  stepId: z.uuid(),
+  value: z.union([z.string().max(2000), z.boolean()]),
+  comment: z.preprocess(
+    (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+    z.string().trim().max(1000).optional(),
+  ),
+});
+
+export type ResultInput = z.input<typeof resultSchema>;

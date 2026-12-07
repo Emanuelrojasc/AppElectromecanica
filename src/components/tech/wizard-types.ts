@@ -21,8 +21,16 @@ export type WizardChecklistStep = {
   unit: string | null;
   instruction: string;
   isRequired: boolean;
+  /** Valor para mostrar (resúmenes). */
   value: string | null;
   isOutOfRange: boolean;
+  dataType: "number" | "boolean" | "text" | "option" | "photo";
+  min: number | null;
+  max: number | null;
+  options: string[];
+  requiresPhoto: boolean;
+  /** Valor crudo para el control editable: texto/número como cadena, sí/no como booleano. */
+  raw: string | boolean | null;
 };
 
 export type WizardEquipment = {
@@ -67,4 +75,10 @@ export type WizardActions = {
     unsafeCondition?: string;
   }) => Promise<StatusResult>;
   resumeWork: (input: { orderId: string }) => Promise<StatusResult>;
+  recordResult: (input: {
+    orderId: string;
+    stepId: string;
+    value: string | boolean;
+    comment?: string;
+  }) => Promise<Result<{ isOutOfRange: boolean }>>;
 };

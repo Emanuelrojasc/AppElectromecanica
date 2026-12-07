@@ -9,7 +9,7 @@ import { resolveLocale } from "@/i18n/locale";
 import { loadDraft } from "@/lib/tech/draft";
 import { wizardCopy } from "@/lib/tech/wizard-copy";
 import { ActivitiesSummary } from "./activities-summary";
-import { ChecklistSummary } from "./checklist-summary";
+import { ChecklistStep } from "./checklist-step";
 import { ClosingSummary } from "./closing-summary";
 import { PhotosSummary } from "./photos-summary";
 import { SafetyChecklist } from "./safety-checklist";
@@ -20,8 +20,7 @@ const STEPS = ["safety", "checklist", "photos", "activities", "closing"] as cons
 type StepKey = (typeof STEPS)[number];
 
 // Pasos aún de solo lectura; cada paso posterior (44–47) reemplaza su resumen por el componente real.
-const SUMMARY: Record<Exclude<StepKey, "safety">, typeof ChecklistSummary> = {
-  checklist: ChecklistSummary,
+const SUMMARY: Record<Exclude<StepKey, "safety" | "checklist">, typeof ClosingSummary> = {
   photos: PhotosSummary,
   activities: ActivitiesSummary,
   closing: ClosingSummary,
@@ -76,7 +75,7 @@ function WizardBody({ data, actions }: TechWizardProps) {
   }, [data.order.id]);
 
   const key = STEPS[index] ?? "safety";
-  const Summary = key === "safety" ? null : SUMMARY[key];
+  const Summary = key === "safety" || key === "checklist" ? null : SUMMARY[key];
   const progress = Math.round(((index + 1) / STEPS.length) * 100);
   const progressLabel = copy.progress
     .replace("{current}", String(index + 1))
@@ -154,6 +153,13 @@ function WizardBody({ data, actions }: TechWizardProps) {
         </h2>
         {Summary ? (
           <Summary data={data} copy={copy} />
+        ) : key === "checklist" ? (
+          <ChecklistStep
+            orderId={data.order.id}
+            status={data.order.status}
+            equipment={data.equipment}
+            recordResult={actions.recordResult}
+          />
         ) : (
           <SafetyChecklist
             orderId={data.order.id}
