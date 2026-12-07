@@ -1240,7 +1240,7 @@
     ],
     "checkpoint": "step-54-quotes-ui",
     "files": ["src/app/(app)/quotes/page.tsx", "src/app/(app)/quotes/new/page.tsx", "src/app/(app)/quotes/[id]/page.tsx", "src/server/quotes/actions.ts", "tests/e2e/quotes.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T5",
