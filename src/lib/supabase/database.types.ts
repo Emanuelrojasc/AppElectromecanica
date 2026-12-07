@@ -1213,6 +1213,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_reports": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"kind": string,"locale": Database["public"]['Enums']["app_locale"],"organization_id": string,"storage_path": string,"updated_at": string,"updated_by": string | null,"version": number,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"kind": string,"locale": Database["public"]['Enums']["app_locale"],"organization_id": string,"storage_path": string,"updated_at"?: string,"updated_by"?: string | null,"version": number,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"kind"?: string,"locale"?: Database["public"]['Enums']["app_locale"],"organization_id"?: string,"storage_path"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_reports_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_reports_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_reports_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"work_order_results": {
                   Row: {
                     "comment": string | null,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"is_out_of_range": boolean,"organization_id": string,"recorded_at": string,"recorded_by": string,"step_id": string,"updated_at": string,"updated_by": string | null,"value_boolean": boolean | null,"value_number": number | null,"value_text": string | null,"work_order_id": string
@@ -1447,6 +1479,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_receptions": {
+                  Row: {
+                    "channel": string,"client_user_id": string | null,"comment": string | null,"created_at": string,"created_by": string | null,"decision": Database["public"]['Enums']["reception_decision"],"id": string,"is_active": boolean,"organization_id": string,"report_pdf_path": string | null,"signature_path": string | null,"signed_at": string,"signer_name": string | null,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": string,"client_user_id"?: string | null,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"decision": Database["public"]['Enums']["reception_decision"],"id"?: string,"is_active"?: boolean,"organization_id": string,"report_pdf_path"?: string | null,"signature_path"?: string | null,"signed_at"?: string,"signer_name"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "channel"?: string,"client_user_id"?: string | null,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"decision"?: Database["public"]['Enums']["reception_decision"],"id"?: string,"is_active"?: boolean,"organization_id"?: string,"report_pdf_path"?: string | null,"signature_path"?: string | null,"signed_at"?: string,"signer_name"?: string | null,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_receptions_client_user_id_fkey"
+      columns: ["client_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_receptions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_receptions_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_receptions_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -1495,6 +1565,12 @@ isOneToOne: false
 "publish_template":
 { Args: { "p_template": string }; Returns: string
                            },
+"record_onsite_reception":
+{ Args: { "p_comment": string,"p_decision": Database["public"]['Enums']["reception_decision"],"p_order": string,"p_signature_path": string,"p_signer_name": string }; Returns: string
+                           },
+"record_reception":
+{ Args: { "p_comment": string,"p_decision": Database["public"]['Enums']["reception_decision"],"p_order": string,"p_request_next"?: boolean,"p_signature_path": string }; Returns: string
+                           },
 "replace_component":
 { Args: { "p_component": string,"p_evidence"?: string,"p_reason": string,"p_replaced_on": string }; Returns: string
                            },
@@ -1503,7 +1579,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
+            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1623,7 +1699,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
+            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const

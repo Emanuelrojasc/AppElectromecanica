@@ -1100,7 +1100,7 @@
     ],
     "checkpoint": "step-48-receptions-schema",
     "files": ["supabase/migrations/*_receptions.sql", "supabase/tests/database/17_receptions.test.sql", "src/lib/supabase/database.types.ts", "src/components/signature/signature-pad.tsx", "tests/unit/signature-pad.test.tsx"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E6-T8",
