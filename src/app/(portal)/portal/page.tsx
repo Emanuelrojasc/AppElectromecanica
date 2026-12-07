@@ -27,6 +27,7 @@ const copy = defineCopy({
     quotesEmpty: "No tiene cotizaciones por aprobar.",
     receptionsTitle: "Trabajos por recibir",
     receptionsEmpty: "No tiene trabajos por recibir.",
+    receive: "Recibir",
     none: "—",
   },
   en: {
@@ -45,6 +46,7 @@ const copy = defineCopy({
     quotesEmpty: "You have no quotes awaiting approval.",
     receptionsTitle: "Work awaiting acceptance",
     receptionsEmpty: "You have no work awaiting acceptance.",
+    receive: "Accept",
     none: "—",
   },
 });
@@ -65,7 +67,7 @@ export default async function PortalPage() {
   const c = copy[locale];
 
   const supabase = await createSupabaseServerClient();
-  const [{ data: client }, { data: rows, error }] = await Promise.all([
+  const [{ data: client }, { data: rows, error }, { data: pending }] = await Promise.all([
     supabase
       .from("clients")
       .select("trade_name")
@@ -79,6 +81,14 @@ export default async function PortalPage() {
       .eq("client_id", ctx.profile.client_id ?? "")
       .eq("is_active", true)
       .order("internal_code"),
+    ctx.can("work.accept")
+      ? supabase
+          .from("work_orders")
+          .select("id, number, finished_at, client_sites(name)")
+          .eq("client_id", ctx.profile.client_id ?? "")
+          .eq("status", "pending_acceptance")
+          .order("finished_at", { ascending: false })
+      : Promise.resolve({ data: [] }),
   ]);
 
   const bySite = new Map<string, { name: string; items: Row[] }>();
@@ -168,9 +178,26 @@ export default async function PortalPage() {
       </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-bold text-fg">{c.receptionsTitle}</h2>
-        <p className="rounded-lg border border-border bg-surface p-6 text-sm text-fg-muted">
-          {c.receptionsEmpty}
-        </p>
+        {pending && pending.length > 0 ? (
+          <ul aria-label={c.receptionsTitle} className="flex flex-col gap-2">
+            {pending.map((order) => (
+              <li key={order.id}>
+                <Link
+                  href={`/portal/receptions/${order.id}`}
+                  className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface p-4 text-sm hover:bg-background"
+                >
+                  <span className="font-semibold tabular-nums text-fg">{order.number}</span>
+                  <span className="text-fg-muted">{order.client_sites?.name ?? c.none}</span>
+                  <span className="font-semibold text-link">{c.receive}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-lg border border-border bg-surface p-6 text-sm text-fg-muted">
+            {c.receptionsEmpty}
+          </p>
+        )}
       </section>
     </div>
   );

@@ -1147,7 +1147,7 @@
     ],
     "checkpoint": "step-50-reception-flow",
     "files": ["src/app/(portal)/portal/receptions/[id]/page.tsx", "src/app/(app)/tech/orders/[id]/sign/page.tsx", "src/server/receptions/actions.ts", "src/lib/email/templates/notice.tsx", "tests/e2e/reception.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T1",
