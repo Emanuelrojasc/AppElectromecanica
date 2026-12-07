@@ -916,7 +916,7 @@
     ],
     "checkpoint": "step-40-fault-reports",
     "files": ["supabase/migrations/*_fault_reports.sql", "supabase/tests/database/15_fault_reports.test.sql", "src/lib/supabase/database.types.ts", "src/lib/email/send.ts", "tests/unit/email-send.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T9",
