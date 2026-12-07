@@ -1541,7 +1541,7 @@
     ],
     "checkpoint": "step-67-rls-matrix",
     "files": ["supabase/tests/database/90_rls_enabled.test.sql", "supabase/tests/database/91_isolation_matrix.test.sql", "supabase/tests/database/92_costs_matrix.test.sql"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T5",
