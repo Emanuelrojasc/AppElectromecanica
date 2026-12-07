@@ -1357,7 +1357,7 @@
     ],
     "checkpoint": "step-59-expenses-tech",
     "files": ["src/app/(app)/tech/expenses/page.tsx", "src/components/expenses/expense-form.tsx", "src/server/expenses/actions.ts", "src/lib/validation/expenses.ts", "tests/unit/expenses-validation.test.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T3",
