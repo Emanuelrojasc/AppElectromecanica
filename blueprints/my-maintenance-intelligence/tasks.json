@@ -1612,7 +1612,7 @@
     ],
     "checkpoint": "step-70-deploy-config",
     "files": ["next.config.ts", "vercel.json", "tests/unit/vercel-config.test.ts", "docs/DEPLOYMENT.md"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T8",
