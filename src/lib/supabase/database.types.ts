@@ -923,6 +923,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_order_checklist_steps": {
+                  Row: {
+                    "control_point_id": string | null,"cp_data_type": Database["public"]['Enums']["control_data_type"],"cp_max": number | null,"cp_min": number | null,"cp_name": string,"cp_options": Json | null,"cp_unit": string | null,"created_at": string,"created_by": string | null,"id": string,"instruction": string,"is_active": boolean,"is_required": boolean,"organization_id": string,"position": number,"requires_photo": boolean,"updated_at": string,"updated_by": string | null,"work_order_equipment_id": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "control_point_id"?: string | null,"cp_data_type": Database["public"]['Enums']["control_data_type"],"cp_max"?: number | null,"cp_min"?: number | null,"cp_name": string,"cp_options"?: Json | null,"cp_unit"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction": string,"is_active"?: boolean,"is_required": boolean,"organization_id": string,"position": number,"requires_photo": boolean,"updated_at"?: string,"updated_by"?: string | null,"work_order_equipment_id": string,"work_order_id": string
+                  }
+                  Update: {
+                    "control_point_id"?: string | null,"cp_data_type"?: Database["public"]['Enums']["control_data_type"],"cp_max"?: number | null,"cp_min"?: number | null,"cp_name"?: string,"cp_options"?: Json | null,"cp_unit"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction"?: string,"is_active"?: boolean,"is_required"?: boolean,"organization_id"?: string,"position"?: number,"requires_photo"?: boolean,"updated_at"?: string,"updated_by"?: string | null,"work_order_equipment_id"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_checklist_steps_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_checklist_steps_organization_id_work_order_equi_fkey"
+      columns: ["organization_id","work_order_equipment_id"]
+isOneToOne: false
+      referencedRelation: "work_order_equipment"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_checklist_steps_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_checklist_steps_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"work_order_equipment": {
                   Row: {
                     "created_at": string,"created_by": string | null,"equipment_id": string,"id": string,"is_active": boolean,"maintenance_template_version_id": string | null,"organization_id": string,"status": Database["public"]['Enums']["woe_status"],"updated_at": string,"updated_by": string | null,"work_order_id": string
@@ -961,6 +999,38 @@ isOneToOne: false
       referencedColumns: ["organization_id","id"]
     },{
       foreignKeyName: "work_order_equipment_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_order_safety_steps": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"instruction": string,"is_active": boolean,"is_critical": boolean,"kind": Database["public"]['Enums']["safety_step_kind"],"organization_id": string,"position": number,"requires_evidence": boolean,"response_type": Database["public"]['Enums']["safety_response_type"],"safety_version_id": string,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction": string,"is_active"?: boolean,"is_critical": boolean,"kind": Database["public"]['Enums']["safety_step_kind"],"organization_id": string,"position": number,"requires_evidence": boolean,"response_type": Database["public"]['Enums']["safety_response_type"],"safety_version_id": string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"instruction"?: string,"is_active"?: boolean,"is_critical"?: boolean,"kind"?: Database["public"]['Enums']["safety_step_kind"],"organization_id"?: string,"position"?: number,"requires_evidence"?: boolean,"response_type"?: Database["public"]['Enums']["safety_response_type"],"safety_version_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_order_safety_steps_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_order_safety_steps_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "work_order_safety_steps_updated_by_fkey"
       columns: ["updated_by"]
 isOneToOne: false
       referencedRelation: "profiles"
@@ -1034,6 +1104,9 @@ isOneToOne: false
                            },
 "auth_orgs_with":
 { Args: { "p_code": string }; Returns: string[]
+                           },
+"create_work_order":
+{ Args: { "p": Json }; Returns: string
                            },
 "has_permission":
 { Args: { "p_code": string,"p_org": string }; Returns: boolean

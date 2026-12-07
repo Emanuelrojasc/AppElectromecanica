@@ -775,7 +775,7 @@
     ],
     "checkpoint": "step-34-order-snapshot",
     "files": ["supabase/migrations/*_order_snapshot.sql", "supabase/tests/database/12_order_snapshot.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T3",
