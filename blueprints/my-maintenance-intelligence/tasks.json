@@ -1427,7 +1427,7 @@
     ],
     "checkpoint": "step-62-quality-schema",
     "files": ["supabase/migrations/*_quality.sql", "supabase/tests/database/23_quality.test.sql", "src/lib/supabase/database.types.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E8-T6",

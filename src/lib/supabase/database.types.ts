@@ -177,6 +177,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"complaint_events": {
+                  Row: {
+                    "actor_id": string,"complaint_id": string,"created_at": string,"created_by": string | null,"from_status": Database["public"]['Enums']["complaint_status"] | null,"id": string,"is_active": boolean,"note": string | null,"organization_id": string,"to_status": Database["public"]['Enums']["complaint_status"] | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string,"complaint_id": string,"created_at"?: string,"created_by"?: string | null,"from_status"?: Database["public"]['Enums']["complaint_status"] | null,"id"?: string,"is_active"?: boolean,"note"?: string | null,"organization_id": string,"to_status"?: Database["public"]['Enums']["complaint_status"] | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "actor_id"?: string,"complaint_id"?: string,"created_at"?: string,"created_by"?: string | null,"from_status"?: Database["public"]['Enums']["complaint_status"] | null,"id"?: string,"is_active"?: boolean,"note"?: string | null,"organization_id"?: string,"to_status"?: Database["public"]['Enums']["complaint_status"] | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "complaint_events_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "complaint_events_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "complaint_events_organization_id_complaint_id_fkey"
+      columns: ["organization_id","complaint_id"]
+isOneToOne: false
+      referencedRelation: "service_complaints"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "complaint_events_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"component_replacements": {
                   Row: {
                     "component_id": string,"created_at": string,"created_by": string | null,"evidence_path": string | null,"id": string,"is_active": boolean,"organization_id": string,"reason": string,"replaced_by": string | null,"replaced_on": string,"updated_at": string,"updated_by": string | null
@@ -1359,6 +1397,100 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"service_complaints": {
+                  Row: {
+                    "assigned_to": string | null,"attachment_paths": (string)[],"category": string,"client_id": string,"created_at": string,"created_by": string | null,"description": string,"due_at": string,"folio": string,"id": string,"is_active": boolean,"organization_id": string,"status": Database["public"]['Enums']["complaint_status"],"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_to"?: string | null,"attachment_paths"?: (string)[],"category": string,"client_id": string,"created_at"?: string,"created_by"?: string | null,"description": string,"due_at": string,"folio": string,"id"?: string,"is_active"?: boolean,"organization_id": string,"status"?: Database["public"]['Enums']["complaint_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "assigned_to"?: string | null,"attachment_paths"?: (string)[],"category"?: string,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string,"due_at"?: string,"folio"?: string,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"status"?: Database["public"]['Enums']["complaint_status"],"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_complaints_assigned_to_fkey"
+      columns: ["assigned_to"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "service_complaints_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "service_complaints_organization_id_client_id_fkey"
+      columns: ["organization_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "service_complaints_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "service_complaints_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "service_complaints_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"service_ratings": {
+                  Row: {
+                    "client_user_id": string,"comment": string | null,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"organization_id": string,"score": number,"updated_at": string,"updated_by": string | null,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_user_id"?: string,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"score": number,"updated_at"?: string,"updated_by"?: string | null,"work_order_id": string
+                  }
+                  Update: {
+                    "client_user_id"?: string,"comment"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"score"?: number,"updated_at"?: string,"updated_by"?: string | null,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_ratings_client_user_id_fkey"
+      columns: ["client_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "service_ratings_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "service_ratings_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "order_cost_summary"
+      referencedColumns: ["organization_id","work_order_id"]
+    },{
+      foreignKeyName: "service_ratings_organization_id_work_order_id_fkey"
+      columns: ["organization_id","work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["organization_id","id"]
+    },{
+      foreignKeyName: "service_ratings_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"user_cost_rates": {
                   Row: {
                     "created_at": string,"created_by": string | null,"currency": string,"hourly_cost": number,"id": string,"is_active": boolean,"organization_id": string,"updated_at": string,"updated_by": string | null,"user_id": string
@@ -2309,7 +2441,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "app_locale": "es"|"en","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","expense_status": "draft"|"submitted"|"approved"|"rejected"|"corrected","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","quote_status": "draft"|"sent"|"approved"|"rejected"|"expired","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
+            "app_locale": "es"|"en","complaint_status": "open"|"in_review"|"resolved"|"closed","control_data_type": "number"|"boolean"|"text"|"option"|"photo","cr_province": "san_jose"|"alajuela"|"cartago"|"heredia"|"guanacaste"|"puntarenas"|"limon","equipment_status": "operational"|"faulty"|"out_of_service","expense_status": "draft"|"submitted"|"approved"|"rejected"|"corrected","gps_policy": "required"|"optional","gps_status": "ok"|"denied"|"unavailable"|"inaccurate","id_type": "fisica"|"juridica"|"dimex"|"nite","life_source": "manufacturer"|"internal_policy"|"client","maintenance_kind": "preventive"|"corrective"|"any","membership_status": "active"|"suspended","order_kind": "preventive"|"corrective","order_priority": "low"|"medium"|"high"|"urgent","order_status": "diagnosis"|"awaiting_approval"|"approved"|"scheduled"|"in_progress"|"stopped"|"completed"|"pending_acceptance"|"accepted"|"rejected"|"cancelled","photo_moment": "before"|"during"|"after","quote_status": "draft"|"sent"|"approved"|"rejected"|"expired","reception_decision": "accepted"|"accepted_with_notes"|"rejected","risk_kind": "height"|"electrical_energy"|"unexpected_start"|"residual_energy"|"fluids"|"confined_space"|"other","safety_response_type": "confirm"|"yes_no"|"text"|"photo","safety_step_kind": "risk_assessment"|"loto"|"verification"|"permit"|"ppe"|"other","safety_version_status": "draft"|"approved"|"retired","template_status": "draft"|"active"|"retired","urgency": "low"|"medium"|"high"|"urgent","user_type": "internal"|"client","woe_status": "pending"|"in_progress"|"done"|"not_done"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2429,7 +2561,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "app_locale": ["es", "en"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"expense_status": ["draft", "submitted", "approved", "rejected", "corrected"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"quote_status": ["draft", "sent", "approved", "rejected", "expired"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
+            "app_locale": ["es", "en"],"complaint_status": ["open", "in_review", "resolved", "closed"],"control_data_type": ["number", "boolean", "text", "option", "photo"],"cr_province": ["san_jose", "alajuela", "cartago", "heredia", "guanacaste", "puntarenas", "limon"],"equipment_status": ["operational", "faulty", "out_of_service"],"expense_status": ["draft", "submitted", "approved", "rejected", "corrected"],"gps_policy": ["required", "optional"],"gps_status": ["ok", "denied", "unavailable", "inaccurate"],"id_type": ["fisica", "juridica", "dimex", "nite"],"life_source": ["manufacturer", "internal_policy", "client"],"maintenance_kind": ["preventive", "corrective", "any"],"membership_status": ["active", "suspended"],"order_kind": ["preventive", "corrective"],"order_priority": ["low", "medium", "high", "urgent"],"order_status": ["diagnosis", "awaiting_approval", "approved", "scheduled", "in_progress", "stopped", "completed", "pending_acceptance", "accepted", "rejected", "cancelled"],"photo_moment": ["before", "during", "after"],"quote_status": ["draft", "sent", "approved", "rejected", "expired"],"reception_decision": ["accepted", "accepted_with_notes", "rejected"],"risk_kind": ["height", "electrical_energy", "unexpected_start", "residual_energy", "fluids", "confined_space", "other"],"safety_response_type": ["confirm", "yes_no", "text", "photo"],"safety_step_kind": ["risk_assessment", "loto", "verification", "permit", "ppe", "other"],"safety_version_status": ["draft", "approved", "retired"],"template_status": ["draft", "active", "retired"],"urgency": ["low", "medium", "high", "urgent"],"user_type": ["internal", "client"],"woe_status": ["pending", "in_progress", "done", "not_done"]
           }
         }
 } as const
