@@ -1565,7 +1565,7 @@
     ],
     "checkpoint": "step-68-rate-limit",
     "files": ["supabase/migrations/*_rate_limits.sql", "supabase/tests/database/25_rate_limits.test.sql", "src/lib/supabase/database.types.ts", "src/lib/rate-limit.ts", "src/app/(auth)/login/actions.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E9-T6",

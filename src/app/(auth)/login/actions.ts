@@ -1,9 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { defineCopy, resolveLocale } from "@/i18n/locale";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { fail, type Result } from "@/lib/result";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -17,6 +19,22 @@ const fieldCopy = defineCopy({
     password: "The password must be at least 8 characters.",
   },
 });
+
+const rateLimitCopy = defineCopy({
+  es: "Demasiados intentos. Espere un minuto e intente de nuevo.",
+  en: "Too many attempts. Wait a minute and try again.",
+});
+
+/** 10 intentos por minuto por IP + correo (blueprint.md §5, Rate limits). */
+const LOGIN_LIMIT = 10;
+const LOGIN_WINDOW_SECONDS = 60;
+
+/** IP de quien llama: primer valor de x-forwarded-for o, si falta, x-real-ip. */
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  const forwarded = h.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || h.get("x-real-ip")?.trim() || "unknown";
+}
 
 const signInSchema = z.object({
   email: z.email(),
@@ -47,6 +65,16 @@ export async function signIn(_prev: SignInState, formData: FormData): Promise<Si
     }
     const t = await getTranslations("errors");
     return fail("VALIDATION_FAILED", t("VALIDATION_FAILED"), fields);
+  }
+
+  const ip = await clientIp();
+  const allowed = await checkRateLimit(
+    `login:${ip}:${parsed.data.email.toLowerCase()}`,
+    LOGIN_LIMIT,
+    LOGIN_WINDOW_SECONDS,
+  );
+  if (!allowed) {
+    return fail("RATE_LIMITED", rateLimitCopy[resolveLocale(await getLocale())]);
   }
 
   const supabase = await createSupabaseServerClient();
