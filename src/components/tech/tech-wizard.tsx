@@ -12,12 +12,13 @@ import { wizardCopy } from "@/lib/tech/wizard-copy";
 import { ActivitiesStep } from "./activities-step";
 import { ChecklistStep } from "./checklist-step";
 import { CloseStep } from "./close-step";
+import { PartsStep } from "./parts-step";
 import { PhotoCapture } from "./photo-capture";
 import { SafetyChecklist } from "./safety-checklist";
 import { StopWorkDialog } from "./stop-work-dialog";
 import type { WizardActions, WizardData } from "./wizard-types";
 
-const STEPS = ["safety", "checklist", "photos", "activities", "closing"] as const;
+const STEPS = ["safety", "checklist", "photos", "activities", "parts", "closing"] as const;
 
 /** true cuando el navegador informa que no hay red; se actualiza con los eventos online/offline. */
 function useOffline(): boolean {
@@ -35,7 +36,7 @@ function useOffline(): boolean {
   return offline;
 }
 
-/** Wizard del técnico en campo: cinco pasos con progreso, aviso sin conexión y borrador local. */
+/** Wizard del técnico en campo: seis pasos con progreso, aviso sin conexión y borrador local. */
 type TechWizardProps = { data: WizardData; actions: WizardActions };
 
 export function TechWizard({ data, actions }: TechWizardProps) {
@@ -163,6 +164,13 @@ function WizardBody({ data, actions }: TechWizardProps) {
         </h2>
         {key === "closing" ? (
           <CloseStep data={data} actions={actions} />
+        ) : key === "parts" ? (
+          <PartsStep
+            orderId={data.order.id}
+            status={data.order.status}
+            parts={data.parts}
+            actions={actions}
+          />
         ) : key === "activities" ? (
           <ActivitiesStep
             orderId={data.order.id}

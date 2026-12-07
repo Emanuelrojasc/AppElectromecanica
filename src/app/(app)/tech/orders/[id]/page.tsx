@@ -13,6 +13,7 @@ import {
   removeActivity,
   saveGeneralNotes,
 } from "@/server/tech/close-actions";
+import { addOrderPart, listParts, removeOrderPart } from "@/server/tech/parts-actions";
 import { photoUrls, registerPhoto, requestPhotoUpload } from "@/server/tech/photo-actions";
 import { recordResult } from "@/server/tech/results-actions";
 import {
@@ -57,7 +58,7 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
     .maybeSingle();
   if (!assignment) notFound();
 
-  const [order, equipment, checklist, results, safety, safetyResults, activities] =
+  const [order, equipment, checklist, results, safety, safetyResults, activities, parts] =
     await Promise.all([
       supabase
         .from("work_orders")
@@ -92,6 +93,13 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
       supabase
         .from("work_order_activities")
         .select("id, description")
+        .eq("work_order_id", id)
+        .eq("is_active", true)
+        .order("created_at"),
+      // Solo nombre y cantidad: el precio y el costo del snapshot no llegan al técnico.
+      supabase
+        .from("work_order_parts")
+        .select("id, quantity, parts(name)")
         .eq("work_order_id", id)
         .eq("is_active", true)
         .order("created_at"),
@@ -163,6 +171,11 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         }),
     })),
     activities: (activities.data ?? []).map((a) => ({ id: a.id, description: a.description })),
+    parts: (parts.data ?? []).map((p) => ({
+      id: p.id,
+      name: p.parts?.name ?? "",
+      quantity: Number(p.quantity),
+    })),
   };
 
   return (
@@ -183,6 +196,9 @@ export default async function TechOrderPage({ params }: PageProps<"/tech/orders/
         saveGeneralNotes,
         closeReadiness,
         completeOrder,
+        listParts,
+        addOrderPart,
+        removeOrderPart,
       }}
     />
   );

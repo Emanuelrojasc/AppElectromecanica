@@ -1,6 +1,7 @@
 import type { OrderStatus } from "@/lib/orders/state-machine";
 import type { Result } from "@/lib/result";
 import type { PhotoActions } from "@/lib/tech/photo-upload";
+import type { AddOrderPartInput, CatalogPart, RemoveOrderPartInput } from "@/lib/validation/parts";
 import type { CloseReadiness, OrderPhoto } from "@/lib/validation/tech";
 
 // Datos que la página /tech/orders/[id] carga en el servidor y entrega al wizard (serializables).
@@ -52,11 +53,15 @@ export type WizardOrder = {
 
 export type WizardActivity = { id: string; description: string };
 
+/** Repuesto usado en la orden, como lo ve el técnico: nombre y cantidad, sin costo ni precio. */
+export type WizardPart = { id: string; name: string; quantity: number };
+
 export type WizardData = {
   order: WizardOrder;
   safety: WizardSafetyStep[];
   equipment: WizardEquipment[];
   activities: WizardActivity[];
+  parts: WizardPart[];
 };
 
 type StatusResult = Result<{ status: OrderStatus }>;
@@ -69,6 +74,9 @@ export type WizardActions = PhotoActions & {
   saveGeneralNotes: (input: { orderId: string; notes: string }) => Promise<Result<void>>;
   closeReadiness: (input: { orderId: string }) => Promise<Result<CloseReadiness>>;
   completeOrder: (input: { orderId: string }) => Promise<StatusResult>;
+  listParts: (input: { orderId: string }) => Promise<Result<CatalogPart[]>>;
+  addOrderPart: (input: AddOrderPartInput) => Promise<Result<{ id: string }>>;
+  removeOrderPart: (input: RemoveOrderPartInput) => Promise<Result<void>>;
   requestEvidenceUpload: (input: {
     orderId: string;
     safetyStepId: string;

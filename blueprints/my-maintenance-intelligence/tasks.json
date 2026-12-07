@@ -1193,7 +1193,7 @@
     ],
     "checkpoint": "step-52-tech-parts",
     "files": ["src/components/tech/parts-step.tsx", "src/server/tech/parts-actions.ts", "src/components/tech/tech-wizard.tsx", "tests/e2e/tech-parts.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E7-T3",

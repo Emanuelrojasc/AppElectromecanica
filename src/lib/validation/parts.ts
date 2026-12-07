@@ -58,3 +58,36 @@ export function partFormValues(formData: FormData) {
     unitCost: formData.has("unitCost") ? text(formData, "unitCost") : "",
   };
 }
+
+// Repuestos usados en una orden (paso 52): el técnico asignado los registra desde el wizard.
+export const ORDER_PART_MESSAGES = {
+  part: "Elija un repuesto del catálogo.",
+  quantity: "Escriba una cantidad mayor que 0, con hasta 2 decimales.",
+} as const;
+
+/** "1,5" o "1.5" → 1.5; texto no numérico → NaN (lo rechaza z.number). */
+const toQuantity = (value: unknown) =>
+  typeof value === "string" ? Number(value.trim().replace(",", ".")) : value;
+
+export const listOrderPartsSchema = z.object({ orderId: z.uuid() });
+
+export const addOrderPartSchema = z.object({
+  orderId: z.uuid(),
+  partId: z.uuid(ORDER_PART_MESSAGES.part),
+  quantity: z.preprocess(
+    toQuantity,
+    z
+      .number(ORDER_PART_MESSAGES.quantity)
+      .gt(0, ORDER_PART_MESSAGES.quantity)
+      .max(99_999_999.99, ORDER_PART_MESSAGES.quantity)
+      .refine((value) => Number(value.toFixed(2)) === value, ORDER_PART_MESSAGES.quantity),
+  ),
+});
+
+export const removeOrderPartSchema = z.object({ orderId: z.uuid(), orderPartId: z.uuid() });
+
+export type AddOrderPartInput = z.input<typeof addOrderPartSchema>;
+export type RemoveOrderPartInput = z.input<typeof removeOrderPartSchema>;
+
+/** Repuesto del catálogo como lo ve el técnico: sin costo ni precio. */
+export type CatalogPart = { id: string; code: string; name: string; unit: string };
