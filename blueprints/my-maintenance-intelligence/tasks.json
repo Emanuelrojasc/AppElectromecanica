@@ -844,7 +844,7 @@
     ],
     "checkpoint": "step-37-order-detail",
     "files": ["src/app/(app)/orders/[id]/page.tsx", "src/components/orders/transition-actions.tsx", "src/app/(app)/equipment/[id]/history/page.tsx", "src/app/(app)/calendar/page.tsx", "tests/e2e/order-transitions.spec.ts"],
-    "status": "pending"
+    "status": "done"
   },
   {
     "id": "E5-T6",

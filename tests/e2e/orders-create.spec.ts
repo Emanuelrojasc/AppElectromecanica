@@ -59,9 +59,9 @@ test.describe("creación de órdenes", () => {
     await expect(crew.getByRole("listitem").filter({ hasText: "Técnico Uno" })).toContainText(
       "Líder",
     );
-    await expect(page.getByRole("region", { name: "Equipos" }).getByRole("listitem")).toHaveCount(
-      2,
-    );
+    await expect(
+      page.getByRole("region", { name: "Equipos y checklist" }).getByRole("article"),
+    ).toHaveCount(2);
   });
 
   test("sin equipos seleccionados muestra el error y no crea la orden", async ({ page }) => {
